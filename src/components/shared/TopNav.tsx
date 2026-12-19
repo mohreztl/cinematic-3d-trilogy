@@ -1,0 +1,129 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Globe2 } from "lucide-react";
+import { LOCALES, LOCALE_ORDER, type Locale } from "@/i18n/types";
+import { PORTAL_CONTENT } from "@/i18n/portal";
+import { useLanguageStore } from "@/store/useLanguageStore";
+import { cn } from "@/lib/cn";
+
+interface TopNavProps {
+  brand: string;
+  world: "portal" | "qasr" | "nereid" | "soraia";
+  ctaLabel?: string;
+  ctaHref?: string;
+  accentClass?: string;
+}
+
+export function TopNav({
+  brand,
+  world,
+  ctaLabel,
+  ctaHref,
+  accentClass = "border-[#d4a15a]/40 text-[#f5ede0] hover:bg-[#d4a15a]/15",
+}: TopNavProps) {
+  const locale = useLanguageStore((s) => s.locale);
+  const dir = useLanguageStore((s) => s.dir);
+  const setLocale = useLanguageStore((s) => s.setLocale);
+  const portalCopy = PORTAL_CONTENT[locale];
+
+  const isSubWorld = world !== "portal";
+  const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
+
+  const surfaceTone =
+    world === "qasr"
+      ? "bg-[#17120d]/72 border-[#d4a15a]/20 text-[#f5ede0]"
+      : world === "nereid"
+        ? "bg-[#040b14]/72 border-[#38d9c0]/20 text-[#e6f0f8]"
+        : world === "soraia"
+          ? "bg-[#110a10]/74 border-[#e39a3b]/20 text-[#f6efe6]"
+          : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
+
+  const activePillTone =
+    world === "qasr"
+      ? "bg-[#d4a15a] text-[#17120d]"
+      : world === "nereid"
+        ? "bg-[#38d9c0] text-[#040b14]"
+        : world === "soraia"
+          ? "bg-[#e39a3b] text-[#140b12]"
+          : "bg-[#f4efe8] text-[#0c0b0a]";
+
+  const fontBrandClass =
+    world === "nereid" ? "font-display-marine" : "font-serif-editorial";
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8 sm:pt-5 pointer-events-none">
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border px-4 py-2.5 backdrop-blur-md transition-colors pointer-events-auto shadow-[0_12px_36px_rgba(0,0,0,0.32)]",
+          surfaceTone,
+        )}
+      >
+        {/* Start: Brand & Optional Back to Gallery */}
+        <div className="flex items-center gap-3 min-w-0">
+          {isSubWorld && (
+            <Link
+              href={`/?lang=${locale}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium opacity-80 transition hover:opacity-100 hover:border-white/35"
+              aria-label={portalCopy.backToGallery}
+            >
+              <BackIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{portalCopy.backToGallery}</span>
+            </Link>
+          )}
+          <Link
+            href={isSubWorld ? `/${world}/?lang=${locale}` : `/?lang=${locale}`}
+            className={cn(
+              "truncate text-lg sm:text-xl font-semibold tracking-tight",
+              fontBrandClass,
+            )}
+          >
+            {brand}
+          </Link>
+        </div>
+
+        {/* Center/End: Language Switcher + CTA */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <nav
+            aria-label="Language switcher"
+            className="flex items-center gap-0.5 rounded-full border border-white/12 bg-black/25 p-1"
+          >
+            <Globe2 className="mx-1.5 hidden h-3.5 w-3.5 opacity-60 sm:block" aria-hidden="true" />
+            {LOCALE_ORDER.map((code: Locale) => {
+              const active = locale === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLocale(code)}
+                  aria-pressed={active}
+                  title={LOCALES[code].nativeLabel}
+                  className={cn(
+                    "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition-all",
+                    active
+                      ? activePillTone
+                      : "opacity-75 hover:opacity-100 hover:bg-white/10",
+                  )}
+                >
+                  {LOCALES[code].shortLabel}
+                </button>
+              );
+            })}
+          </nav>
+
+          {ctaLabel && ctaHref && (
+            <a
+              href={ctaHref}
+              className={cn(
+                "hidden md:inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
+                accentClass,
+              )}
+            >
+              {ctaLabel}
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

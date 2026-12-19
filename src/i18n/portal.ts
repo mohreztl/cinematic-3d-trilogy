@@ -1,0 +1,200 @@
+import type { Locale } from "./types";
+
+export interface PortalWorldCard {
+  slug: "qasr" | "nereid" | "soraia";
+  romanIndex: string;
+  brand: string;
+  discipline: string;
+  title: string;
+  summary: string;
+  craftNote: string;
+  cta: string;
+  paletteAccent: string;
+  paletteBg: string;
+}
+
+export interface PortalDictionary {
+  metaTitle: string;
+  metaDescription: string;
+  studioName: string;
+  backToGallery: string;
+  interactiveHint: string;
+  scrollHint: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  worlds: PortalWorldCard[];
+  colophonLeft: string;
+  colophonRight: string;
+  reduceMotionNote: string;
+}
+
+export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
+  fa: {
+    metaTitle: "سه‌گانهٔ سینماتیک سه‌بعدی | قصرِ نور · نِرِئید · ثریا",
+    metaDescription:
+      "سه تجربهٔ وب سه‌بعدی سینماتیک و سه‌زبانه در معماری نور، مهندسی دریایی الکتریکی و عطرسازی هنری.",
+    studioName: "آتلیه سه‌گانه",
+    backToGallery: "بازگشت به گالری",
+    interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
+    scrollHint: "برای حرکت دوربین اسکرول کنید",
+    heroTitle: "سه جهانِ ساخته‌شده از نور، آب و بلور",
+    heroSubtitle:
+      "سه لندینگ پیج سینماتیک با رندر زندهٔ WebGL، شیدرهای اختصاصی و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
+    worlds: [
+      {
+        slug: "qasr",
+        romanIndex: "I",
+        brand: "قصرِ نور",
+        discipline: "معماری سنگ و نور",
+        title: "پاویون کویریِ مقرنس و حوض آینه",
+        summary:
+          "گنبد پارامتریک از سنگ تراورتن صیقلی با بازی زندهٔ زاویهٔ خورشید، شکست نور روی آب و تغییر آنی متریال سنگ.",
+        craftNote: "شیدر کاستیک آب · پرتو خورشید زنده · کنترل ساعت روز",
+        cta: "ورود به قصرِ نور",
+        paletteAccent: "#D4A15A",
+        paletteBg: "#1A140F",
+      },
+      {
+        slug: "nereid",
+        romanIndex: "II",
+        brand: "نِرِئید",
+        discipline: "مهندسی دریایی الکتریکی",
+        title: "شناور هیدروفویل کربنیِ بی‌صدا",
+        summary:
+          "پروانهٔ الکتریکی بدون آلایندگی بر فراز امواج شبیه‌سازی‌شدهٔ گِرستنر؛ با سوئیچ زندهٔ حالت پرواز روی بال‌های زیرآبی.",
+        craftNote: "شیدر امواج اقیانوس · پرواز هیدروفویل زنده · محاسبه‌گر بُرد",
+        cta: "ورود به نِرِئید",
+        paletteAccent: "#38D9C0",
+        paletteBg: "#06101C",
+      },
+      {
+        slug: "soraia",
+        romanIndex: "III",
+        brand: "ثریا آتلیه",
+        discipline: "عطرسازی هنری و کیمیاگری گیاهی",
+        title: "شیشهٔ کریستالیِ زعفران، رز و کُندر",
+        summary:
+          "فلاکون تراش‌خورده با شکست نور واقعی، باز شدن درپوش همگام با اسکرول، تغییر زندهٔ سه عصاره و حکاکی اختصاصی.",
+        craftNote: "کریستال فیزیکی · مایع متحرک GLSL · حکاکی زندهٔ پلاک",
+        cta: "ورود به ثریا آتلیه",
+        paletteAccent: "#E39A3B",
+        paletteBg: "#130B12",
+      },
+    ],
+    colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
+    colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
+    reduceMotionNote: "حرکت آرام بر اساس تنظیمات سیستم فعال است",
+  },
+  en: {
+    metaTitle: "Cinematic 3D Trilogy | Qasr Al-Noor · Nereid · Soraia",
+    metaDescription:
+      "Three trilingual real-time 3D WebGL landing experiences across monolithic architecture, electric hydrofoil vessels, and haute parfumerie.",
+    studioName: "Atelier Trois",
+    backToGallery: "All Worlds",
+    interactiveHint: "Move cursor or scroll to direct the camera",
+    scrollHint: "Scroll to glide through chapters",
+    heroTitle: "Three worlds sculpted in stone, ocean, and crystal",
+    heroSubtitle:
+      "A curated trilogy of real-time WebGL landing pages with custom GLSL shaders, interactive physical materials, and native Persian, English, and Arabic editions.",
+    worlds: [
+      {
+        slug: "qasr",
+        romanIndex: "I",
+        brand: "Qasr Al-Noor",
+        discipline: "Architectural Light & Monolith",
+        title: "Parametric Muqarnas Pavilion & Mirror Basin",
+        summary:
+          "A vaulted travertine desert sanctuary with live solar-angle choreography, real-time water caustics, and interactive stone finishes.",
+        craftNote: "GLSL water caustics · Live sun altitude · Material study",
+        cta: "Enter Qasr Al-Noor",
+        paletteAccent: "#D4A15A",
+        paletteBg: "#1A140F",
+      },
+      {
+        slug: "nereid",
+        romanIndex: "II",
+        brand: "Nereid Yachts",
+        discipline: "Electric Hydrofoil Marine",
+        title: "Zero-Emission Carbon Hydrofoil Tender",
+        summary:
+          "A silent electric super-tender gliding above procedural Gerstner swells, with live foil-flight actuation and hull finish tuning.",
+        craftNote: "Gerstner wave shader · Live foil flight · Range telemetry",
+        cta: "Enter Nereid",
+        paletteAccent: "#38D9C0",
+        paletteBg: "#06101C",
+      },
+      {
+        slug: "soraia",
+        romanIndex: "III",
+        brand: "Soraia Atelier",
+        discipline: "Haute Parfumerie & Botanical Alchemy",
+        title: "Crystal Flacon of Saffron, Rose & Frankincense",
+        summary:
+          "Physical refractive glass, scroll-choreographed magnetic uncapping, swirling liquid shader, and live monogram plaque engraving.",
+        craftNote: "Physical crystal · Liquid GLSL serum · Live engraving",
+        cta: "Enter Soraia Atelier",
+        paletteAccent: "#E39A3B",
+        paletteBg: "#130B12",
+      },
+    ],
+    colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
+    colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
+    reduceMotionNote: "Calm camera motion active per system preference",
+  },
+  ar: {
+    metaTitle: "الثلاثية السينمائية ثلاثية الأبعاد | قصر النور · نيريد · ثريا",
+    metaDescription:
+      "ثلاث تجارب ويب سينمائية ثلاثية الأبعاد بثلاث لغات في عمارة الضوء واليخوت الكهربائية المجنّحة والعطور الفاخرة.",
+    studioName: "أتيليه الثلاثية",
+    backToGallery: "العودة للمعرض",
+    interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
+    scrollHint: "مرّر للتنقل بين المشاهد",
+    heroTitle: "ثلاثة عوالم منحوتة من الضوء والماء والبلور",
+    heroSubtitle:
+      "ثلاث صفحات هبوط سينمائية بتصيير حي عبر WebGL ومظللات مخصصة وصياغة أصيلة باللغات العربية والفارسية والإنجليزية.",
+    worlds: [
+      {
+        slug: "qasr",
+        romanIndex: "I",
+        brand: "قصر النور",
+        discipline: "عمارة الحجر والضوء",
+        title: "جناح المقرنصات البارامتري وحوض المرآة",
+        summary:
+          "قبة صحراوية من حجر الترافرتين المصقول مع تحكم حي بزاوية الشمس وانعكاسات الماء وتبديل فوري للخامات الحجرية.",
+        craftNote: "مظلّل انكسار الماء · زاوية شمس حية · دراسة الخامات",
+        cta: "ادخل قصر النور",
+        paletteAccent: "#D4A15A",
+        paletteBg: "#1A140F",
+      },
+      {
+        slug: "nereid",
+        romanIndex: "II",
+        brand: "نيريد",
+        discipline: "هندسة اليخوت الكهربائية",
+        title: "قارب هيدروفويل كربوني صامت",
+        summary:
+          "إبحار كهربائي خالٍ من الانبعاثات فوق أمواج محيطية حيّة، مع تبديل فوري لوضع التحليق فوق الأجنحة المائية.",
+        craftNote: "مظلّل أمواج المحيط · تحليق مائي حي · حاسبة المدى",
+        cta: "ادخل نيريد",
+        paletteAccent: "#38D9C0",
+        paletteBg: "#06101C",
+      },
+      {
+        slug: "soraia",
+        romanIndex: "III",
+        brand: "ثريا أتيليه",
+        discipline: "العطور الرفيعة وكيمياء النبات",
+        title: "قارورة الكريستال للزعفران والورد واللبان",
+        summary:
+          "زجاج كريستالي بانكسار ضوئي فيزيائي، ورفع الغطاء المغناطيسي مع التمرير، وتبديل حي لثلاث خلاصات مع نقش شخصي.",
+        craftNote: "كريستال فيزيائي · سائل حي GLSL · نقش فوري للوحة",
+        cta: "ادخل ثريا أتيليه",
+        paletteAccent: "#E39A3B",
+        paletteBg: "#130B12",
+      },
+    ],
+    colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
+    colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",
+    reduceMotionNote: "الحركة الهادئة مفعّلة وفق تفضيلات النظام",
+  },
+};

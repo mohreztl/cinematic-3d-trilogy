@@ -1,0 +1,361 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { disposeScene } from "@/lib/three/dispose";
+
+interface PortalCanvasProps {
+  activeWorld: "qasr" | "nereid" | "soraia" | null;
+  dir: "rtl" | "ltr";
+}
+
+const WORLD_ACCENTS = {
+  qasr: new THREE.Color("#d4a15a"),
+  nereid: new THREE.Color("#38d9c0"),
+  soraia: new THREE.Color("#e39a3b"),
+  none: new THREE.Color("#c9a97c"),
+};
+
+export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const activeWorldRef = useRef<PortalCanvasProps["activeWorld"]>(activeWorld);
+  const dirRef = useRef<"rtl" | "ltr">(dir);
+
+  useEffect(() => {
+    activeWorldRef.current = activeWorld;
+  }, [activeWorld]);
+
+  useEffect(() => {
+    dirRef.current = dir;
+  }, [dir]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#0b0a09");
+    scene.fog = new THREE.FogExp2("#0b0a09", 0.055);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    scene.environmentIntensity = 0.65;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
+    camera.position.set(0, 0.55, width < 768 ? 12.6 : 10.6);
+    camera.lookAt(0, 0.45, 0);
+
+    // Lighting
+    const ambient = new THREE.HemisphereLight("#f5e8d0", "#0b0e14", 0.6);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight("#fff1dc", 2.2);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+
+    const accentLight = new THREE.PointLight("#d4a15a", 65, 22, 2);
+    accentLight.position.set(0, 2.5, 4);
+    scene.add(accentLight);
+
+    const rimLight = new THREE.DirectionalLight("#80c4ff", 1.1);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+
+    // Totem 1: Qasr Al-Noor — Radial Architectural Stone & Brass Arches
+    const qasrGroup = new THREE.Group();
+    qasrGroup.position.set(-3.4, 0.72, -0.5);
+    qasrGroup.scale.setScalar(0.84);
+    const stoneMat = new THREE.MeshStandardMaterial({
+      color: "#d9c8ae",
+      roughness: 0.72,
+      metalness: 0.06,
+    });
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: "#d4a15a",
+      roughness: 0.25,
+      metalness: 0.92,
+    });
+    for (let i = 0; i < 6; i++) {
+      const arch = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95 - i * 0.09, 0.045, 16, 48, Math.PI),
+        i % 2 === 0 ? stoneMat : brassMat,
+      );
+      arch.rotation.y = (i / 6) * Math.PI;
+      arch.position.y = -0.25 + i * 0.06;
+      qasrGroup.add(arch);
+    }
+    const qasrCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.32, 0),
+      new THREE.MeshStandardMaterial({
+        color: "#f2c97d",
+        emissive: "#d4a15a",
+        emissiveIntensity: 1.4,
+        roughness: 0.2,
+        metalness: 0.8,
+      }),
+    );
+    qasrCore.position.y = 0.25;
+    qasrGroup.add(qasrCore);
+    scene.add(qasrGroup);
+
+    // Totem 2 (Center): Nereid — Sleek Carbon Hydrofoil Sculpture
+    const nereidGroup = new THREE.Group();
+    nereidGroup.position.set(0, 0.82, 0.1);
+    nereidGroup.scale.setScalar(0.82);
+    const carbonMat = new THREE.MeshPhysicalMaterial({
+      color: "#152333",
+      roughness: 0.22,
+      metalness: 0.78,
+      clearcoat: 1,
+      clearcoatRoughness: 0.12,
+    });
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 0.42), carbonMat);
+    wing.rotation.z = 0.08;
+    nereidGroup.add(wing);
+
+    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.35, 0.28), carbonMat);
+    strut.position.y = 0.62;
+    nereidGroup.add(strut);
+
+    const hydroRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.12, 0.018, 12, 72),
+      new THREE.MeshStandardMaterial({
+        color: "#38d9c0",
+        emissive: "#38d9c0",
+        emissiveIntensity: 1.8,
+        roughness: 0.15,
+      }),
+    );
+    hydroRing.rotation.x = Math.PI / 2.25;
+    hydroRing.position.y = -0.35;
+    nereidGroup.add(hydroRing);
+    scene.add(nereidGroup);
+
+    // Totem 3: Soraia — Faceted Refractive Crystal Flacon Prism
+    const soraiaGroup = new THREE.Group();
+    soraiaGroup.position.set(3.4, 0.72, -0.5);
+    soraiaGroup.scale.setScalar(0.76);
+    const crystalMat = new THREE.MeshPhysicalMaterial({
+      color: "#fff7ec",
+      transmission: 0.92,
+      ior: 1.52,
+      thickness: 1.1,
+      roughness: 0.05,
+      metalness: 0,
+      clearcoat: 1,
+      attenuationColor: new THREE.Color("#e39a3b"),
+      attenuationDistance: 1.8,
+    });
+    const outerCrystal = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.76, 0.84, 1.65, 8, 1),
+      crystalMat,
+    );
+    soraiaGroup.add(outerCrystal);
+
+    const amberInner = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.56, 0.62, 1.15, 8, 1),
+      new THREE.MeshStandardMaterial({
+        color: "#d9821e",
+        emissive: "#e39a3b",
+        emissiveIntensity: 1.15,
+        roughness: 0.18,
+        metalness: 0.15,
+      }),
+    );
+    amberInner.position.y = -0.15;
+    soraiaGroup.add(amberInner);
+
+    const cap = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.32, 0.32, 0.42, 24),
+      brassMat,
+    );
+    cap.position.y = 1.18;
+    soraiaGroup.add(cap);
+    scene.add(soraiaGroup);
+
+    // Floor reflection disc
+    const floorDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(18, 64),
+      new THREE.MeshStandardMaterial({
+        color: "#0e0d0c",
+        roughness: 0.36,
+        metalness: 0.55,
+      }),
+    );
+    floorDisc.rotation.x = -Math.PI / 2;
+    floorDisc.position.y = -1.65;
+    scene.add(floorDisc);
+
+    // Subtle atmospheric particle field
+    const particleCount = 260;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 1] = (Math.random() - 0.35) * 8;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+    }
+    const particleGeom = new THREE.BufferGeometry();
+    particleGeom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: "#e8d6b8",
+      size: 0.032,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const particles = new THREE.Points(particleGeom, particleMat);
+    scene.add(particles);
+
+    // Post-processing
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(width, height),
+      0.42,
+      0.5,
+      0.86,
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Pointer parallax
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const onPointerMove = (e: PointerEvent) => {
+      pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.ty = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    const onResize = () => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.position.z = w < 768 ? 11.4 : 8.8;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+    };
+    window.addEventListener("resize", onResize);
+
+    const timer = new THREE.Timer();
+    timer.connect(document);
+
+    const targetColor = new THREE.Color("#c9a97c");
+    const lookTarget = new THREE.Vector3(0, 0.1, 0);
+
+    const animate = () => {
+      timer.update();
+      const t = timer.getElapsed();
+      const motionScale = prefersReducedMotion ? 0.18 : 1;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.05;
+      pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+      const worldKey = activeWorldRef.current ?? "none";
+      const rtlSign = dirRef.current === "rtl" ? -1 : 1;
+      const targetQasrX = -3.4 * rtlSign;
+      const targetSoraiaX = 3.4 * rtlSign;
+      qasrGroup.position.x = THREE.MathUtils.lerp(qasrGroup.position.x, targetQasrX, 0.08);
+      soraiaGroup.position.x = THREE.MathUtils.lerp(soraiaGroup.position.x, targetSoraiaX, 0.08);
+
+      const baseGoalX =
+        worldKey === "qasr"
+          ? -2.2 * rtlSign
+          : worldKey === "soraia"
+            ? 2.2 * rtlSign
+            : 0;
+      const goalX = baseGoalX * (window.innerWidth < 768 ? 0.45 : 1);
+      targetColor.copy(WORLD_ACCENTS[worldKey]);
+
+      accentLight.color.lerp(targetColor, 0.05);
+      accentLight.position.x = THREE.MathUtils.lerp(accentLight.position.x, goalX * 1.15, 0.05);
+
+      camera.position.x = THREE.MathUtils.lerp(
+        camera.position.x,
+        goalX * 0.55 + pointer.x * 0.65 * motionScale,
+        0.045,
+      );
+      camera.position.y = THREE.MathUtils.lerp(
+        camera.position.y,
+        0.55 + pointer.y * 0.35 * motionScale,
+        0.045,
+      );
+      lookTarget.set(
+        THREE.MathUtils.lerp(lookTarget.x, goalX * 0.4, 0.05),
+        0.45,
+        0,
+      );
+      camera.lookAt(lookTarget);
+
+      // Gentle motion on each totem
+      qasrGroup.rotation.y = t * 0.22 * motionScale;
+      qasrGroup.position.y = 0.72 + Math.sin(t * 0.8) * 0.08 * motionScale;
+      qasrCore.rotation.y = -t * 0.55 * motionScale;
+
+      nereidGroup.rotation.y = Math.sin(t * 0.45) * 0.35 * motionScale;
+      nereidGroup.position.y = 0.82 + Math.cos(t * 1.1) * 0.1 * motionScale;
+      hydroRing.rotation.z = t * 0.35 * motionScale;
+
+      soraiaGroup.rotation.y = -t * 0.25 * motionScale;
+      soraiaGroup.position.y = 0.72 + Math.sin(t * 0.9 + 1.4) * 0.08 * motionScale;
+      cap.position.y =
+        1.18 +
+        (worldKey === "soraia" ? 0.24 : 0.05) +
+        Math.sin(t * 1.3) * 0.04 * motionScale;
+
+      particles.rotation.y = t * 0.025 * motionScale;
+
+      composer.render();
+    };
+
+    renderer.setAnimationLoop(animate);
+
+    return () => {
+      renderer.setAnimationLoop(null);
+      timer.dispose();
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("resize", onResize);
+      disposeScene(scene);
+      composer.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="fixed inset-0 z-0 pointer-events-none"
+      aria-hidden="true"
+    />
+  );
+}
