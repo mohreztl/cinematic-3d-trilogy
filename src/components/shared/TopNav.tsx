@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 interface TopNavProps {
   brand: string;
-  world: "portal" | "qasr" | "nereid" | "soraia";
+  world: "portal" | "qasr" | "nereid" | "soraia" | "aurum" | "kineta" | "verdant";
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -37,7 +37,13 @@ export function TopNav({
         ? "bg-[#040b14]/72 border-[#38d9c0]/20 text-[#e6f0f8]"
         : world === "soraia"
           ? "bg-[#110a10]/74 border-[#e39a3b]/20 text-[#f6efe6]"
-          : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
+          : world === "aurum"
+            ? "bg-[#12100e]/76 border-[#e0b46a]/22 text-[#f4eee6]"
+            : world === "kineta"
+              ? "bg-[#0b0c10]/78 border-[#ff453a]/24 text-[#edf2f7]"
+              : world === "verdant"
+                ? "bg-[#071612]/76 border-[#43d18e]/22 text-[#eff5f0]"
+                : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
   const activePillTone =
     world === "qasr"
@@ -46,10 +52,18 @@ export function TopNav({
         ? "bg-[#38d9c0] text-[#040b14]"
         : world === "soraia"
           ? "bg-[#e39a3b] text-[#140b12]"
-          : "bg-[#f4efe8] text-[#0c0b0a]";
+          : world === "aurum"
+            ? "bg-[#e0b46a] text-[#12100e]"
+            : world === "kineta"
+              ? "bg-[#ff453a] text-[#ffffff]"
+              : world === "verdant"
+                ? "bg-[#43d18e] text-[#071612]"
+                : "bg-[#f4efe8] text-[#0c0b0a]";
 
   const fontBrandClass =
-    world === "nereid" ? "font-display-marine" : "font-serif-editorial";
+    world === "nereid" || world === "kineta"
+      ? "font-display-marine"
+      : "font-serif-editorial";
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8 sm:pt-5 pointer-events-none">

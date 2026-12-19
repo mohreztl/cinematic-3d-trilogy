@@ -1,37 +1,31 @@
-# Cinematic 3D Trilogy — Atelier Trois
+# Cinematic 3D Collection — Atelier Trois (Six Trilingual Worlds)
 
-Three trilingual (**Persian · English · Arabic**) real-time **3D WebGL** cinematic landing experiences built with **Next.js (App Router static export)**, **Three.js**, **custom GLSL shaders**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Six trilingual (**Persian · English · Arabic**) real-time **3D WebGL** cinematic landing pages built with **Next.js (App Router static export)**, **Three.js**, **custom GLSL shaders**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
-**Live Demo:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+**Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
 
 ---
 
-## The Three Cinematic Worlds
+## Volume II — Sound, Wind & Biosphere
+
+4. **Aurum Acoustica (`/aurum`) — Reference Analog Turntable & Class-A Valves**
+   - 18.4 kg solid brass platter with magnetic-float glow, procedural LP micro-grooves, articulated carbon tonearm, and twin glowing `300B` vacuum tubes
+   - Live drive speed (`Standby` / `33⅓ RPM` / `45 RPM`), 3 selectable audiophile vinyl pressings, GLSL acoustic harmonic rings, and optional Web Audio API harmonic drone synthesis
+5. **Kineta Evo (`/kineta`) — Electric Hyper-GT in a Live Wind Tunnel**
+   - Sculpted electric coupe speedform with full-width front/rear LED lightblades, forged aero-turbine wheels, and active carbon rear wing
+   - Animated custom GLSL laminar wind-tunnel streamlines, live speed & downforce simulator, and 4 metallic/ceramic coachwork finishes
+6. **Verdant Biome (`/verdant`) — Geodesic Copper & Glass Living Conservatory**
+   - Column-free geodesic copper lattice & translucent glass biosphere sheltering a Chaharbagh dew basin and 380 instanced swaying botanical foliage clusters
+   - 3 live microclimate atmospheres (`Morning Mist`, `Tropical Canopy`, `Nocturnal Biolume`), glass/lattice toggle, and floating bioluminescent pollen shader
+
+## Volume I — Light, Ocean & Alchemy
 
 1. **Qasr Al-Noor (`/qasr`) — Architectural Light & Desert Sanctuary**
-   - Parametric 120-rib Muqarnas limestone & brass vault built with `InstancedMesh`
-   - Custom GLSL reflecting water basin with animated golden caustics and cursor ripples
-   - Volumetric sunbeam light shaft + live **Sun Altitude** (`Dawn`, `High Noon`, `Golden Hour`, `Twilight`) and **Quarry Stone Finish** switcher
-   - 5-act scroll-driven `CatmullRomCurve3` camera choreography
-
+   - Parametric 120-rib Muqarnas limestone & brass vault (`InstancedMesh`), GLSL reflecting water caustics, volumetric sunbeam, and live sun-altitude & quarry finish controls
 2. **Nereid HF-42 (`/nereid`) — Electric Carbon-Foil Hyper-Tender**
-   - Sculpted procedural 3D electric hydrofoil tender with panoramic physical glass canopy, procedural Burmese teak decking, and articulated submerged T-foil wings
-   - Multi-octave custom GLSL Gerstner wave ocean shader with hydrodynamic V-wake
-   - Live **Flight Mode** (`Silent Anchor`, `Hull Cruise`, `Foil Flight`) and **Hull Finish** configurator + interactive nautical range & power simulator synced with live 3D foil elevation
-
-3. **Soraia Atelier (`/soraia`) — Haute Parfumerie & Botanical Alchemy**
-   - Lead-free refractive crystal flacon (`MeshPhysicalMaterial` transmission + IOR 1.52) with custom GLSL swirling liquid serum and cursor-reactive meniscus
-   - Scroll-choreographed magnetic brass cap levitation & curling GLSL botanical aroma plume
-   - Live morphing across three signature extraits (`Khorasan Saffron`, `Kashan Midnight Rose`, `Dhofar Frankincense`) + **real-time 3D bottle plaque monogram engraving**
-
----
-
-## Trilingual & Engineering Highlights
-
-- **Native FA / EN / AR support** with automatic `<html dir="rtl" | "ltr">` switching, URL query sync (`?lang=fa|en|ar`), and localStorage persistence
-- **Self-hosted trilingual typography** via `next/font/google` (`Vazirmatn`, `Amiri`, `IBM Plex Sans Arabic`, `Cormorant Garamond`, `Syne`, `Plus Jakarta Sans`, `JetBrains Mono`) — zero runtime external font fetches
-- **100% procedural 3D geometry & PBR canvas textures** — zero broken CDN models or external texture failures
-- **ACES Filmic tone mapping + `EffectComposer` (`UnrealBloomPass` + `OutputPass`)** with full GPU disposal on route unmount and `prefers-reduced-motion` support
+   - Sculpted electric hydrofoil tender above a multi-octave GLSL Gerstner wave ocean with live foil-flight actuation, hull configurator, and nautical range simulator
+3. **Soraia Atelier (`/soraia`) — Haute Parfumerie & Crystal Alchemy**
+   - Refractive optical crystal flacon (`IOR 1.52`), scroll-choreographed magnetic uncapping, swirling liquid GLSL serum, 3 live-morphing extraits, and real-time 3D bottle plaque monogram engraving
 
 ---
 
@@ -46,5 +40,6 @@ Build static export for GitHub Pages:
 
 ```bash
 pnpm typecheck
+pnpm lint
 GITHUB_PAGES=true pnpm build
 ```

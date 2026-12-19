@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
-import { PORTAL_CONTENT } from "@/i18n/portal";
+import { PORTAL_CONTENT, type PortalWorldCard } from "@/i18n/portal";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { TopNav } from "@/components/shared/TopNav";
 import { PortalCanvas } from "@/components/portal/PortalCanvas";
@@ -13,29 +13,107 @@ export function PortalView() {
   const locale = useLanguageStore((s) => s.locale);
   const dir = useLanguageStore((s) => s.dir);
   const copy = PORTAL_CONTENT[locale];
-  const [hoveredWorld, setHoveredWorld] = useState<"qasr" | "nereid" | "soraia" | null>(null);
+  const [hoveredWorld, setHoveredWorld] = useState<PortalWorldCard["slug"] | null>(null);
 
   const EnterIcon = dir === "rtl" ? ArrowUpLeft : ArrowUpRight;
+
+  const vol1 = copy.worlds.filter((w) => w.volume === 1);
+  const vol2 = copy.worlds.filter((w) => w.volume === 2);
+
+  const renderGrid = (items: PortalWorldCard[]) => (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {items.map((world) => {
+        const isActive = hoveredWorld === world.slug;
+        const isTechDisplay = world.slug === "nereid" || world.slug === "kineta";
+        return (
+          <Link
+            key={world.slug}
+            href={`/${world.slug}/?lang=${locale}`}
+            onMouseEnter={() => setHoveredWorld(world.slug)}
+            onMouseLeave={() => setHoveredWorld(null)}
+            onFocus={() => setHoveredWorld(world.slug)}
+            onBlur={() => setHoveredWorld(null)}
+            className={cn(
+              "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-7 backdrop-blur-md transition-all duration-500",
+              isActive
+                ? "border-white/35 bg-[#12100e]/86 -translate-y-1 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+                : "border-white/12 bg-[#12100e]/68 hover:border-white/25",
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300"
+              style={{
+                backgroundColor: world.paletteAccent,
+                opacity: isActive ? 1 : 0.48,
+              }}
+            />
+
+            <div>
+              <div className="flex items-baseline justify-between gap-4">
+                <span
+                  className="font-mono-telemetry text-xs tracking-wider"
+                  style={{ color: world.paletteAccent }}
+                >
+                  {world.romanIndex}
+                </span>
+                <span className="text-xs text-[#cfc6b8]/80">{world.discipline}</span>
+              </div>
+
+              <h3
+                className={cn(
+                  "mt-4 text-2xl font-semibold text-[#fbf7f0] sm:text-3xl",
+                  isTechDisplay
+                    ? "font-display-marine marine-leading"
+                    : "font-serif-editorial display-leading",
+                )}
+              >
+                {world.brand}
+              </h3>
+
+              <p className="mt-1.5 text-sm font-medium text-[#e8dfd2]">
+                {world.title}
+              </p>
+
+              <p className="mt-3.5 text-sm leading-relaxed text-[#c6bdb0]">
+                {world.summary}
+              </p>
+            </div>
+
+            <div className="mt-7 space-y-3.5 border-t border-white/10 pt-4">
+              <p className="text-xs text-[#b5ab9e]">{world.craftNote}</p>
+              <div
+                className="inline-flex items-center gap-2 text-sm font-medium transition-colors"
+                style={{ color: world.paletteAccent }}
+              >
+                <span>{world.cta}</span>
+                <EnterIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div className="relative min-h-screen font-sans-body text-[#f4efe8]">
       <PortalCanvas activeWorld={hoveredWorld} dir={dir} />
 
-      {/* Subtle cinematic vignette so typography remains effortlessly legible */}
       <div
         className="pointer-events-none fixed inset-0 z-10"
         style={{
           background:
-            "radial-gradient(circle at 50% 35%, rgba(11,10,9,0.12) 0%, rgba(11,10,9,0.72) 70%, rgba(11,10,9,0.92) 100%)",
+            "radial-gradient(circle at 50% 25%, rgba(11,10,9,0.12) 0%, rgba(11,10,9,0.75) 68%, rgba(11,10,9,0.94) 100%)",
         }}
       />
 
       <TopNav brand={copy.studioName} world="portal" />
 
-      <main className="relative z-20 mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-5 pb-12 pt-28 sm:px-8 sm:pt-36">
+      <main className="relative z-20 mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-5 pb-14 pt-28 sm:px-8 sm:pt-36">
         {/* Hero statement */}
         <section className="max-w-3xl space-y-5">
-          <h1 className="font-serif-editorial display-leading text-4xl font-semibold text-[#fbf7f0] sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="font-serif-editorial display-leading text-4xl font-semibold text-[#fbf7f0] sm:text-6xl">
             {copy.heroTitle}
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#d9d0c3] sm:text-lg">
@@ -43,85 +121,22 @@ export function PortalView() {
           </p>
         </section>
 
-        {/* Three Curated Exhibition Doors */}
-        <section
-          aria-label="Cinematic 3D landing pages"
-          className="mt-12 grid grid-cols-1 gap-5 lg:mt-16 lg:grid-cols-3"
-        >
-          {copy.worlds.map((world) => {
-            const isActive = hoveredWorld === world.slug;
-            return (
-              <Link
-                key={world.slug}
-                href={`/${world.slug}/?lang=${locale}`}
-                onMouseEnter={() => setHoveredWorld(world.slug)}
-                onMouseLeave={() => setHoveredWorld(null)}
-                onFocus={() => setHoveredWorld(world.slug)}
-                onBlur={() => setHoveredWorld(null)}
-                className={cn(
-                  "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-7 backdrop-blur-md transition-all duration-500",
-                  isActive
-                    ? "border-white/35 bg-[#12100e]/82 -translate-y-1 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
-                    : "border-white/12 bg-[#12100e]/64 hover:border-white/25",
-                )}
-              >
-                {/* Thin color accent hairline along top edge */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300"
-                  style={{
-                    backgroundColor: world.paletteAccent,
-                    opacity: isActive ? 1 : 0.45,
-                  }}
-                />
-
-                <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span
-                      className="font-mono-telemetry text-xs tracking-wider"
-                      style={{ color: world.paletteAccent }}
-                    >
-                      {world.romanIndex}
-                    </span>
-                    <span className="text-xs text-[#cfc6b8]/80">{world.discipline}</span>
-                  </div>
-
-                  <h2
-                    className={cn(
-                      "mt-5 text-2xl font-semibold text-[#fbf7f0] sm:text-3xl",
-                      world.slug === "nereid"
-                        ? "font-display-marine marine-leading"
-                        : "font-serif-editorial display-leading",
-                    )}
-                  >
-                    {world.brand}
-                  </h2>
-
-                  <p className="mt-1.5 text-sm font-medium text-[#e8dfd2]">
-                    {world.title}
-                  </p>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[#c6bdb0]">
-                    {world.summary}
-                  </p>
-                </div>
-
-                <div className="mt-8 space-y-4 border-t border-white/10 pt-5">
-                  <p className="text-xs text-[#b5ab9e]">{world.craftNote}</p>
-                  <div
-                    className="inline-flex items-center gap-2 text-sm font-medium transition-colors"
-                    style={{ color: world.paletteAccent }}
-                  >
-                    <span>{world.cta}</span>
-                    <EnterIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        {/* Volume II (Newest Additions — showcased first for immediate discovery!) */}
+        <section aria-label={copy.volumeTwoTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#e0b46a]">
+            {copy.volumeTwoTitle}
+          </h2>
+          {renderGrid(vol2)}
         </section>
 
-        {/* Quiet architectural colophon */}
+        {/* Volume I */}
+        <section aria-label={copy.volumeOneTitle} className="mt-12 space-y-5">
+          <h2 className="text-sm font-medium text-[#cfc6b8]">
+            {copy.volumeOneTitle}
+          </h2>
+          {renderGrid(vol1)}
+        </section>
+
         <footer className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#a99f91] sm:flex-row sm:items-center sm:justify-between">
           <span>{copy.colophonLeft}</span>
           <span>{copy.colophonRight}</span>

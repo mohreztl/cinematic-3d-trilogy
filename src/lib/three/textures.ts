@@ -289,3 +289,124 @@ export function createFlaconPlaqueTexture(
   texture.needsUpdate = true;
   return texture;
 }
+
+/**
+ * Generates smoked aged walnut timber grain textures for Aurum plinth.
+ */
+export function createWalnutTextures(anisotropy = 4): PBRTextureSet {
+  const size = 512;
+  const [albedoCanvas, aCtx] = createCanvas(size);
+  const [bumpCanvas, bCtx] = createCanvas(size);
+  const [roughCanvas, rCtx] = createCanvas(size);
+
+  aCtx.fillStyle = "#4b2e1c";
+  aCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = "#808080";
+  bCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = "#7a7a7a";
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const wave =
+      Math.sin(y * 0.055) * 0.5 +
+      Math.sin(y * 0.19) * 0.3 +
+      Math.cos(y * 0.42) * 0.2;
+    const r = Math.round(76 + wave * 24);
+    const g = Math.round(47 + wave * 15);
+    const b = Math.round(29 + wave * 10);
+    aCtx.fillStyle = `rgb(${r},${g},${b})`;
+    aCtx.fillRect(0, y, size, 1);
+
+    const bv = Math.round(128 + wave * 22);
+    bCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
+    bCtx.fillRect(0, y, size, 1);
+
+    const rv = Math.round(115 + wave * 24);
+    rCtx.fillStyle = `rgb(${rv},${rv},${rv})`;
+    rCtx.fillRect(0, y, size, 1);
+  }
+
+  return {
+    map: configureTexture(albedoCanvas, 2, 1, true, anisotropy),
+    bumpMap: configureTexture(bumpCanvas, 2, 1, false, anisotropy),
+    roughnessMap: configureTexture(roughCanvas, 2, 1, false, anisotropy),
+  };
+}
+
+/**
+ * Generates concentric audiophile LP micro-grooves + colored center label texture.
+ */
+export function createVinylRecordTexture(
+  labelHex: string,
+  title: string,
+): { map: THREE.CanvasTexture; bumpMap: THREE.CanvasTexture } {
+  const size = 512;
+  const cx = size / 2;
+  const cy = size / 2;
+  const [albedoCanvas, aCtx] = createCanvas(size);
+  const [bumpCanvas, bCtx] = createCanvas(size);
+
+  // Glossy virgin black vinyl
+  aCtx.fillStyle = "#0e0d0d";
+  aCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = "#808080";
+  bCtx.fillRect(0, 0, size, size);
+
+  // Fine concentric audio micro-grooves with subtle track bands
+  for (let r = 84; r < 248; r += 2) {
+    const isBandGap = r === 138 || r === 192;
+    aCtx.strokeStyle = isBandGap
+      ? "rgba(255,255,255,0.16)"
+      : r % 4 === 0
+        ? "rgba(255,235,205,0.09)"
+        : "rgba(0,0,0,0.65)";
+    aCtx.lineWidth = isBandGap ? 2.5 : 1;
+    aCtx.beginPath();
+    aCtx.arc(cx, cy, r, 0, Math.PI * 2);
+    aCtx.stroke();
+
+    bCtx.strokeStyle = r % 4 === 0 ? "#c8c8c8" : "#383838";
+    bCtx.lineWidth = 1;
+    bCtx.beginPath();
+    bCtx.arc(cx, cy, r, 0, Math.PI * 2);
+    bCtx.stroke();
+  }
+
+  // Center audiophile paper label
+  aCtx.fillStyle = labelHex;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, 78, 0, Math.PI * 2);
+  aCtx.fill();
+
+  aCtx.strokeStyle = "rgba(20,16,12,0.55)";
+  aCtx.lineWidth = 2;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, 70, 0, Math.PI * 2);
+  aCtx.stroke();
+
+  aCtx.fillStyle = "#16120e";
+  aCtx.textAlign = "center";
+  aCtx.textBaseline = "middle";
+  aCtx.font = "700 13px Georgia, serif";
+  aCtx.fillText("AURUM REFERENCE", cx, cy - 34);
+  aCtx.font = "500 11px sans-serif";
+  aCtx.fillText(title.slice(0, 18), cx, cy + 36);
+
+  // Center spindle hole
+  aCtx.fillStyle = "#090808";
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, 8, 0, Math.PI * 2);
+  aCtx.fill();
+
+  const map = new THREE.CanvasTexture(albedoCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  map.needsUpdate = true;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.anisotropy = 4;
+  bumpMap.needsUpdate = true;
+
+  return { map, bumpMap };
+}
+

@@ -1,7 +1,8 @@
 import type { Locale } from "./types";
 
 export interface PortalWorldCard {
-  slug: "qasr" | "nereid" | "soraia";
+  slug: "qasr" | "nereid" | "soraia" | "aurum" | "kineta" | "verdant";
+  volume: 1 | 2;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -22,6 +23,8 @@ export interface PortalDictionary {
   scrollHint: string;
   heroTitle: string;
   heroSubtitle: string;
+  volumeOneTitle: string;
+  volumeTwoTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -37,12 +40,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "سه جهانِ ساخته‌شده از نور، آب و بلور",
+    heroTitle: "شش جهانِ سینماتیک از نور، آب، بلور، صدا، باد و برگ",
     heroSubtitle:
-      "سه لندینگ پیج سینماتیک با رندر زندهٔ WebGL، شیدرهای اختصاصی و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
+      "مجموعهٔ شش لندینگ پیج سه‌بعدی با رندر زندهٔ WebGL، شیدرهای اختصاصی GLSL و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
+    volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
+    volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     worlds: [
       {
         slug: "qasr",
+        volume: 1,
         romanIndex: "I",
         brand: "قصرِ نور",
         discipline: "معماری سنگ و نور",
@@ -56,6 +62,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "nereid",
+        volume: 1,
         romanIndex: "II",
         brand: "نِرِئید",
         discipline: "مهندسی دریایی الکتریکی",
@@ -69,6 +76,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "soraia",
+        volume: 1,
         romanIndex: "III",
         brand: "ثریا آتلیه",
         discipline: "عطرسازی هنری و کیمیاگری گیاهی",
@@ -79,6 +87,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "ورود به ثریا آتلیه",
         paletteAccent: "#E39A3B",
         paletteBg: "#130B12",
+      },
+      {
+        slug: "aurum",
+        volume: 2,
+        romanIndex: "IV",
+        brand: "اوروم آکوستیکا",
+        discipline: "صدای مرجع آنالوگ و لامپی",
+        title: "صفحه‌گردان برنجیِ شناور و لامپ ۳۰۰B",
+        summary:
+          "پلاتر برنجی هجده‌کیلویی با بازوی کربنی متحرک، دو لامپ فروزان کلاس A، حلقه‌های هارمونیک زنده و سنتز صدای محیطی.",
+        craftNote: "بازوی متحرک · لامپ ۳۰۰B فروزان · سنتز صدای Web Audio",
+        cta: "ورود به اوروم آکوستیکا",
+        paletteAccent: "#E0B46A",
+        paletteBg: "#14110E",
+      },
+      {
+        slug: "kineta",
+        volume: 2,
+        romanIndex: "V",
+        brand: "کینتا ایوو",
+        discipline: "هایپر-جی‌تی الکتریکی و آیرودینامیک",
+        title: "کوپه کربنی در تونل باد زنده",
+        summary:
+          "خودروی الکتریکی ۱٬۲۸۰ اسبی با بال عقب فعال، چرخ‌های توربینی، خطوط زندهٔ جریان هوا و پیکربندی آنی رنگ سرامیکی.",
+        craftNote: "خطوط تونل باد GLSL · اسپویلر فعال · شبیه‌ساز داون‌فورس",
+        cta: "ورود به کینتا ایوو",
+        paletteAccent: "#FF453A",
+        paletteBg: "#0D1016",
+      },
+      {
+        slug: "verdant",
+        volume: 2,
+        romanIndex: "VI",
+        brand: "وردانت بایوم",
+        discipline: "معماری زنده و باغ شیشه‌ای",
+        title: "زیست‌کرهٔ ژئودزیک مس و بلور",
+        summary:
+          "گنبد شیشه‌ای بدون ستون با درختان سه‌بعدیِ مواج، سه ریزارقلیم زنده، چرخهٔ شبنم و گرده‌های زیست‌تاب معلق.",
+        craftNote: "گنبد ژئودزیک مس · سه ریزارقلیم زنده · مه زیست‌تاب",
+        cta: "ورود به وردانت بایوم",
+        paletteAccent: "#43D18E",
+        paletteBg: "#081713",
       },
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
@@ -93,12 +143,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Three worlds sculpted in stone, ocean, and crystal",
+    heroTitle: "Six worlds sculpted in stone, ocean, crystal, sound, wind, and leaf",
     heroSubtitle:
-      "A curated trilogy of real-time WebGL landing pages with custom GLSL shaders, interactive physical materials, and native Persian, English, and Arabic editions.",
+      "A curated six-piece collection of real-time WebGL landing pages with custom GLSL shaders, interactive physical materials, and native Persian, English, and Arabic editions.",
+    volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
+    volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     worlds: [
       {
         slug: "qasr",
+        volume: 1,
         romanIndex: "I",
         brand: "Qasr Al-Noor",
         discipline: "Architectural Light & Monolith",
@@ -112,6 +165,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "nereid",
+        volume: 1,
         romanIndex: "II",
         brand: "Nereid Yachts",
         discipline: "Electric Hydrofoil Marine",
@@ -125,6 +179,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "soraia",
+        volume: 1,
         romanIndex: "III",
         brand: "Soraia Atelier",
         discipline: "Haute Parfumerie & Botanical Alchemy",
@@ -135,6 +190,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "Enter Soraia Atelier",
         paletteAccent: "#E39A3B",
         paletteBg: "#130B12",
+      },
+      {
+        slug: "aurum",
+        volume: 2,
+        romanIndex: "IV",
+        brand: "Aurum Acoustica",
+        discipline: "Reference Analog Audio & Valves",
+        title: "Magnetic-Float Brass Turntable & 300B Triodes",
+        summary:
+          "An 18.4 kg machined brass platter with articulated carbon tonearm, glowing Class-A vacuum tubes, harmonic wave rings, and optional Web Audio synthesis.",
+        craftNote: "Articulated tonearm · Glowing 300B valves · Web Audio synth",
+        cta: "Enter Aurum Acoustica",
+        paletteAccent: "#E0B46A",
+        paletteBg: "#14110E",
+      },
+      {
+        slug: "kineta",
+        volume: 2,
+        romanIndex: "V",
+        brand: "Kineta Evo",
+        discipline: "Electric Hyper-GT & Active Aero",
+        title: "Carbon Coupe in a Live Wind Tunnel",
+        summary:
+          "A 1,280 hp tri-motor electric coupe with animated GLSL laminar airflow ribbons, active rear wing actuation, and ceramic paint tuning.",
+        craftNote: "GLSL wind streamlines · Active rear wing · Downforce sim",
+        cta: "Enter Kineta Evo",
+        paletteAccent: "#FF453A",
+        paletteBg: "#0D1016",
+      },
+      {
+        slug: "verdant",
+        volume: 2,
+        romanIndex: "VI",
+        brand: "Verdant Biome",
+        discipline: "Living Glasshouse Architecture",
+        title: "Geodesic Copper & Crystal Biosphere",
+        summary:
+          "A column-free geodesic glass conservatory sheltering swaying procedural canopy foliage, three live microclimates, and bioluminescent dew mist.",
+        craftNote: "Copper geodesic dome · Live microclimates · Biolume pollen",
+        cta: "Enter Verdant Biome",
+        paletteAccent: "#43D18E",
+        paletteBg: "#081713",
       },
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
@@ -149,12 +246,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "ثلاثة عوالم منحوتة من الضوء والماء والبلور",
+    heroTitle: "ستة عوالم منحوتة من الضوء والماء والبلور والصوت والريح والورق",
     heroSubtitle:
-      "ثلاث صفحات هبوط سينمائية بتصيير حي عبر WebGL ومظللات مخصصة وصياغة أصيلة باللغات العربية والفارسية والإنجليزية.",
+      "مجموعة من ست صفحات هبوط سينمائية بتصيير حي عبر WebGL ومظللات GLSL مخصصة وصياغة أصيلة باللغات العربية والفارسية والإنجليزية.",
+    volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
+    volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     worlds: [
       {
         slug: "qasr",
+        volume: 1,
         romanIndex: "I",
         brand: "قصر النور",
         discipline: "عمارة الحجر والضوء",
@@ -168,6 +268,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "nereid",
+        volume: 1,
         romanIndex: "II",
         brand: "نيريد",
         discipline: "هندسة اليخوت الكهربائية",
@@ -181,6 +282,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       {
         slug: "soraia",
+        volume: 1,
         romanIndex: "III",
         brand: "ثريا أتيليه",
         discipline: "العطور الرفيعة وكيمياء النبات",
@@ -191,6 +293,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "ادخل ثريا أتيليه",
         paletteAccent: "#E39A3B",
         paletteBg: "#130B12",
+      },
+      {
+        slug: "aurum",
+        volume: 2,
+        romanIndex: "IV",
+        brand: "أوروم أكوستيكا",
+        discipline: "الصوت التماثلي المرجعي والصمامات",
+        title: "مشغّل أسطوانات نحاسي معلق وصمامات 300B",
+        summary:
+          "قرص نحاسي بوزن 18.4 كغ مع ذراع كربونية متحركة، صمامات متوهّجة من الفئة A، موجات هارمونية حية وتوليف صوتي اختياري.",
+        craftNote: "ذراع كربونية حية · صمامات 300B · توليف Web Audio",
+        cta: "ادخل أوروم أكوستيكا",
+        paletteAccent: "#E0B46A",
+        paletteBg: "#14110E",
+      },
+      {
+        slug: "kineta",
+        volume: 2,
+        romanIndex: "V",
+        brand: "كينيتا إيفو",
+        discipline: "هايبر-جي تي كهربائية ونفق رياح",
+        title: "كوبيه كربونية في نفق رياح حي",
+        summary:
+          "سيارة كهربائية بقوة 1,280 حصاناً مع خطوط تدفق هواء GLSL حية وجناح خلفي نشط وتبديل فوري لطلاء السيراميك.",
+        craftNote: "خطوط نفق الرياح · جناح خلفي نشط · محاكي القوة السفلية",
+        cta: "ادخل كينيتا إيفو",
+        paletteAccent: "#FF453A",
+        paletteBg: "#0D1016",
+      },
+      {
+        slug: "verdant",
+        volume: 2,
+        romanIndex: "VI",
+        brand: "فيردانت بايوم",
+        discipline: "العمارة النباتية الحية",
+        title: "محيط حيوي جيوديسي من النحاس والبلور",
+        summary:
+          "قبة زجاجية حرة الامتداد تحتضن شجرة حيوية متمايلة، ثلاثة مناخات مصغّرة حية وضباب ندى متوهّج.",
+        craftNote: "قبة نحاسية جيوديسية · مناخات حية · ضباب مضيء",
+        cta: "ادخل فيردانت بايوم",
+        paletteAccent: "#43D18E",
+        paletteBg: "#081713",
       },
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",

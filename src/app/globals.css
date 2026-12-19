@@ -121,6 +121,27 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(227, 154, 59, 0.42);
 }
 
+.theme-aurum {
+  --selection-bg: rgba(224, 180, 106, 0.32);
+  --selection-fg: #faf5ec;
+  --scrollbar-track: #0e0d0c;
+  --scrollbar-thumb: rgba(224, 180, 106, 0.42);
+}
+
+.theme-kineta {
+  --selection-bg: rgba(255, 69, 58, 0.32);
+  --selection-fg: #f4f7fa;
+  --scrollbar-track: #0b0c10;
+  --scrollbar-thumb: rgba(255, 69, 58, 0.45);
+}
+
+.theme-verdant {
+  --selection-bg: rgba(67, 209, 142, 0.28);
+  --selection-fg: #eff7f2;
+  --scrollbar-track: #071612;
+  --scrollbar-thumb: rgba(67, 209, 142, 0.4);
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 2px solid currentColor;
@@ -151,4 +172,29 @@ input[type="range"].marine-slider::-webkit-slider-thumb {
   margin-top: -7px;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(4, 11, 20, 0.7);
+}
+
+input[type="range"].kineta-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"].kineta-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(94, 200, 255, 0.55), rgba(255, 69, 58, 0.92));
+}
+
+input[type="range"].kineta-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff453a;
+  border: 2px solid #0b0c10;
+  margin-top: -7px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
