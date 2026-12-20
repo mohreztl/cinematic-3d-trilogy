@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import {
   Activity,
   Flame,
@@ -37,6 +37,7 @@ export function EmberfallLanding() {
   const copy = EMBERFALL_CONTENT[locale];
   const portalCopy = PORTAL_CONTENT[locale];
 
+  const [sceneReady, setSceneReady] = useState(false);
   const [infusion, setInfusion] = useState<RelicInfusionId>("ember");
   const [heroClass, setHeroClass] = useState<HeroClassId>("knight");
   const [strikeCount, setStrikeCount] = useState(0);
@@ -45,6 +46,10 @@ export function EmberfallLanding() {
   const [critPop, setCritPop] = useState<{ id: number; text: string } | null>(
     null,
   );
+
+  const handleSceneReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
 
   // Oath email form
   const [email, setEmail] = useState("");
@@ -77,13 +82,31 @@ export function EmberfallLanding() {
   };
 
   return (
-    <div className="theme-emberfall relative min-h-screen bg-[#0c0706] font-sans-body text-[#fef3e7]">
+    <div className="theme-emberfall relative min-h-screen bg-[#0a0605] font-sans-body text-[#fef3e7]">
       <EmberfallCanvas
         infusion={infusion}
         strikeCount={strikeCount}
         reduceShake={reduceShake}
         dir={dir}
+        onReady={handleSceneReady}
       />
+
+      {/* Smooth Shrine Forge Reveal Veil (prevents initial PBR shader pop-in) */}
+      <div
+        aria-hidden={sceneReady}
+        className={cn(
+          "pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0605] transition-opacity duration-700",
+          sceneReady ? "opacity-0" : "opacity-100",
+        )}
+      >
+        <Flame className="h-7 w-7 text-[#f97316]" aria-hidden="true" />
+        <p className="mt-3 font-serif-editorial text-lg text-[#fef3e7]">
+          {copy.brand}
+        </p>
+        <div className="mt-3 h-0.5 w-32 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-[#f97316]" />
+        </div>
+      </div>
 
       <TopNav
         brand={copy.brand}
