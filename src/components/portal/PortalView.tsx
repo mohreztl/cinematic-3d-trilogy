@@ -22,6 +22,7 @@ export function PortalView() {
   const vol3 = copy.worlds.filter((w) => w.volume === 3);
   const vol4 = copy.worlds.filter((w) => w.volume === 4);
   const vol5 = copy.worlds.filter((w) => w.volume === 5);
+  const vol6 = copy.worlds.filter((w) => w.volume === 6);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -34,7 +35,9 @@ export function PortalView() {
           world.slug === "monolith" ||
           world.slug === "kronos" ||
           world.slug === "aura-glass" ||
-          world.slug === "lumen-vault";
+          world.slug === "lumen-vault" ||
+          world.slug === "valkyrie" ||
+          world.slug === "driftline";
         return (
           <Link
             key={world.slug}
@@ -131,8 +134,16 @@ export function PortalView() {
           </p>
         </section>
 
+        {/* Volume VI — Newest AAA Game-Style 3D Worlds */}
+        <section aria-label={copy.volumeSixTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#f59e0b]">
+            {copy.volumeSixTitle}
+          </h2>
+          {renderGrid(vol6)}
+        </section>
+
         {/* Volume V — Optical Glassmorphism Editions */}
-        <section aria-label={copy.volumeFiveTitle} className="mt-14 space-y-5">
+        <section aria-label={copy.volumeFiveTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#7aa7ff]">
             {copy.volumeFiveTitle}
           </h2>

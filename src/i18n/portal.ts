@@ -16,8 +16,11 @@ export interface PortalWorldCard {
     | "kronos"
     | "aura-glass"
     | "lumen-vault"
-    | "velvet-cloud";
-  volume: 1 | 2 | 3 | 4 | 5;
+    | "velvet-cloud"
+    | "valkyrie"
+    | "emberfall"
+    | "driftline";
+  volume: 1 | 2 | 3 | 4 | 5 | 6;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -43,6 +46,7 @@ export interface PortalDictionary {
   volumeThreeTitle: string;
   volumeFourTitle: string;
   volumeFiveTitle: string;
+  volumeSixTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -58,14 +62,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "پانزده قالبِ سه‌زبانه — ۱۲ جهان سینماتیک سه‌بعدی و ۳ قالب شیشه‌مورفیسم اپتیکال",
+    heroTitle: "هجده قالبِ سه‌زبانه — بازی‌های سه‌بعدی، جهان‌های سینماتیک و شیشه‌مورفیسم",
     heroSubtitle:
-      "کلکسیون کامل پانزده لندینگ پیج پرمیوم با رندر زندهٔ WebGL، نورپردازی استودیویی سافت‌باکس، مدل‌های دقیق CAD و سیستم شیشه‌مورفیسم واقعی به سه زبان فارسی، انگلیسی و عربی.",
+      "کلکسیون هجده لندینگ پیج پرمیوم شامل ۳ قالب سبک بازی با حس ضربه (Game Feel)، ۳ قالب Glassmorphism اپتیکال و ۱۲ جهان سینماتیک سه‌بعدی به سه زبان فارسی، انگلیسی و عربی.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
-    volumeFourTitle: "مجموعهٔ چهارم (جدید · سینماتیک سه‌بعدی) · پیانو کنسرتی، لوستر کوانتومی و ربات ۶ محوره",
-    volumeFiveTitle: "مجموعهٔ پنجم (جدید · Glassmorphism اپتیکال) · شیشهٔ روز، خزانهٔ دودی و استودیوی دوطیفی",
+    volumeFourTitle: "مجموعهٔ چهارم · پیانو کنسرتی، لوستر کوانتومی و ربات ۶ محوره",
+    volumeFiveTitle: "مجموعهٔ پنجم · Glassmorphism اپتیکال (روز، دودی و دوطیفی)",
+    volumeSixTitle: "مجموعهٔ ششم (جدید · سبک بازی AAA) · مِکای مداری، فانتزی تاریک و مسابقهٔ نئونی",
     worlds: [
       {
         slug: "qasr",
@@ -277,6 +282,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#F472B6",
         paletteBg: "#0D0814",
       },
+      {
+        slug: "valkyrie",
+        volume: 6,
+        romanIndex: "XVI",
+        brand: "والکری زیرو",
+        discipline: "بازی اکشن مِکا · Sci-Fi",
+        title: "آشیانهٔ مِکای ۱۸ متری با سپر فرسنل و لرزش ضربه",
+        summary:
+          "سایت لانچ بازی اکشن مِکا با ریل‌گان‌های شانه، گنبد سپر انرژی GLSL، شلیک آزمایشی با لرزش Trauma و Hit-Stop و آشیانهٔ شخصی‌سازی.",
+        craftNote: "شیدر سپر فرسنل · Hit-Stop و Trauma Shake · HUD تاکتیکی",
+        cta: "ورود به والکری زیرو",
+        paletteAccent: "#F59E0B",
+        paletteBg: "#070B11",
+      },
+      {
+        slug: "emberfall",
+        volume: 6,
+        romanIndex: "XVII",
+        brand: "امبرفال",
+        discipline: "بازی فانتزی تاریک · Action-RPG",
+        title: "محراب شمشیر رونیک مذاب و تاجِ خاکستر",
+        summary:
+          "تجربهٔ اکشن-نقش‌آفرینی Soulslike با شمشیر رونیکِ شیدر گدازه، تاج معلق آهنی، ۳ دمش جادویی زنده و برگهٔ انتخاب کلاس مبارز.",
+        craftNote: "شیدر رون مذاب · ذرات اخگر · انتخابگر کلاس RPG",
+        cta: "ورود به امبرفال",
+        paletteAccent: "#F97316",
+        paletteBg: "#0C0706",
+      },
+      {
+        slug: "driftline",
+        volume: 6,
+        romanIndex: "XVIII",
+        brand: "دریفت‌لاین ۲۰۹۹",
+        discipline: "بازی مسابقه‌ای آرکید · Cyberpunk",
+        title: "سفینهٔ ضدگرانش روی بزرگراه نئونی بی‌انتها",
+        summary:
+          "مسابقهٔ سایبرپانک پرسرعت با بزرگراه شیدر بی‌انتها، تزریق زندهٔ نیترو بوست (۱۴۲۰ کیلومتر بر ساعت)، تغییر پیست و جدول رکوردها.",
+        craftNote: "بزرگراه GLSL بی‌نهایت · نیترو بوست با FOV Punch · ۳ پیست",
+        cta: "ورود به دریفت‌لاین ۲۰۹۹",
+        paletteAccent: "#06B6D4",
+        paletteBg: "#060412",
+      },
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -290,14 +337,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Fifteen trilingual templates — 12 cinematic 3D worlds & 3 optical Glassmorphism editions",
+    heroTitle: "Eighteen trilingual templates — AAA game worlds, cinematic 3D & optical Glassmorphism",
     heroSubtitle:
-      "A curated collection of fifteen real-time WebGL landing pages featuring softbox studio HDRI CAD realism and layered optical glassmorphism in Persian, English, and Arabic.",
+      "A curated exhibition of eighteen real-time WebGL landing pages spanning AAA game-feel worlds, optical glassmorphism, and studio CAD showcases in Persian, English, and Arabic.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
-    volumeFourTitle: "Volume IV (New · Cinematic 3D) · Concert Grand, Cryo Chandelier & 6-Axis Robotics",
-    volumeFiveTitle: "Volume V (New · Optical Glassmorphism) · Daylight Pearl, Smoked Obsidian & Dichroic Sunset",
+    volumeFourTitle: "Volume IV · Concert Grand, Cryo Chandelier & 6-Axis Robotics",
+    volumeFiveTitle: "Volume V · Optical Glassmorphism (Daylight, Obsidian & Dichroic)",
+    volumeSixTitle: "Volume VI (New · AAA Game Editions) · Mecha Action, Dark Fantasy RPG & Cyber Racer",
     worlds: [
       {
         slug: "qasr",
@@ -509,6 +557,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#F472B6",
         paletteBg: "#0D0814",
       },
+      {
+        slug: "valkyrie",
+        volume: 6,
+        romanIndex: "XVI",
+        brand: "Valkyrie Zero",
+        discipline: "Sci-Fi Mecha Action Game",
+        title: "Orbital Warframe Hangar & Fresnel Hex Shield",
+        summary:
+          "AAA mecha launch site featuring articulated shoulder railguns, GLSL Fresnel energy dome, trauma camera shake & hit-stop salvo test, and live loadout telemetry.",
+        craftNote: "Fresnel shield shader · Trauma shake & hit-stop · Tactical HUD",
+        cta: "Enter Valkyrie Zero",
+        paletteAccent: "#F59E0B",
+        paletteBg: "#070B11",
+      },
+      {
+        slug: "emberfall",
+        volume: 6,
+        romanIndex: "XVII",
+        brand: "Emberfall",
+        discipline: "Dark Fantasy Action-RPG",
+        title: "Runic Basalt Greatsword & Cinder Crown Shrine",
+        summary:
+          "Soulslike dark fantasy showcase with molten GLSL rune blade, levitating iron crown, rising ember sparks, live relic infusions, and playable RPG class selector.",
+        craftNote: "Molten rune shader · Forge hit-stop · RPG class sheet",
+        cta: "Enter Emberfall",
+        paletteAccent: "#F97316",
+        paletteBg: "#0C0706",
+      },
+      {
+        slug: "driftline",
+        volume: 6,
+        romanIndex: "XVIII",
+        brand: "Driftline 2099",
+        discipline: "Cyberpunk Arcade Racer",
+        title: "AG-99 Anti-Gravity Interceptor & Neon Highway",
+        summary:
+          "High-velocity synthwave arcade racer with endless scrolling GLSL neon grid, live plasma nitro overdrive (1,420 km/h) with FOV punch, and circuit switcher.",
+        craftNote: "Scrolling GLSL highway · Nitro FOV punch · 3 neon circuits",
+        cta: "Enter Driftline 2099",
+        paletteAccent: "#06B6D4",
+        paletteBg: "#060412",
+      },
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -522,14 +612,15 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "خمسة عشر قالباً ثلاثي اللغات — 12 عالماً سينمائياً ثلاثي الأبعاد و3 قوالب زجاجية بصرية",
+    heroTitle: "ثمانية عشر قالباً ثلاثي اللغات — عوالم ألعاب AAA، ثلاثية الأبعاد، والزجاج البصري",
     heroSubtitle:
-      "مجموعة من خمس عشرة صفحة هبوط فاخرة تجمع تصيير WebGL الحي وإضاءة الاستوديو الاحترافية ونظام Glassmorphism البصري باللغات العربية والفارسية والإنجليزية.",
+      "مجموعة من ثماني عشرة صفحة هبوط فاخرة تشمل 3 قوالب بأسلوب الألعاب التفاعلية، و3 قوالب Glassmorphism بصرية، و12 عالماً سينمائياً ثلاثي الأبعاد بالعربية والفارسية والإنجليزية.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
-    volumeFourTitle: "المجموعة الرابعة (جديد · سينماتيك ثلاثي الأبعاد) · بيانو الحفلات، ثريا الكوانتم وذراع الروبوت",
-    volumeFiveTitle: "المجموعة الخامسة (جديد · Glassmorphism بصري) · الزجاج النهاري، الخزينة المدخّنة واستوديو الغسق",
+    volumeFourTitle: "المجموعة الرابعة · بيانو الحفلات، ثريا الكوانتم وذراع الروبوت",
+    volumeFiveTitle: "المجموعة الخامسة · Glassmorphism بصري (النهاري، المدخّن والطيفي)",
+    volumeSixTitle: "المجموعة السادسة (جديد · أسلوب ألعاب AAA) · ميكا مدارية، فانتازيا مظلمة وسباق نيون",
     worlds: [
       {
         slug: "qasr",
@@ -740,6 +831,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "ادخل فيلفيت كلاود",
         paletteAccent: "#F472B6",
         paletteBg: "#0D0814",
+      },
+      {
+        slug: "valkyrie",
+        volume: 6,
+        romanIndex: "XVI",
+        brand: "فالكيري زيرو",
+        discipline: "لعبة أكشن ميكا · خيال علمي",
+        title: "حظيرة الميكا المدارية ودرع فرسنل السداسي",
+        summary:
+          "موقع إطلاق لعبة أكشن ميكا بمدافع ريل-غان، وقبة طاقة GLSL، واختبار إطلاق مع اهتزاز Trauma وتجميد Hit-Stop ومؤشرات تجهيز حية.",
+        craftNote: "مظلّل درع فرسنل · Hit-Stop واهتزاز · واجهة HUD تكتيكية",
+        cta: "ادخل فالكيري زيرو",
+        paletteAccent: "#F59E0B",
+        paletteBg: "#070B11",
+      },
+      {
+        slug: "emberfall",
+        volume: 6,
+        romanIndex: "XVII",
+        brand: "إمبرفول",
+        discipline: "لعبة فانتازيا مظلمة · Action-RPG",
+        title: "محراب السيف الروني المصهور وتاج الرماد",
+        summary:
+          "تجربة Soulslike فانتازية بسيف روني متوهج وتاج حديدي معلّق وشرارات جمر متصاعدة مع 3 سحر للنصل واختيار فئة المقاتل.",
+        craftNote: "مظلّل الرون المصهور · شرارات جمر · ورقة فئات RPG",
+        cta: "ادخل إمبرفول",
+        paletteAccent: "#F97316",
+        paletteBg: "#0C0706",
+      },
+      {
+        slug: "driftline",
+        volume: 6,
+        romanIndex: "XVIII",
+        brand: "دريفت لاين 2099",
+        discipline: "لعبة سباق آركيد · سايبرنك",
+        title: "مركبة مضادة للجاذبية فوق طريق النيون اللانهائي",
+        summary:
+          "سباق آركيد فائق السرعة فوق طريق GLSL نيون متدفق مع بوست نيترو فوري (1,420 كم/س) وتبديل فوري للحلبات ولوحة صدارة.",
+        craftNote: "طريق GLSL لانهائي · نيترو مع تمدد FOV · 3 حلبات نيون",
+        cta: "ادخل دريفت لاين 2099",
+        paletteAccent: "#06B6D4",
+        paletteBg: "#060412",
       },
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",

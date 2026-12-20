@@ -24,7 +24,10 @@ type PortalWorldKey =
   | "kronos"
   | "aura-glass"
   | "lumen-vault"
-  | "velvet-cloud";
+  | "velvet-cloud"
+  | "valkyrie"
+  | "emberfall"
+  | "driftline";
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -47,6 +50,9 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "aura-glass": new THREE.Color("#5b8cff"),
   "lumen-vault": new THREE.Color("#10b981"),
   "velvet-cloud": new THREE.Color("#f472b6"),
+  valkyrie: new THREE.Color("#f59e0b"),
+  emberfall: new THREE.Color("#f97316"),
+  driftline: new THREE.Color("#06b6d4"),
   none: new THREE.Color("#c9a97c"),
 };
 
@@ -319,13 +325,15 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
         worldKey === "aurum" ||
         worldKey === "valdoro" ||
         worldKey === "sonata" ||
-        worldKey === "aura-glass"
+        worldKey === "aura-glass" ||
+        worldKey === "valkyrie"
           ? -2.2 * rtlSign
           : worldKey === "soraia" ||
               worldKey === "verdant" ||
               worldKey === "celestia" ||
               worldKey === "kronos" ||
-              worldKey === "velvet-cloud"
+              worldKey === "velvet-cloud" ||
+              worldKey === "driftline"
             ? 2.2 * rtlSign
             : 0;
       const goalX = baseGoalX * (window.innerWidth < 768 ? 0.45 : 1);

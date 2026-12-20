@@ -61,9 +61,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 15 Cinematic 3D & Optical Glassmorphism Experiences",
+  title: "Atelier Trois — 18 Game-Style, Cinematic 3D & Glassmorphism Worlds",
   description:
-    "Fifteen real-time trilingual (Persian, English, Arabic) landing pages: 12 cinematic 3D WebGL worlds and 3 optical Glassmorphism editions.",
+    "Eighteen real-time trilingual (Persian, English, Arabic) landing pages: 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
 };
 
 export default function RootLayout({

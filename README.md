@@ -1,8 +1,22 @@
-# Cinematic 3D & Optical Glassmorphism Collection — Atelier Trois (15 Trilingual Worlds)
+# Cinematic 3D, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (18 Trilingual Worlds)
 
-Fifteen trilingual (**Persian · English · Arabic**, with full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **photographic softbox HDRI lighting**, **precision mechanical CAD geometries**, **custom GLSL shaders**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Eighteen trilingual (**Persian · English · Arabic**, with full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume VI — AAA Game-Style 3D Worlds (Trauma Shake · Hit-Stop · Tactical HUDs)
+
+16. **Valkyrie Zero (`/valkyrie`) — Sci-Fi Mecha Action Hangar**
+    - Multi-part articulated orbital combat warframe with twin deployable shoulder railguns (recoil + muzzle flash), rotating arc reactor, and custom **GLSL Fresnel hexagonal Aegis energy shield dome**
+    - Live **Combat Stance** switcher (`Assault / Aegis Shield / Overdrive`), test salvo with **trauma-based camera shake**, **overlapping-safe hit-stop**, floating damage pop, optional synthesized SFX, and **Reduce Shake** accessibility toggle
+17. **Emberfall (`/emberfall`) — Dark Fantasy Action-RPG (Soulslike)**
+    - Runic greatsword plunged into a fractured basalt shrine beneath a levitating shattered iron crown with **GLSL molten rune blade channels** and 240 swirling ember sparks
+    - Live **Relic Infusions** (`Molten Ember / Frostflame / Abyssal Void`), interactive shrine forge strike shockwave, and playable **RPG Class Selector** (`Ashen Knight / Crown Pyromancer / Shadow Warden`)
+18. **Driftline 2099 (`/driftline`) — Cyber-Arcade Anti-Gravity Racer**
+    - Sculpted **AG-99 Interceptor** hovering and banking over an endless scrolling **GLSL neon cyber-highway grid** with repeating speed gates and warp star streaks
+    - Interactive **Plasma Nitro Overdrive (`884 → 1,420 KM/H`)** with dynamic camera FOV punch, trauma engine rumble, 3 live neon circuit palettes, and leaderboard telemetry
 
 ---
 

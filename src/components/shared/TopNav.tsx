@@ -25,7 +25,10 @@ interface TopNavProps {
     | "kronos"
     | "aura-glass"
     | "lumen-vault"
-    | "velvet-cloud";
+    | "velvet-cloud"
+    | "valkyrie"
+    | "emberfall"
+    | "driftline";
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -79,7 +82,13 @@ export function TopNav({
                                 ? "bg-[#0c1420]/62 border-white/16 text-[#ecfdf5]"
                                 : world === "velvet-cloud"
                                   ? "bg-white/[0.08] border-white/22 text-[#fdf2f8]"
-                                  : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
+                                  : world === "valkyrie"
+                                    ? "bg-[#070b11]/82 border-[#f59e0b]/30 text-[#f8fafc]"
+                                    : world === "emberfall"
+                                      ? "bg-[#0e0806]/84 border-[#f97316]/30 text-[#fef3e7]"
+                                      : world === "driftline"
+                                        ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
+                                        : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
   const activePillTone =
     world === "qasr"
@@ -112,7 +121,13 @@ export function TopNav({
                                 ? "bg-[#10b981] text-[#04100b]"
                                 : world === "velvet-cloud"
                                   ? "bg-[#f472b6] text-[#140610]"
-                                  : "bg-[#f4efe8] text-[#0c0b0a]";
+                                  : world === "valkyrie"
+                                    ? "bg-[#f59e0b] text-[#090c10]"
+                                    : world === "emberfall"
+                                      ? "bg-[#f97316] text-[#120805]"
+                                      : world === "driftline"
+                                        ? "bg-[#06b6d4] text-[#05030f]"
+                                        : "bg-[#f4efe8] text-[#0c0b0a]";
 
   const fontBrandClass =
     world === "nereid" ||
@@ -121,7 +136,9 @@ export function TopNav({
     world === "monolith" ||
     world === "kronos" ||
     world === "aura-glass" ||
-    world === "lumen-vault"
+    world === "lumen-vault" ||
+    world === "valkyrie" ||
+    world === "driftline"
       ? "font-display-marine"
       : "font-serif-editorial";
 

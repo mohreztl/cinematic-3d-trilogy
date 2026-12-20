@@ -207,6 +207,64 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(244, 114, 182, 0.44);
 }
 
+/* Volume VI — AAA Game-Style Themes & Tactical HUD Polish */
+.theme-valkyrie {
+  --selection-bg: rgba(245, 158, 11, 0.34);
+  --selection-fg: #fffbeb;
+  --scrollbar-track: #070b11;
+  --scrollbar-thumb: rgba(245, 158, 11, 0.5);
+}
+
+.theme-emberfall {
+  --selection-bg: rgba(249, 115, 22, 0.36);
+  --selection-fg: #fff7ed;
+  --scrollbar-track: #0c0706;
+  --scrollbar-thumb: rgba(249, 115, 22, 0.5);
+}
+
+.theme-driftline {
+  --selection-bg: rgba(236, 72, 153, 0.36);
+  --selection-fg: #fdf2f8;
+  --scrollbar-track: #060412;
+  --scrollbar-thumb: rgba(6, 182, 212, 0.55);
+}
+
+.game-chamfer {
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+
+@keyframes game-number-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.84);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.96);
+  }
+}
+
+.animate-game-pop {
+  animation: game-number-pop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-game-pop {
+    animation: none;
+  }
+}
+
 .glass-pane-pearl {
   background: linear-gradient(
     145deg,
