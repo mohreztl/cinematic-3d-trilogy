@@ -2,13 +2,20 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { DriveModeId, PaintFinishId } from "@/i18n/kineta";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 interface KinetaCanvasProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -96,22 +103,21 @@ export function KinetaCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
     container.appendChild(renderer.domElement);
+
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0b0c10");
     scene.fog = new THREE.FogExp2("#0b0c10", 0.032);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.92;
-    roomEnv.dispose();
-    pmrem.dispose();
+    const studioEnv = createPhotoStudioEnvironment(renderer, "aerospaceCool");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 1.18;
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     camera.position.set(6.4, 2.05, 6.8);
@@ -482,6 +488,11 @@ export function KinetaCanvas({
     const streamlineGroup = new THREE.Group();
     scene.add(streamlineGroup);
 
+    // Grounded soft AO underbody contact shadow directly beneath the Hyper-GT chassis
+    const carShadow = createContactShadowMesh(7.6, 0.9, 0.012);
+    carShadow.scale.set(1.22, 0.56, 1);
+    scene.add(carShadow);
+
     for (let layer = 0; layer < 2; layer++) {
       const yLift = layer * 0.24;
       for (const zOff of streamlineOffsets) {
@@ -530,6 +541,8 @@ export function KinetaCanvas({
       1.18,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -546,6 +559,7 @@ export function KinetaCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 40;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -562,9 +576,11 @@ export function KinetaCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -635,6 +651,8 @@ export function KinetaCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

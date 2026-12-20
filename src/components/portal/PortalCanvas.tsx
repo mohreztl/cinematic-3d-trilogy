@@ -2,12 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 type PortalWorldKey =
   | "qasr"
@@ -85,22 +94,21 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       alpha: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
+    const visGuard = createVisibilityPauseController();
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0b0a09");
     scene.fog = new THREE.FogExp2("#0b0a09", 0.055);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.65;
-    roomEnv.dispose();
-    pmrem.dispose();
+    const studioEnv = createPhotoStudioEnvironment(renderer, "horologyGold");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 0.95;
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
     camera.position.set(0, 0.55, width < 768 ? 12.6 : 10.6);
@@ -247,7 +255,14 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
     floorDisc.position.y = -1.65;
     scene.add(floorDisc);
 
-    // Subtle atmospheric particle field
+    // Grounded soft AO contact shadows under the 3 hero exhibition totems
+    for (const sx of [-3.4, 0, 3.4]) {
+      const sh = createContactShadowMesh(3.6, 0.8, -1.63);
+      sh.position.x = sx;
+      scene.add(sh);
+    }
+
+    // Soft circular camera-lens bokeh atmospheric particles (replaces square points!)
     const particleCount = 260;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -257,27 +272,28 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
     }
     const particleGeom = new THREE.BufferGeometry();
     particleGeom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: "#e8d6b8",
-      size: 0.032,
-      transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    attachBokehAttributes(particleGeom, particleCount, 0.14, 0.38);
+    const particleBokeh = createSoftBokehMaterial({
+      coreColor: "#fff4de",
+      edgeColor: "#d4a15a",
+      scale: 205,
+      opacity: 0.72,
     });
-    const particles = new THREE.Points(particleGeom, particleMat);
+    const particles = new THREE.Points(particleGeom, particleBokeh.material);
     scene.add(particles);
 
-    // Post-processing
+    // Post-processing (Surgical Bloom + Cinema Vignette & Film Grain)
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.42,
-      0.5,
-      0.86,
+      0.34,
+      0.46,
+      1.05,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.38, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -294,6 +310,7 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       camera.aspect = w / h;
       camera.position.z = w < 768 ? 11.4 : 8.8;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -307,8 +324,11 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const t = timer.getElapsed();
       const motionScale = prefersReducedMotion ? 0.18 : 1;
+      particleBokeh.uniforms.uTime.value = t * motionScale;
+      tickCinemaGrade(cinemaPass, t);
 
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -340,6 +360,7 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       targetColor.copy(WORLD_ACCENTS[worldKey]);
 
       accentLight.color.lerp(targetColor, 0.05);
+      particleBokeh.uniforms.uEdgeColor.value.lerp(targetColor, 0.05);
       accentLight.position.x = THREE.MathUtils.lerp(accentLight.position.x, goalX * 1.15, 0.05);
 
       camera.position.x = THREE.MathUtils.lerp(
@@ -387,6 +408,8 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

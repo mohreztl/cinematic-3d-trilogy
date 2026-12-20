@@ -11,6 +11,15 @@ import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
 import { createGaugeDialTexture } from "@/lib/three/cadGeometry";
 import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
+import {
   createBrushedMetalTextures,
   createWalnutTextures,
 } from "@/lib/three/textures";
@@ -87,7 +96,7 @@ export function ValdoroCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -96,6 +105,7 @@ export function ValdoroCanvas({
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0d0b0a");
@@ -800,6 +810,30 @@ export function ValdoroCanvas({
     const steamParticles = new THREE.Points(steamGeo, steamMat);
     machine.add(steamParticles);
 
+    // Grounded soft AO contact shadow + warm Italian espresso bar dust bokeh motes
+    const barShadow = createContactShadowMesh(6.0, 0.85, 0.008);
+    barShadow.position.set(0, 0.008, 0.3);
+    scene.add(barShadow);
+
+    const moteCount = 90;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 9;
+      motePos[i * 3 + 1] = 0.4 + Math.random() * 5.4;
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    attachBokehAttributes(moteGeo, moteCount, 0.09, 0.25);
+    const cafeBokeh = createSoftBokehMaterial({
+      coreColor: "#fff2d6",
+      edgeColor: "#d99f54",
+      scale: 175,
+      opacity: 0.55,
+    });
+    const cafeMotes = new THREE.Points(moteGeo, cafeBokeh.material);
+    scene.add(cafeMotes);
+
     // 5-Act Cinematic Camera Rail
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(5.0, 3.2, 8.2),     // 0: Hero studio three-quarter portrait (full lever + glass)
@@ -827,6 +861,8 @@ export function ValdoroCanvas({
       1.22,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.34, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -843,6 +879,7 @@ export function ValdoroCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 48 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -863,8 +900,12 @@ export function ValdoroCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      cafeBokeh.uniforms.uTime.value = elapsed * motion;
+      cafeMotes.rotation.y = elapsed * 0.02 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -960,6 +1001,7 @@ export function ValdoroCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { StoneFinishId, SunPresetId } from "@/i18n/qasr";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import {
   createBrushedMetalTextures,
   createTravertineTextures,
@@ -137,7 +146,7 @@ export function QasrCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -146,18 +155,16 @@ export function QasrCanvas({
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     const fog = new THREE.FogExp2("#231912", 0.028);
     scene.fog = fog;
 
-    // Subtle procedural studio environment for metallic brass reflections
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.55;
-    roomEnv.dispose();
-    pmrem.dispose();
+    // High-contrast studio HDRI for gilded brass meridian & architectural stone speculars
+    const studioEnv = createPhotoStudioEnvironment(renderer, "horologyGold");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 0.85;
 
     const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 140);
     camera.position.set(0, 2.2, 13.5);
@@ -558,16 +565,19 @@ export function QasrCanvas({
     }
     const moteGeom = new THREE.BufferGeometry();
     moteGeom.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
-    const moteMat = new THREE.PointsMaterial({
-      color: "#ffdda6",
-      size: 0.04,
-      transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    attachBokehAttributes(moteGeom, moteCount, 0.12, 0.34);
+    const dustBokeh = createSoftBokehMaterial({
+      coreColor: "#fff6dd",
+      edgeColor: "#f2b866",
+      scale: 210,
+      opacity: 0.72,
     });
-    const dustMotes = new THREE.Points(moteGeom, moteMat);
+    const dustMotes = new THREE.Points(moteGeom, dustBokeh.material);
     sanctuary.add(dustMotes);
+
+    // Grounded soft AO contact shadow under the desert pavilion terrace
+    const pavilionShadow = createContactShadowMesh(16.5, 0.75, -0.44);
+    scene.add(pavilionShadow);
 
     // Scroll-driven Camera Curve (5 Cinematic Acts)
     const camPosCurve = new THREE.CatmullRomCurve3([
@@ -586,16 +596,18 @@ export function QasrCanvas({
       new THREE.Vector3(0, 2.8, 0),
     ]);
 
-    // Post-processing
+    // Post-processing (Surgical Bloom + Cinema Vignette & Film Grain)
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.38,
-      0.45,
-      0.86,
+      0.3,
+      0.44,
+      1.06,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.34, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer tracking
@@ -612,6 +624,7 @@ export function QasrCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 54 : 44;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -629,8 +642,11 @@ export function QasrCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      dustBokeh.uniforms.uTime.value = elapsed * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -658,6 +674,7 @@ export function QasrCanvas({
 
       // Update Sunbeam orientation toward sun
       beamMaterial.uniforms.uColor.value.lerp(goalColor.set(sunCfg.beamColor), 0.05);
+      dustBokeh.uniforms.uEdgeColor.value.lerp(goalColor.set(sunCfg.beamColor), 0.05);
       beamMaterial.uniforms.uOpacity.value = THREE.MathUtils.lerp(
         beamMaterial.uniforms.uOpacity.value,
         sunCfg.beamOpacity,
@@ -727,6 +744,8 @@ export function QasrCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

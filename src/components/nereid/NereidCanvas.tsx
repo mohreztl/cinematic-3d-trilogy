@@ -2,13 +2,21 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { FlightModeId, HullFinishId } from "@/i18n/nereid";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import { createTeakDeckTextures } from "@/lib/three/textures";
 
 interface NereidCanvasProps {
@@ -107,25 +115,23 @@ export function NereidCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#040b14");
     scene.fog = new THREE.FogExp2("#040b14", 0.024);
 
-    // Studio maritime reflections for clearcoat hull & panoramic glass
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.78;
-    roomEnv.dispose();
-    pmrem.dispose();
+    // High-contrast studio aerospace HDRI for clearcoat carbon hull & panoramic glass
+    const studioEnv = createPhotoStudioEnvironment(renderer, "aerospaceCool");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 1.08;
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 180);
     camera.position.set(7.5, 2.3, 8.8);
@@ -583,16 +589,38 @@ export function NereidCanvas({
       new THREE.Vector3(0, 0.85, 0.0),
     ]);
 
-    // Post-processing
+    // Subtle pelagic sea-spray bokeh droplets trailing past the hydrofoil
+    const sprayCount = 120;
+    const sprayPos = new Float32Array(sprayCount * 3);
+    for (let i = 0; i < sprayCount; i++) {
+      sprayPos[i * 3] = (Math.random() - 0.5) * 18;
+      sprayPos[i * 3 + 1] = 0.1 + Math.random() * 4.5;
+      sprayPos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+    }
+    const sprayGeo = new THREE.BufferGeometry();
+    sprayGeo.setAttribute("position", new THREE.BufferAttribute(sprayPos, 3));
+    attachBokehAttributes(sprayGeo, sprayCount, 0.1, 0.28);
+    const sprayBokeh = createSoftBokehMaterial({
+      coreColor: "#e6fffb",
+      edgeColor: "#38d9c0",
+      scale: 180,
+      opacity: 0.62,
+    });
+    const seaSpray = new THREE.Points(sprayGeo, sprayBokeh.material);
+    scene.add(seaSpray);
+
+    // Post-processing (Surgical Bloom + Cinema Vignette & Film Grain)
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.42,
-      0.45,
-      0.85,
+      0.32,
+      0.44,
+      1.04,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -609,6 +637,7 @@ export function NereidCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 54 : 42;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -627,9 +656,12 @@ export function NereidCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      sprayBokeh.uniforms.uTime.value = elapsed * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -650,6 +682,14 @@ export function NereidCanvas({
       );
       accentStripMaterial.color.lerp(goalColor.set(hullCfg.accent), 0.06);
       accentStripMaterial.emissive.lerp(goalColor.set(hullCfg.accent), 0.06);
+      sprayBokeh.uniforms.uEdgeColor.value.lerp(goalColor.set(hullCfg.accent), 0.06);
+      const sPos = sprayGeo.getAttribute("position") as THREE.BufferAttribute;
+      for (let i = 0; i < sprayCount; i++) {
+        let sz = sPos.getZ(i) - dt * currentWaveSpeed * 1.9 * motion;
+        if (sz < -8) sz = 8;
+        sPos.setZ(i, sz);
+      }
+      sPos.needsUpdate = true;
 
       // Actuate Flight Mode smoothly
       const modeCfg = FLIGHT_CONFIGS[flightModeRef.current];
@@ -729,6 +769,8 @@ export function NereidCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

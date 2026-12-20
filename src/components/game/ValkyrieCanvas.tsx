@@ -8,6 +8,16 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createBrushedMetalNormalMaps,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import { HitStopController, TraumaCameraShake } from "@/lib/game/juice";
 import type { MechCoatId, MechStanceId } from "@/i18n/valkyrie";
 
@@ -155,13 +165,20 @@ export function ValkyrieCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
+
+    const metalPbr = createBrushedMetalNormalMaps(
+      renderer.capabilities.getMaxAnisotropy(),
+      2,
+      2,
+    );
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#070b11");
@@ -204,6 +221,29 @@ export function ValkyrieCanvas({
     floor.receiveShadow = true;
     scene.add(floor);
 
+    // Grounded soft AO contact shadow + distant orbital hangar ribs for 18m scale
+    const contactShadow = createContactShadowMesh(7.6, 0.88, -1.495);
+    scene.add(contactShadow);
+
+    const hangarRibMat = new THREE.MeshStandardMaterial({
+      color: "#111824",
+      normalMap: metalPbr.normalMap,
+      roughnessMap: metalPbr.roughnessMap,
+      roughness: 0.62,
+      metalness: 0.78,
+    });
+    for (const [rx, rz] of [
+      [-6.2, -5.8],
+      [6.2, -5.8],
+      [-4.6, -9.2],
+      [4.6, -9.2],
+    ]) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.68, 12, 0.95), hangarRibMat);
+      rib.position.set(rx, 3.8, rz);
+      rib.rotation.z = rx < 0 ? -0.08 : 0.08;
+      scene.add(rib);
+    }
+
     const gantryRingMat = new THREE.MeshStandardMaterial({
       color: "#f59e0b",
       emissive: "#f59e0b",
@@ -237,6 +277,9 @@ export function ValkyrieCanvas({
 
     const armorMat = new THREE.MeshPhysicalMaterial({
       color: COAT_PALETTES.valkyrie.primary,
+      normalMap: metalPbr.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: metalPbr.roughnessMap,
       roughness: COAT_PALETTES.valkyrie.roughness,
       metalness: COAT_PALETTES.valkyrie.metalness,
       clearcoat: 0.72,
@@ -245,6 +288,9 @@ export function ValkyrieCanvas({
 
     const frameMat = new THREE.MeshStandardMaterial({
       color: COAT_PALETTES.valkyrie.secondary,
+      normalMap: metalPbr.normalMap,
+      normalScale: new THREE.Vector2(0.9, 0.9),
+      roughnessMap: metalPbr.roughnessMap,
       roughness: 0.36,
       metalness: 0.86,
     });
@@ -521,18 +567,17 @@ export function ValkyrieCanvas({
     }
     const sparkGeo = new THREE.BufferGeometry();
     sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
-    const sparkMat = new THREE.PointsMaterial({
-      color: "#fbbf24",
-      size: 0.055,
-      transparent: true,
-      opacity: 0.75,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    attachBokehAttributes(sparkGeo, sparkCount, 0.14, 0.38);
+    const sparkBokeh = createSoftBokehMaterial({
+      coreColor: "#fef3c7",
+      edgeColor: "#f59e0b",
+      scale: 210,
+      opacity: 0.88,
     });
-    const sparks = new THREE.Points(sparkGeo, sparkMat);
+    const sparks = new THREE.Points(sparkGeo, sparkBokeh.material);
     scene.add(sparks);
 
-    // Surgical Post-Processing Bloom (only visor, arc core, rail plasma & shield glow)
+    // Surgical Post-Processing Bloom + Cinema Vignette/Film Grain
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
@@ -542,6 +587,8 @@ export function ValkyrieCanvas({
       1.48,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.38, grain: 0.016 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -567,6 +614,7 @@ export function ValkyrieCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 46 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -583,6 +631,7 @@ export function ValkyrieCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const realDt = Math.min(0.05, timer.getDelta());
       const timeScale = hitStopRef.current.getTimeScale();
       const simDt = realDt * timeScale;
@@ -677,7 +726,9 @@ export function ValkyrieCanvas({
         posAttr.setXYZ(i, x, y, z);
       }
       posAttr.needsUpdate = true;
-      sparkMat.color.lerp(goalGlow, 0.08);
+      sparkBokeh.uniforms.uTime.value = simTime;
+      sparkBokeh.uniforms.uEdgeColor.value.lerp(goalGlow, 0.08);
+      tickCinemaGrade(cinemaPass, simTime);
 
       // Trauma camera shake (decays in REAL unscaled time!)
       const shakeStrength =
@@ -708,6 +759,8 @@ export function ValkyrieCanvas({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      metalPbr.dispose();
       disposeScene(scene);
       envTex.dispose();
       composer.dispose();

@@ -8,6 +8,16 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createBrushedMetalNormalMaps,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import { TraumaCameraShake } from "@/lib/game/juice";
 import type { CircuitThemeId } from "@/i18n/driftline";
 
@@ -141,11 +151,18 @@ export function DriftlineCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
+
+    const metalPbr = createBrushedMetalNormalMaps(
+      renderer.capabilities.getMaxAnisotropy(),
+      2,
+      3,
+    );
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     const bgColor = new THREE.Color(CIRCUIT_PALETTES.neotokyo.bg);
@@ -273,11 +290,18 @@ export function DriftlineCanvas({
 
     const chassisMat = new THREE.MeshPhysicalMaterial({
       color: "#151a26",
-      roughness: 0.22,
-      metalness: 0.85,
+      normalMap: metalPbr.normalMap,
+      normalScale: new THREE.Vector2(0.7, 0.7),
+      roughnessMap: metalPbr.roughnessMap,
+      roughness: 0.24,
+      metalness: 0.88,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
     });
+
+    // Soft hover contact shadow directly beneath the floating AG-99 craft
+    const hoverShadow = createContactShadowMesh(3.4, 0.72, -0.43);
+    scene.add(hoverShadow);
 
     const accentTrimMat = new THREE.MeshStandardMaterial({
       color: "#e2e8f0",
@@ -404,27 +428,28 @@ export function DriftlineCanvas({
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({
-      color: "#67e8f9",
-      size: 0.09,
-      transparent: true,
-      opacity: 0.75,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    attachBokehAttributes(starGeo, starCount, 0.16, 0.45);
+    const starBokeh = createSoftBokehMaterial({
+      coreColor: "#ffffff",
+      edgeColor: "#06b6d4",
+      scale: 220,
+      opacity: 0.85,
     });
-    const stars = new THREE.Points(starGeo, starMat);
+    const stars = new THREE.Points(starGeo, starBokeh.material);
     scene.add(stars);
 
-    // Surgical Neon Bloom
+    // Surgical Neon Bloom + Cinema Vignette & Grain
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.42,
-      0.45,
-      1.06,
+      0.36,
+      0.44,
+      1.12,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.38, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -449,6 +474,7 @@ export function DriftlineCanvas({
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -469,6 +495,7 @@ export function DriftlineCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(0.05, timer.getDelta());
       const motion = prefersReducedMotion ? 0.2 : 1;
       elapsed += dt * motion;
@@ -509,7 +536,9 @@ export function DriftlineCanvas({
       neonMat.color.lerp(goalPrim, 0.08);
       neonMat.emissive.lerp(goalPrim, 0.08);
       underglowLight.color.lerp(goalPrim, 0.08);
-      starMat.color.lerp(goalPrim, 0.08);
+      starBokeh.uniforms.uEdgeColor.value.lerp(goalPrim, 0.08);
+      starBokeh.uniforms.uTime.value = elapsed;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       // Highway & Speed Gates Velocity (surges cleanly during Nitro Boost)
       const speed = (1 + nitroBlend * 1.45) * motion;
@@ -541,6 +570,8 @@ export function DriftlineCanvas({
         (dirRef.current === "rtl" ? -0.35 : 0.35) + pointer.x * 0.7 * motion,
         0.06,
       );
+      hoverShadow.position.x = craft.position.x;
+      hoverShadow.position.z = craft.position.z;
       craft.rotation.z = THREE.MathUtils.lerp(craft.rotation.z, steerBank, 0.08);
       craft.rotation.y = THREE.MathUtils.lerp(
         craft.rotation.y,
@@ -602,6 +633,8 @@ export function DriftlineCanvas({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      metalPbr.dispose();
       disposeScene(scene);
       envTex.dispose();
       composer.dispose();

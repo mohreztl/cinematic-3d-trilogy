@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { ScentId } from "@/i18n/soraia";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import {
   createBrushedMetalTextures,
   createFlaconPlaqueTexture,
@@ -116,13 +125,14 @@ export function SoraiaCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     const bgColor = new THREE.Color(SCENT_VISUALS.saffron.bg);
@@ -130,13 +140,10 @@ export function SoraiaCanvas({
     const fog = new THREE.FogExp2(SCENT_VISUALS.saffron.bg, 0.042);
     scene.fog = fog;
 
-    // Crisp studio lightboxes for refractive crystal reflections
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.85;
-    roomEnv.dispose();
-    pmrem.dispose();
+    // Crisp commercial softbox HDRI for haute-parfumerie crystal specular caustics
+    const studioEnv = createPhotoStudioEnvironment(renderer, "warmChrome");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 1.15;
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 80);
     camera.position.set(1.6, 0.4, 6.9);
@@ -495,6 +502,29 @@ export function SoraiaCanvas({
     const aromaMist = new THREE.Points(mistGeo, mistMat);
     flaconGroup.add(aromaMist);
 
+    // Grounded soft AO contact shadow + ambient boutique golden bokeh dust
+    const flaconShadow = createContactShadowMesh(4.6, 0.82, -2.08);
+    scene.add(flaconShadow);
+
+    const sparkleCount = 110;
+    const sparklePos = new Float32Array(sparkleCount * 3);
+    for (let i = 0; i < sparkleCount; i++) {
+      sparklePos[i * 3] = (Math.random() - 0.5) * 9;
+      sparklePos[i * 3 + 1] = (Math.random() - 0.5) * 6;
+      sparklePos[i * 3 + 2] = (Math.random() - 0.5) * 7;
+    }
+    const sparkleGeo = new THREE.BufferGeometry();
+    sparkleGeo.setAttribute("position", new THREE.BufferAttribute(sparklePos, 3));
+    attachBokehAttributes(sparkleGeo, sparkleCount, 0.09, 0.28);
+    const sparkleBokeh = createSoftBokehMaterial({
+      coreColor: "#fff6e5",
+      edgeColor: "#ffba59",
+      scale: 180,
+      opacity: 0.65,
+    });
+    const studioSparkles = new THREE.Points(sparkleGeo, sparkleBokeh.material);
+    scene.add(studioSparkles);
+
     // Scroll-driven Camera Rail (5 Haute Parfumerie Acts)
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(1.15, 0.3, 8.1),    // 0: Hero sculptural three-quarter portrait (full cap to pedestal)
@@ -512,16 +542,18 @@ export function SoraiaCanvas({
       new THREE.Vector3(0, -0.2, 0.65),
     ]);
 
-    // Post-processing
+    // Post-processing (Surgical Bloom + Cinema Vignette & Film Grain)
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.44,
-      0.52,
-      0.84,
+      0.34,
+      0.46,
+      1.08,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer tracking
@@ -538,6 +570,7 @@ export function SoraiaCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 40;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -554,8 +587,12 @@ export function SoraiaCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      sparkleBokeh.uniforms.uTime.value = elapsed * motion;
+      studioSparkles.rotation.y = elapsed * 0.025 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -576,6 +613,7 @@ export function SoraiaCanvas({
       rimLight.color.lerp(goalColor.set(cfg.rim), 0.05);
       haloBackLight.color.lerp(goalColor.set(cfg.accent), 0.05);
       mistMat.uniforms.uColor.value.lerp(goalColor.set(cfg.glow), 0.05);
+      sparkleBokeh.uniforms.uEdgeColor.value.lerp(goalColor.set(cfg.glow), 0.05);
       mistMat.uniforms.uTime.value = elapsed * motion;
 
       // Scroll-choreographed + Manual Toggle Magnetic Uncapping
@@ -652,6 +690,8 @@ export function SoraiaCanvas({
       plaqueMaterialRef.current = null;
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

@@ -10,6 +10,15 @@ import type { CryoStageId, ShieldModeId } from "@/i18n/monolith";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
 import { createBrushedMetalTextures } from "@/lib/three/textures";
+import {
+  attachBokehAttributes,
+  createBrushedMetalNormalMaps,
+  createCinemaGradePass,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 interface MonolithCanvasProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -56,13 +65,15 @@ export function MonolithCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const cryoMetalPbr = createBrushedMetalNormalMaps(maxAnisotropy, 3, 2);
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#060a12");
@@ -131,6 +142,9 @@ export function MonolithCanvas({
 
     const titaniumShieldMat = new THREE.MeshPhysicalMaterial({
       color: "#cfd9e5",
+      normalMap: cryoMetalPbr.normalMap,
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      roughnessMap: cryoMetalPbr.roughnessMap,
       metalness: 0.96,
       roughness: 0.22,
       clearcoat: 0.6,
@@ -345,6 +359,28 @@ export function MonolithCanvas({
     thermalHalo.position.y = -1.48;
     chandelier.add(thermalHalo);
 
+    // Floating cryogenic sapphire quantum bokeh motes
+    const moteCount = 120;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      const r = 1.6 + Math.random() * 4.5;
+      const a = Math.random() * Math.PI * 2;
+      motePos[i * 3] = Math.cos(a) * r;
+      motePos[i * 3 + 1] = (Math.random() - 0.5) * 6.4;
+      motePos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    attachBokehAttributes(moteGeo, moteCount, 0.1, 0.28);
+    const cryoBokeh = createSoftBokehMaterial({
+      coreColor: "#e0f2fe",
+      edgeColor: "#3db8ff",
+      scale: 185,
+      opacity: 0.68,
+    });
+    const cryoMotes = new THREE.Points(moteGeo, cryoBokeh.material);
+    scene.add(cryoMotes);
+
     // 5-Act Camera Rail
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(4.6, 0.65, 8.6),    // 0: Hero full chandelier silhouette
@@ -372,6 +408,8 @@ export function MonolithCanvas({
       1.16,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -388,6 +426,7 @@ export function MonolithCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -404,8 +443,12 @@ export function MonolithCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      cryoBokeh.uniforms.uTime.value = elapsed * motion;
+      cryoMotes.rotation.y = -elapsed * 0.03 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -437,6 +480,7 @@ export function MonolithCanvas({
       const sNow = THREE.MathUtils.lerp(thermalHalo.scale.x, haloScale, 0.06);
       thermalHalo.scale.set(sNow, sNow, 1);
       thermalHaloMat.color.lerp(goalColor.set(haloHex), 0.06);
+      cryoBokeh.uniforms.uEdgeColor.value.lerp(goalColor.set(haloHex), 0.06);
       stageThermalLight.color.copy(thermalHaloMat.color);
       stageThermalLight.position.y = thermalHalo.position.y;
 
@@ -468,6 +512,8 @@ export function MonolithCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      cryoMetalPbr.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { PressingId, TurntableSpeedId } from "@/i18n/aurum";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import {
   createBrushedMetalTextures,
   createVinylRecordTexture,
@@ -85,7 +94,7 @@ export function AurumCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -94,17 +103,15 @@ export function AurumCanvas({
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0e0d0c");
-    scene.fog = new THREE.FogExp2("#0e0d0c", 0.038);
+    scene.fog = new THREE.FogExp2("#0e0d0c", 0.036);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.78;
-    roomEnv.dispose();
-    pmrem.dispose();
+    const studioEnv = createPhotoStudioEnvironment(renderer, "warmChrome");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 1.05;
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 90);
     camera.position.set(5.4, 4.1, 7.6);
@@ -496,6 +503,29 @@ export function AurumCanvas({
       deckGroup.add(bulbDome);
     }
 
+    // Grounded soft AO contact shadow + warm listening-room dust bokeh motes
+    const deckShadow = createContactShadowMesh(7.8, 0.86, -0.34);
+    scene.add(deckShadow);
+
+    const moteCount = 95;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 11;
+      motePos[i * 3 + 1] = 0.2 + Math.random() * 5.2;
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    attachBokehAttributes(moteGeo, moteCount, 0.09, 0.26);
+    const roomBokeh = createSoftBokehMaterial({
+      coreColor: "#fff1d0",
+      edgeColor: "#e0b46a",
+      scale: 175,
+      opacity: 0.55,
+    });
+    const roomDust = new THREE.Points(moteGeo, roomBokeh.material);
+    scene.add(roomDust);
+
     // 5-Act Camera Rail
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(4.8, 3.85, 7.6),    // 0: Hero three-quarter studio portrait
@@ -523,6 +553,8 @@ export function AurumCanvas({
       1.05,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -539,6 +571,7 @@ export function AurumCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 40;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -556,9 +589,13 @@ export function AurumCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      roomBokeh.uniforms.uTime.value = elapsed * motion;
+      roomDust.rotation.y = elapsed * 0.02 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -626,6 +663,8 @@ export function AurumCanvas({
       vinylMatRef.current = null;
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

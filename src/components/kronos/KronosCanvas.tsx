@@ -10,6 +10,16 @@ import type { ChassisCoatId, RobotPoseId } from "@/i18n/kronos";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
 import { createBrushedMetalTextures } from "@/lib/three/textures";
+import {
+  attachBokehAttributes,
+  createBrushedMetalNormalMaps,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 interface KronosCanvasProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -83,7 +93,7 @@ export function KronosCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -92,6 +102,8 @@ export function KronosCanvas({
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const metalNormals = createBrushedMetalNormalMaps(maxAnisotropy, 2, 2);
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0a0d12");
@@ -136,6 +148,33 @@ export function KronosCanvas({
     bench.receiveShadow = true;
     scene.add(bench);
 
+    // Grounded soft AO contact shadows beneath robot pedestal and granite datum block
+    const robotShadow = createContactShadowMesh(4.6, 0.85, 0.004);
+    scene.add(robotShadow);
+    const datumShadow = createContactShadowMesh(2.8, 0.78, 0.004);
+    datumShadow.position.set(2.35, 0.004, 0);
+    scene.add(datumShadow);
+
+    // Subtle floating metrology cleanroom laser dust motes
+    const dustCount = 90;
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 10;
+      dustPos[i * 3 + 1] = 0.4 + Math.random() * 5.2;
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    attachBokehAttributes(dustGeo, dustCount, 0.09, 0.24);
+    const labBokeh = createSoftBokehMaterial({
+      coreColor: "#e6fffb",
+      edgeColor: "#2dd4bf",
+      scale: 170,
+      opacity: 0.58,
+    });
+    const labDust = new THREE.Points(dustGeo, labBokeh.material);
+    scene.add(labDust);
+
     const reticleMat = new THREE.MeshBasicMaterial({
       color: "#2dd4bf",
       transparent: true,
@@ -162,8 +201,11 @@ export function KronosCanvas({
       new THREE.CylinderGeometry(0.42, 0.48, 0.28, 32),
       new THREE.MeshPhysicalMaterial({
         color: "#d4dee8",
+        normalMap: metalNormals.normalMap,
+        normalScale: new THREE.Vector2(0.65, 0.65),
+        roughnessMap: metalNormals.roughnessMap,
         metalness: 0.96,
-        roughness: 0.16,
+        roughness: 0.18,
         clearcoat: 0.6,
       }),
     );
@@ -476,6 +518,8 @@ export function KronosCanvas({
       1.16,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.34, grain: 0.014 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -492,6 +536,7 @@ export function KronosCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -508,8 +553,12 @@ export function KronosCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      labBokeh.uniforms.uTime.value = elapsed * motion;
+      labDust.rotation.y = elapsed * 0.02 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -523,6 +572,7 @@ export function KronosCanvas({
       jointRingMat.color.lerp(goalColor.set(cCfg.accent), 0.06);
       ledRingMat.color.lerp(goalColor.set(cCfg.led), 0.06);
       ledRingMat.emissive.lerp(goalColor.set(cCfg.led), 0.06);
+      labBokeh.uniforms.uEdgeColor.value.lerp(goalColor.set(cCfg.led), 0.06);
       laserMat.uniforms.uColor.value.lerp(goalColor.set(cCfg.led), 0.06);
 
       // True 6-DOF Articulated Kinematic Poses
@@ -607,6 +657,8 @@ export function KronosCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      metalNormals.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

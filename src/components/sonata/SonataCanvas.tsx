@@ -10,6 +10,15 @@ import type { LidModeId, PianoFinishId } from "@/i18n/sonata";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
 import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
+import {
   createBrushedMetalTextures,
   createWalnutTextures,
 } from "@/lib/three/textures";
@@ -93,13 +102,15 @@ export function SonataCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
+
+    const visGuard = createVisibilityPauseController();
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
 
@@ -149,6 +160,31 @@ export function SonataCanvas({
     stageFloor.rotation.x = -Math.PI / 2;
     stageFloor.receiveShadow = true;
     scene.add(stageFloor);
+
+    // Grounded soft AO contact shadow beneath piano & concert bench
+    const pianoShadow = createContactShadowMesh(7.4, 0.84, 0.008);
+    pianoShadow.position.set(-0.1, 0.008, 0.2);
+    scene.add(pianoShadow);
+
+    // Warm golden recital hall spotlight dust motes (circular soft bokeh)
+    const dustCount = 110;
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 11;
+      dustPos[i * 3 + 1] = 0.4 + Math.random() * 6.0;
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    attachBokehAttributes(dustGeo, dustCount, 0.1, 0.28);
+    const dustBokeh = createSoftBokehMaterial({
+      coreColor: "#fff4d6",
+      edgeColor: "#d8ac60",
+      scale: 180,
+      opacity: 0.62,
+    });
+    const hallDust = new THREE.Points(dustGeo, dustBokeh.material);
+    scene.add(hallDust);
 
     // =========================================================================
     // SONATA CONCERT-280 — SCULPTED CONCERT GRAND PIANO
@@ -516,6 +552,8 @@ export function SonataCanvas({
       1.42,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -532,6 +570,7 @@ export function SonataCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 48 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -548,8 +587,12 @@ export function SonataCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      dustBokeh.uniforms.uTime.value = elapsed * motion;
+      hallDust.rotation.y = elapsed * 0.02 * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -639,6 +682,7 @@ export function SonataCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

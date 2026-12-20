@@ -10,6 +10,16 @@ import type { NacelleViewId, ThrottleId } from "@/i18n/kaze";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
 import { createBrushedMetalTextures } from "@/lib/three/textures";
+import {
+  attachBokehAttributes,
+  createBrushedMetalNormalMaps,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 interface KazeCanvasProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -56,13 +66,15 @@ export function KazeCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const metalNormals = createBrushedMetalNormalMaps(maxAnisotropy, 3, 2);
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#080b10");
@@ -115,6 +127,30 @@ export function KazeCanvas({
     floorScaleRing.position.y = -2.43;
     scene.add(floorScaleRing);
 
+    // Grounded soft AO shadow directly beneath the suspended turbofan
+    const turboShadow = createContactShadowMesh(8.4, 0.84, -2.44);
+    scene.add(turboShadow);
+
+    // Subtle test-cell air-intake tracer bokeh motes
+    const moteCount = 110;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 14;
+      motePos[i * 3 + 1] = (Math.random() - 0.5) * 6;
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    attachBokehAttributes(moteGeo, moteCount, 0.1, 0.28);
+    const aeroBokeh = createSoftBokehMaterial({
+      coreColor: "#e0f2fe",
+      edgeColor: "#4da6ff",
+      scale: 185,
+      opacity: 0.6,
+    });
+    const aeroMotes = new THREE.Points(moteGeo, aeroBokeh.material);
+    scene.add(aeroMotes);
+
     // =========================================================================
     // KAZE TF-900X — HIGH-BYPASS TITANIUM TURBOFAN ENGINE (Axis along X: +X Front, -X Rear)
     // =========================================================================
@@ -126,6 +162,9 @@ export function KazeCanvas({
 
     const titaniumMat = new THREE.MeshPhysicalMaterial({
       color: "#cfd8e3",
+      normalMap: metalNormals.normalMap,
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      roughnessMap: metalNormals.roughnessMap,
       metalness: 0.96,
       roughness: 0.2,
       bumpMap: metalTex.bumpMap,
@@ -521,6 +560,8 @@ export function KazeCanvas({
       1.15,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -537,6 +578,7 @@ export function KazeCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 50 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -554,9 +596,12 @@ export function KazeCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      aeroBokeh.uniforms.uTime.value = elapsed * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -619,6 +664,15 @@ export function KazeCanvas({
       );
       coreGlowLight.color.copy(combustorGlowMat.emissive);
       coreGlowLight.intensity = 14 + targetPower * 32;
+      // Stream intake air tracer motes along engine axis (-X) proportional to fan RPM
+      const mPos = moteGeo.getAttribute("position") as THREE.BufferAttribute;
+      const airVel = (1.6 + targetPower * 4.8) * motion;
+      for (let i = 0; i < moteCount; i++) {
+        let mx = mPos.getX(i) - dt * airVel;
+        if (mx < -7) mx = 7;
+        mPos.setX(i, mx);
+      }
+      mPos.needsUpdate = true;
 
       // Camera choreography with RTL/LTR Hero framing
       camPosCurve.getPointAt(THREE.MathUtils.clamp(smoothScroll, 0, 1), tempPos);
@@ -650,6 +704,8 @@ export function KazeCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      metalNormals.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

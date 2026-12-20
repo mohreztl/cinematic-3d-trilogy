@@ -2,13 +2,20 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import type { BiomeClimateId, ShellModeId } from "@/i18n/verdant";
 import { disposeScene } from "@/lib/three/dispose";
+import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 import {
   createBrushedMetalTextures,
   createTravertineTextures,
@@ -111,24 +118,22 @@ export function VerdantCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     const fog = new THREE.FogExp2(CLIMATE_CONFIGS.mist.fog, 0.025);
     scene.fog = fog;
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    scene.environmentIntensity = 0.72;
-    roomEnv.dispose();
-    pmrem.dispose();
+    const studioEnv = createPhotoStudioEnvironment(renderer, "warmChrome");
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 0.92;
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
     camera.position.set(0, 3.6, 15.6);
@@ -558,6 +563,9 @@ export function VerdantCanvas({
     exteriorGround.position.y = -0.58;
     scene.add(exteriorGround);
 
+    const domeShadow = createContactShadowMesh(13.5, 0.85, -0.56);
+    scene.add(domeShadow);
+
     // 5-Act Camera Rail
     const camPosCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.4, 3.8, 15.8),    // 0: Wide monumental geodesic glass dome hero
@@ -585,6 +593,8 @@ export function VerdantCanvas({
       1.08,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.32, grain: 0.014 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -601,6 +611,7 @@ export function VerdantCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 52 : 42;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -617,7 +628,9 @@ export function VerdantCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const elapsed = timer.getElapsed();
+      tickCinemaGrade(cinemaPass, elapsed);
       const motion = prefersReducedMotion ? 0.2 : 1;
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
@@ -699,6 +712,8 @@ export function VerdantCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
+      studioEnv.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();

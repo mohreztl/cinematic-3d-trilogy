@@ -5,6 +5,12 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { disposeScene } from "@/lib/three/dispose";
 import { createPhotoStudioEnvironment } from "@/lib/three/studioEnv";
+import {
+  attachBokehAttributes,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+} from "@/lib/three/studioCinema";
 import type { GlassClarityId } from "@/i18n/auraGlass";
 import type { VaultCardFinishId } from "@/i18n/lumenVault";
 import type { MoodPrismId } from "@/i18n/velvetCloud";
@@ -191,11 +197,13 @@ export function GlassBackdropCanvas({
       alpha: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = variant === "aura" ? 1.04 : 1.08;
     container.appendChild(renderer.domElement);
+
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     const initialPalette =
@@ -539,6 +547,26 @@ export function GlassBackdropCanvas({
       });
     }
 
+    // Soft atmospheric optical bokeh dust motes behind frosted glass panes
+    const moteCount = 90;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 16;
+      motePos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      motePos[i * 3 + 2] = -1.5 - Math.random() * 4.5;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    attachBokehAttributes(moteGeo, moteCount, 0.16, 0.44);
+    const moteBokeh = createSoftBokehMaterial({
+      coreColor: "#ffffff",
+      edgeColor: initialPalette.c2,
+      scale: 185,
+      opacity: variant === "aura" ? 0.55 : 0.72,
+    });
+    const motes = new THREE.Points(moteGeo, moteBokeh.material);
+    scene.add(motes);
+
     // Subtle pointer & scroll responsiveness
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const scrollState = { y: 0, targetY: 0 };
@@ -564,6 +592,7 @@ export function GlassBackdropCanvas({
       camera.aspect = w / h;
       camera.position.z = w < 768 ? 12.2 : 10.5;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);
@@ -580,6 +609,7 @@ export function GlassBackdropCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const t = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.16 : 1;
 
@@ -643,6 +673,9 @@ export function GlassBackdropCanvas({
       }
 
       silkUniforms.uTime.value = t * motion;
+      moteBokeh.uniforms.uTime.value = t * motion;
+      moteBokeh.uniforms.uEdgeColor.value.lerp(goalC2, 0.06);
+      motes.rotation.y = t * 0.025 * motion;
 
       // Sculptural drift + scroll choreography
       if (heroPrism) {
@@ -694,6 +727,7 @@ export function GlassBackdropCanvas({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
       disposeScene(scene);
       envTex.dispose();
       renderer.dispose();

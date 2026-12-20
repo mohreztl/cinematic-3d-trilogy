@@ -15,6 +15,15 @@ import {
   createSpurGearGeometry,
 } from "@/lib/three/cadGeometry";
 import { createBrushedMetalTextures } from "@/lib/three/textures";
+import {
+  attachBokehAttributes,
+  createCinemaGradePass,
+  createContactShadowMesh,
+  createSoftBokehMaterial,
+  createVisibilityPauseController,
+  getAdaptiveDpr,
+  tickCinemaGrade,
+} from "@/lib/three/studioCinema";
 
 interface CelestiaCanvasProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -94,7 +103,7 @@ export function CelestiaCanvas({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getAdaptiveDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -103,6 +112,7 @@ export function CelestiaCanvas({
     container.appendChild(renderer.domElement);
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const visGuard = createVisibilityPauseController();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#070912");
@@ -147,18 +157,17 @@ export function CelestiaCanvas({
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const stars = new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({
-        color: "#e6d8be",
-        size: 0.08,
-        transparent: true,
-        opacity: 0.65,
-      }),
-    );
+    attachBokehAttributes(starGeo, starCount, 0.25, 0.72);
+    const starBokeh = createSoftBokehMaterial({
+      coreColor: "#fff8e8",
+      edgeColor: "#dfb262",
+      scale: 280,
+      opacity: 0.78,
+    });
+    const stars = new THREE.Points(starGeo, starBokeh.material);
     scene.add(stars);
 
-    // Dark Observatory Floor Disc
+    // Dark Observatory Floor Disc + Grounded Soft AO Contact Shadow
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(24, 64),
       new THREE.MeshStandardMaterial({
@@ -171,6 +180,9 @@ export function CelestiaCanvas({
     floor.position.y = -0.02;
     floor.receiveShadow = true;
     scene.add(floor);
+
+    const plinthShadow = createContactShadowMesh(6.2, 0.88, -0.012);
+    scene.add(plinthShadow);
 
     // =========================================================================
     // CELESTIA MARAGHEH-XII — GRAND MECHANICAL ARMILLARY SPHERE & ORRERY
@@ -568,6 +580,8 @@ export function CelestiaCanvas({
       1.18,
     );
     composer.addPass(bloomPass);
+    const cinemaPass = createCinemaGradePass({ vignette: 0.36, grain: 0.015 });
+    composer.addPass(cinemaPass);
     composer.addPass(new OutputPass());
 
     // Pointer parallax
@@ -584,6 +598,7 @@ export function CelestiaCanvas({
       camera.aspect = w / h;
       camera.fov = w < 768 ? 48 : 38;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getAdaptiveDpr(w));
       renderer.setSize(w, h);
       composer.setSize(w, h);
     };
@@ -601,9 +616,12 @@ export function CelestiaCanvas({
 
     const animate = () => {
       timer.update();
+      if (!visGuard.isVisible()) return;
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
       const motion = prefersReducedMotion ? 0.2 : 1;
+      starBokeh.uniforms.uTime.value = elapsed * motion;
+      tickCinemaGrade(cinemaPass, elapsed);
 
       smoothScroll += (scrollProgressRef.current - smoothScroll) * 0.065;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -671,6 +689,7 @@ export function CelestiaCanvas({
       timer.dispose();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      visGuard.dispose();
       disposeScene(scene);
       composer.dispose();
       renderer.dispose();
