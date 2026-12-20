@@ -20,6 +20,8 @@ export function PortalView() {
   const vol1 = copy.worlds.filter((w) => w.volume === 1);
   const vol2 = copy.worlds.filter((w) => w.volume === 2);
   const vol3 = copy.worlds.filter((w) => w.volume === 3);
+  const vol4 = copy.worlds.filter((w) => w.volume === 4);
+  const vol5 = copy.worlds.filter((w) => w.volume === 5);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -28,7 +30,11 @@ export function PortalView() {
         const isTechDisplay =
           world.slug === "nereid" ||
           world.slug === "kineta" ||
-          world.slug === "kaze";
+          world.slug === "kaze" ||
+          world.slug === "monolith" ||
+          world.slug === "kronos" ||
+          world.slug === "aura-glass" ||
+          world.slug === "lumen-vault";
         return (
           <Link
             key={world.slug}
@@ -125,8 +131,24 @@ export function PortalView() {
           </p>
         </section>
 
-        {/* Volume III (Newest Photorealistic Studio CAD Additions — showcased first!) */}
-        <section aria-label={copy.volumeThreeTitle} className="mt-14 space-y-5">
+        {/* Volume V — Optical Glassmorphism Editions */}
+        <section aria-label={copy.volumeFiveTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#7aa7ff]">
+            {copy.volumeFiveTitle}
+          </h2>
+          {renderGrid(vol5)}
+        </section>
+
+        {/* Volume IV — Newest Photorealistic Cinematic 3D Worlds */}
+        <section aria-label={copy.volumeFourTitle} className="mt-12 space-y-5">
+          <h2 className="text-sm font-medium text-[#2dd4bf]">
+            {copy.volumeFourTitle}
+          </h2>
+          {renderGrid(vol4)}
+        </section>
+
+        {/* Volume III — Photorealistic Studio CAD Additions */}
+        <section aria-label={copy.volumeThreeTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#d99f54]">
             {copy.volumeThreeTitle}
           </h2>

@@ -10,8 +10,14 @@ export interface PortalWorldCard {
     | "verdant"
     | "valdoro"
     | "kaze"
-    | "celestia";
-  volume: 1 | 2 | 3;
+    | "celestia"
+    | "sonata"
+    | "monolith"
+    | "kronos"
+    | "aura-glass"
+    | "lumen-vault"
+    | "velvet-cloud";
+  volume: 1 | 2 | 3 | 4 | 5;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -35,6 +41,8 @@ export interface PortalDictionary {
   volumeOneTitle: string;
   volumeTwoTitle: string;
   volumeThreeTitle: string;
+  volumeFourTitle: string;
+  volumeFiveTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -50,12 +58,14 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "نُه جهانِ سه‌بعدیِ سینماتیک — از معماری و اقیانوس تا مهندسی واقع‌گرایانه",
+    heroTitle: "پانزده قالبِ سه‌زبانه — ۱۲ جهان سینماتیک سه‌بعدی و ۳ قالب شیشه‌مورفیسم اپتیکال",
     heroSubtitle:
-      "مجموعهٔ نُه لندینگ پیج پرمیوم با رندر زندهٔ WebGL، نورپردازی استودیویی سافت‌باکس، مدل‌های دقیق مکانیکی و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
+      "کلکسیون کامل پانزده لندینگ پیج پرمیوم با رندر زندهٔ WebGL، نورپردازی استودیویی سافت‌باکس، مدل‌های دقیق CAD و سیستم شیشه‌مورفیسم واقعی به سه زبان فارسی، انگلیسی و عربی.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
-    volumeThreeTitle: "مجموعهٔ سوم (جدید) · رندر استودیویی واقع‌گرایانه و CAD مکانیکی",
+    volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
+    volumeFourTitle: "مجموعهٔ چهارم (جدید · سینماتیک سه‌بعدی) · پیانو کنسرتی، لوستر کوانتومی و ربات ۶ محوره",
+    volumeFiveTitle: "مجموعهٔ پنجم (جدید · Glassmorphism اپتیکال) · شیشهٔ روز، خزانهٔ دودی و استودیوی دوطیفی",
     worlds: [
       {
         slug: "qasr",
@@ -183,6 +193,90 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#DFB262",
         paletteBg: "#070912",
       },
+      {
+        slug: "sonata",
+        volume: 4,
+        romanIndex: "X",
+        brand: "سونات ایمپریال",
+        discipline: "گرند پیانوی کنسرتی",
+        title: "لاک آبنوس آینه‌ای، چنگ برنزی و ۸۸ کلید متحرک",
+        summary:
+          "مدل دقیق گرند پیانو با درپوش لولایی متحرک، ۴۸ سیم طلایی کشیده، سه پدال برنجی و موج آرپژ زنده روی کلیدهای ۸۸گانه.",
+        craftNote: "درپوش لولایی زنده · ۸۸ کلید متحرک · لاک آینه‌ای HDRI",
+        cta: "ورود به سونات ایمپریال",
+        paletteAccent: "#D8AC60",
+        paletteBg: "#09080A",
+      },
+      {
+        slug: "monolith",
+        volume: 4,
+        romanIndex: "XI",
+        brand: "مونولیت کرایو",
+        discipline: "لوستر برودتی کوانتومی ۱۵mK",
+        title: "۵ طبقه طلای ۲۴ عیار و ۳۶ خط کواکسیال RF",
+        summary:
+          "یخچال رقیق‌سازی کوانتومی با پنج صفحهٔ مسِ طلااندود، کلاف کابل‌های مایکروویو، سپر خلأ تیتانیومی متحرک و پالس حرارتی.",
+        craftNote: "سپر خلأ متحرک · کابل‌های کواکسیال طلا · پالس ۱۵mK",
+        cta: "ورود به مونولیت کرایو",
+        paletteAccent: "#3DB8FF",
+        paletteBg: "#060A12",
+      },
+      {
+        slug: "kronos",
+        volume: 4,
+        romanIndex: "XII",
+        brand: "کرونوس رباتیک",
+        discipline: "بازوی رباتیک دقیق ۶ محوره",
+        title: "مفاصل هارمونیک تیتانیوم و اسکنر لیزری",
+        summary:
+          "ربات صنعتی شش‌محوره با کینماتیک سلسله‌مراتبی واقعی، گریپر سه‌انگشتی، مجرای فلکس بافته و ۳ برنامهٔ حرکتی و لیزری زنده.",
+        craftNote: "کینماتیک واقعی 6-DOF · گریپر سروو · اسکن لیزری زنده",
+        cta: "ورود به کرونوس رباتیک",
+        paletteAccent: "#2DD4BF",
+        paletteBg: "#0A0D12",
+      },
+      {
+        slug: "aura-glass",
+        volume: 5,
+        romanIndex: "XIII",
+        brand: "آئورا گلس",
+        discipline: "Glassmorphism روز · سیستم‌عامل فضایی",
+        title: "شیشهٔ مرواریدی روشن و منشورهای سه‌بعدی",
+        summary:
+          "قالب شیشه‌مورفیسم روشن با شکست نور واقعی روی منشورهای سه‌بعدی، کنترل زندهٔ شفافیت شیشه و ویجت‌های فضایی.",
+        craftNote: "شیشهٔ مرواریدی روز · ۳ حالت شفافیت · منشور زنده WebGL",
+        cta: "ورود به آئورا گلس",
+        paletteAccent: "#5B8CFF",
+        paletteBg: "#EEF2F8",
+      },
+      {
+        slug: "lumen-vault",
+        volume: 5,
+        romanIndex: "XIV",
+        brand: "لومن والت",
+        discipline: "Glassmorphism دودی · خزانهٔ دیجیتال",
+        title: "شیشهٔ ابسیدین زمردی و کارت شیشه‌ای سه‌بعدی",
+        summary:
+          "پنل مدیریت ثروت با کارت شیشه‌ای واکنش‌گر به نشانگر، پس‌زمینهٔ ریبون مایع زمردی و شبیه‌ساز زندهٔ بازدهی خزانه.",
+        craftNote: "کارت شیشه‌ای تیلت سه‌بعدی · شبیه‌ساز بازده · شیشه ابسیدین",
+        cta: "ورود به لومن والت",
+        paletteAccent: "#10B981",
+        paletteBg: "#060A10",
+      },
+      {
+        slug: "velvet-cloud",
+        volume: 5,
+        romanIndex: "XV",
+        brand: "ولوت کلاود",
+        discipline: "Glassmorphism دوطیفی · سینمای عصبی",
+        title: "شیشهٔ دوطیفی غروب و میز کارگردانی AI",
+        summary:
+          "استودیوی سینمای هوش مصنوعی با شیشه‌های دوطیفی شفاف، پس‌زمینهٔ منشوری غروب/فرابنفش و انتخابگر زندهٔ لنز و صحنه.",
+        craftNote: "شیشهٔ دوطیفی · ۳ طیف نور زنده · میز کارگردانی",
+        cta: "ورود به ولوت کلاود",
+        paletteAccent: "#F472B6",
+        paletteBg: "#0D0814",
+      },
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -196,12 +290,14 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Nine cinematic 3D worlds — from desert monoliths to studio-grade mechanical CAD",
+    heroTitle: "Fifteen trilingual templates — 12 cinematic 3D worlds & 3 optical Glassmorphism editions",
     heroSubtitle:
-      "A curated nine-piece collection of real-time WebGL landing pages with softbox photo-studio HDRI lighting, articulated mechanical assemblies, and native Persian, English, and Arabic editions.",
+      "A curated collection of fifteen real-time WebGL landing pages featuring softbox studio HDRI CAD realism and layered optical glassmorphism in Persian, English, and Arabic.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
-    volumeThreeTitle: "Volume III (New) · Studio Photorealism & Precision Mechanical CAD",
+    volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
+    volumeFourTitle: "Volume IV (New · Cinematic 3D) · Concert Grand, Cryo Chandelier & 6-Axis Robotics",
+    volumeFiveTitle: "Volume V (New · Optical Glassmorphism) · Daylight Pearl, Smoked Obsidian & Dichroic Sunset",
     worlds: [
       {
         slug: "qasr",
@@ -329,6 +425,90 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#DFB262",
         paletteBg: "#070912",
       },
+      {
+        slug: "sonata",
+        volume: 4,
+        romanIndex: "X",
+        brand: "Sonata Imperial",
+        discipline: "Concert Grand Piano Atelier",
+        title: "Mirror Ebony Lacquer, Bronze Harp & 88 Animated Keys",
+        summary:
+          "Sculpted concert grand with articulating lid & brass prop stick, sand-cast golden harp, 48 stretched strings, triple brass pedals, and a live 88-key arpeggio wave.",
+        craftNote: "Articulating lid · Animated 88 keys · Softbox lacquer HDRI",
+        cta: "Enter Sonata Imperial",
+        paletteAccent: "#D8AC60",
+        paletteBg: "#09080A",
+      },
+      {
+        slug: "monolith",
+        volume: 4,
+        romanIndex: "XI",
+        brand: "Monolith Cryo",
+        discipline: "15 mK Quantum Dilution Chandelier",
+        title: "5 Gold-Plated Copper Tiers & 36 RF Coax Loops",
+        summary:
+          "Photorealistic gold cryogenic chandelier with five OFHC copper plates, semi-rigid coaxial RF harnesses, attenuators, thermal pulse glow, and retractable vacuum shield.",
+        craftNote: "Retractable vacuum can · Gold RF looms · Live 15 mK thermal",
+        cta: "Enter Monolith Cryo",
+        paletteAccent: "#3DB8FF",
+        paletteBg: "#060A12",
+      },
+      {
+        slug: "kronos",
+        volume: 4,
+        romanIndex: "XII",
+        brand: "Kronos Robotics",
+        discipline: "6-Axis Precision Titanium Robotic Arm",
+        title: "Harmonic Ceramic Joints & Coaxial Laser Metrology",
+        summary:
+          "Hierarchical 6-DOF industrial manipulator with articulated shoulder, elbow, wrist, three-finger servo gripper, flex conduit, and live laser scanning programs.",
+        craftNote: "True 6-DOF hierarchy · Servo gripper · Live laser scanner",
+        cta: "Enter Kronos Robotics",
+        paletteAccent: "#2DD4BF",
+        paletteBg: "#0A0D12",
+      },
+      {
+        slug: "aura-glass",
+        volume: 5,
+        romanIndex: "XIII",
+        brand: "Aura Glass",
+        discipline: "Daylight Glassmorphism · Spatial OS",
+        title: "Frosted Pearl Panes over Live 3D Prisms",
+        summary:
+          "Bright optical glassmorphism workspace with live blur/clarity switcher, spatial widgets, AAA daylight ink contrast, and real-time refracting 3D prisms behind panes.",
+        craftNote: "Daylight frosted glass · 3 clarity modes · Live 3D prisms",
+        cta: "Enter Aura Glass",
+        paletteAccent: "#5B8CFF",
+        paletteBg: "#EEF2F8",
+      },
+      {
+        slug: "lumen-vault",
+        volume: 5,
+        romanIndex: "XIV",
+        brand: "Lumen Vault",
+        discipline: "Smoked Glassmorphism · Private Treasury",
+        title: "Obsidian Emerald Glass & 3D Tilting Vault Card",
+        summary:
+          "Institutional wealth experience with cursor-tilting frosted glass card, liquid emerald WebGL backdrop, and interactive multi-asset treasury yield allocator.",
+        craftNote: "3D tilting glass card · Live yield allocator · Smoked obsidian",
+        cta: "Enter Lumen Vault",
+        paletteAccent: "#10B981",
+        paletteBg: "#060A10",
+      },
+      {
+        slug: "velvet-cloud",
+        volume: 5,
+        romanIndex: "XV",
+        brand: "Velvet Cloud",
+        discipline: "Dichroic Glassmorphism · Neural Cinema",
+        title: "Sunset Prism Glass & AI Director Studio",
+        summary:
+          "Spatial AI film engine layered in warm dichroic glass panes over rotating iridescent WebGL glass toruses with live optical lens and mood spectrum controls.",
+        craftNote: "Dichroic prism glass · 3 live spectrums · Director deck",
+        cta: "Enter Velvet Cloud",
+        paletteAccent: "#F472B6",
+        paletteBg: "#0D0814",
+      },
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -342,12 +522,14 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "تسعة عوالم سينمائية ثلاثية الأبعاد — من العمارة إلى الهندسة الميكانيكية الواقعية",
+    heroTitle: "خمسة عشر قالباً ثلاثي اللغات — 12 عالماً سينمائياً ثلاثي الأبعاد و3 قوالب زجاجية بصرية",
     heroSubtitle:
-      "مجموعة من تسع صفحات هبوط فاخرة بتصيير WebGL حي وإضاءة استوديو احترافية ونماذج ميكانيكية دقيقة بثلاث لغات: العربية والفارسية والإنجليزية.",
+      "مجموعة من خمس عشرة صفحة هبوط فاخرة تجمع تصيير WebGL الحي وإضاءة الاستوديو الاحترافية ونظام Glassmorphism البصري باللغات العربية والفارسية والإنجليزية.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
-    volumeThreeTitle: "المجموعة الثالثة (جديد) · الواقعية الاستوديوية والهندسة الميكانيكية الدقيقة",
+    volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
+    volumeFourTitle: "المجموعة الرابعة (جديد · سينماتيك ثلاثي الأبعاد) · بيانو الحفلات، ثريا الكوانتم وذراع الروبوت",
+    volumeFiveTitle: "المجموعة الخامسة (جديد · Glassmorphism بصري) · الزجاج النهاري، الخزينة المدخّنة واستوديو الغسق",
     worlds: [
       {
         slug: "qasr",
@@ -474,6 +656,90 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "ادخل سيليستيا",
         paletteAccent: "#DFB262",
         paletteBg: "#070912",
+      },
+      {
+        slug: "sonata",
+        volume: 4,
+        romanIndex: "X",
+        brand: "سوناتا إمبريال",
+        discipline: "بيانو الحفلات الكبير",
+        title: "أبنوس مرآتي، قيثارة برونزية و88 مفتاحاً حياً",
+        summary:
+          "بيانو حفلات بغطاء مفصلي متحرك و48 وتراً مذهّباً وثلاث دواسات نحاسية وحركة عزف حية عبر المفاتيح الثمانية والثمانين.",
+        craftNote: "غطاء مفصلي حي · 88 مفتاحاً متحركاً · طلاء مرآتي HDRI",
+        cta: "ادخل سوناتا إمبريال",
+        paletteAccent: "#D8AC60",
+        paletteBg: "#09080A",
+      },
+      {
+        slug: "monolith",
+        volume: 4,
+        romanIndex: "XI",
+        brand: "مونوليث كرايو",
+        discipline: "ثريا التبريد الكوانتي 15mK",
+        title: "5 ألواح ذهب عيار 24 و36 خط RF محوري",
+        summary:
+          "مبرّد كوانتي مطلي بالذهب بخمس طبقات نحاس وكابلات ميكروويف محورية ودرع فراغ تيتانيومي قابل للرفع وتدرّج حراري حي.",
+        craftNote: "درع فراغ متحرك · خطوط RF ذهبية · نبض 15mK",
+        cta: "ادخل مونوليث كرايو",
+        paletteAccent: "#3DB8FF",
+        paletteBg: "#060A12",
+      },
+      {
+        slug: "kronos",
+        volume: 4,
+        romanIndex: "XII",
+        brand: "كرونوس للروبوتات",
+        discipline: "ذراع روبوتية سداسية المحاور",
+        title: "مفاصل تيتانيوم وسيراميك وماسح ليزري",
+        summary:
+          "ذراع صناعية بحركة هرمية حقيقية لستة محاور وقابض ثلاثي الأصابع و3 برامج حركية ومسح ليزري فيروزي حي.",
+        craftNote: "حركة هرمية 6-DOF · قابض سيرفو · مسح ليزري حي",
+        cta: "ادخل كرونوس للروبوتات",
+        paletteAccent: "#2DD4BF",
+        paletteBg: "#0A0D12",
+      },
+      {
+        slug: "aura-glass",
+        volume: 5,
+        romanIndex: "XIII",
+        brand: "أورا غلاس",
+        discipline: "Glassmorphism نهاري · نظام مكاني",
+        title: "ألواح زجاج لؤلؤي فوق موشورات ثلاثية الأبعاد",
+        summary:
+          "واجهة زجاجية نهارية مشرقة مع تحكم حي بصفاء الزجاج وودجات مكانية وتباين قراءة AAA فوق موشورات WebGL حيّة.",
+        craftNote: "زجاج لؤلؤي نهاري · 3 درجات صفاء · موشورات WebGL",
+        cta: "ادخل أورا غلاس",
+        paletteAccent: "#5B8CFF",
+        paletteBg: "#EEF2F8",
+      },
+      {
+        slug: "lumen-vault",
+        volume: 5,
+        romanIndex: "XIV",
+        brand: "لومن فولت",
+        discipline: "Glassmorphism مدخّن · خزينة رقمية",
+        title: "زجاج أوبسيديان زمردي وبطاقة زجاجية مائلة",
+        summary:
+          "منصة إدارة ثروات ببطاقة زجاجية تتفاعل مع المؤشر وخلفية زمردية سائلة ومحاكي عائد خزينة حي.",
+        craftNote: "بطاقة زجاجية ثلاثية الأبعاد · محاكي عائد · زجاج مدخّن",
+        cta: "ادخل لومن فولت",
+        paletteAccent: "#10B981",
+        paletteBg: "#060A10",
+      },
+      {
+        slug: "velvet-cloud",
+        volume: 5,
+        romanIndex: "XV",
+        brand: "فيلفيت كلاود",
+        discipline: "Glassmorphism طيفي · سينما عصبية",
+        title: "زجاج غسق طيفي واستوديو إخراج AI",
+        summary:
+          "استوديو سينما عصبية بألواح زجاجية طيفية دافئة فوق حلقات زجاجية دوّارة مع تحكم فوري بالعدسة وطيف الإضاءة.",
+        craftNote: "زجاج ثنائي الطيف · 3 أطياف حية · طاولة إخراج",
+        cta: "ادخل فيلفيت كلاود",
+        paletteAccent: "#F472B6",
+        paletteBg: "#0D0814",
       },
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",

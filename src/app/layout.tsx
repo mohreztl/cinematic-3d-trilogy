@@ -61,9 +61,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — Cinematic 3D Trilingual Experiences",
+  title: "Atelier Trois — 15 Cinematic 3D & Optical Glassmorphism Experiences",
   description:
-    "Three real-time 3D WebGL landing pages crafted natively in Persian, English, and Arabic: Qasr Al-Noor, Nereid Hydrofoil, and Soraia Atelier.",
+    "Fifteen real-time trilingual (Persian, English, Arabic) landing pages: 12 cinematic 3D WebGL worlds and 3 optical Glassmorphism editions.",
 };
 
 export default function RootLayout({

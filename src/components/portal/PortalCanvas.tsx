@@ -18,7 +18,13 @@ type PortalWorldKey =
   | "verdant"
   | "valdoro"
   | "kaze"
-  | "celestia";
+  | "celestia"
+  | "sonata"
+  | "monolith"
+  | "kronos"
+  | "aura-glass"
+  | "lumen-vault"
+  | "velvet-cloud";
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -35,6 +41,12 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   valdoro: new THREE.Color("#d99f54"),
   kaze: new THREE.Color("#4da6ff"),
   celestia: new THREE.Color("#dfb262"),
+  sonata: new THREE.Color("#d8ac60"),
+  monolith: new THREE.Color("#e4b65e"),
+  kronos: new THREE.Color("#2dd4bf"),
+  "aura-glass": new THREE.Color("#5b8cff"),
+  "lumen-vault": new THREE.Color("#10b981"),
+  "velvet-cloud": new THREE.Color("#f472b6"),
   none: new THREE.Color("#c9a97c"),
 };
 
@@ -303,9 +315,17 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       soraiaGroup.position.x = THREE.MathUtils.lerp(soraiaGroup.position.x, targetSoraiaX, 0.08);
 
       const baseGoalX =
-        worldKey === "qasr" || worldKey === "aurum" || worldKey === "valdoro"
+        worldKey === "qasr" ||
+        worldKey === "aurum" ||
+        worldKey === "valdoro" ||
+        worldKey === "sonata" ||
+        worldKey === "aura-glass"
           ? -2.2 * rtlSign
-          : worldKey === "soraia" || worldKey === "verdant" || worldKey === "celestia"
+          : worldKey === "soraia" ||
+              worldKey === "verdant" ||
+              worldKey === "celestia" ||
+              worldKey === "kronos" ||
+              worldKey === "velvet-cloud"
             ? 2.2 * rtlSign
             : 0;
       const goalX = baseGoalX * (window.innerWidth < 768 ? 0.45 : 1);

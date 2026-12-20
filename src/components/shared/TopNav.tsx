@@ -19,7 +19,13 @@ interface TopNavProps {
     | "verdant"
     | "valdoro"
     | "kaze"
-    | "celestia";
+    | "celestia"
+    | "sonata"
+    | "monolith"
+    | "kronos"
+    | "aura-glass"
+    | "lumen-vault"
+    | "velvet-cloud";
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -40,6 +46,8 @@ export function TopNav({
   const isSubWorld = world !== "portal";
   const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
+  const isLightGlass = world === "aura-glass";
+
   const surfaceTone =
     world === "qasr"
       ? "bg-[#17120d]/72 border-[#d4a15a]/20 text-[#f5ede0]"
@@ -59,7 +67,19 @@ export function TopNav({
                     ? "bg-[#080b10]/78 border-[#4da6ff]/24 text-[#e9f1fa]"
                     : world === "celestia"
                       ? "bg-[#070912]/78 border-[#dfb262]/24 text-[#f6efe4]"
-                      : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
+                      : world === "sonata"
+                        ? "bg-[#09080a]/78 border-[#d8ac60]/24 text-[#f6f1e8]"
+                        : world === "monolith"
+                          ? "bg-[#060a12]/78 border-[#e4b65e]/24 text-[#edf4fc]"
+                          : world === "kronos"
+                            ? "bg-[#0a0d12]/78 border-[#2dd4bf]/24 text-[#eef6fa]"
+                            : world === "aura-glass"
+                              ? "bg-white/65 border-white/80 text-[#0f172a] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_36px_rgba(15,23,42,0.08)]"
+                              : world === "lumen-vault"
+                                ? "bg-[#0c1420]/62 border-white/16 text-[#ecfdf5]"
+                                : world === "velvet-cloud"
+                                  ? "bg-white/[0.08] border-white/22 text-[#fdf2f8]"
+                                  : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
   const activePillTone =
     world === "qasr"
@@ -80,10 +100,28 @@ export function TopNav({
                     ? "bg-[#4da6ff] text-[#080b10]"
                     : world === "celestia"
                       ? "bg-[#dfb262] text-[#070912]"
-                      : "bg-[#f4efe8] text-[#0c0b0a]";
+                      : world === "sonata"
+                        ? "bg-[#d8ac60] text-[#09080a]"
+                        : world === "monolith"
+                          ? "bg-[#e4b65e] text-[#060a12]"
+                          : world === "kronos"
+                            ? "bg-[#2dd4bf] text-[#0a0d12]"
+                            : world === "aura-glass"
+                              ? "bg-[#0f172a] text-white"
+                              : world === "lumen-vault"
+                                ? "bg-[#10b981] text-[#04100b]"
+                                : world === "velvet-cloud"
+                                  ? "bg-[#f472b6] text-[#140610]"
+                                  : "bg-[#f4efe8] text-[#0c0b0a]";
 
   const fontBrandClass =
-    world === "nereid" || world === "kineta" || world === "kaze"
+    world === "nereid" ||
+    world === "kineta" ||
+    world === "kaze" ||
+    world === "monolith" ||
+    world === "kronos" ||
+    world === "aura-glass" ||
+    world === "lumen-vault"
       ? "font-display-marine"
       : "font-serif-editorial";
 
@@ -100,7 +138,12 @@ export function TopNav({
           {isSubWorld && (
             <Link
               href={`/?lang=${locale}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium opacity-80 transition hover:opacity-100 hover:border-white/35"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium opacity-80 transition hover:opacity-100",
+                isLightGlass
+                  ? "border-slate-900/15 hover:border-slate-900/35"
+                  : "border-white/15 hover:border-white/35",
+              )}
               aria-label={portalCopy.backToGallery}
             >
               <BackIcon className="h-3.5 w-3.5 shrink-0" />
@@ -122,7 +165,12 @@ export function TopNav({
         <div className="flex items-center gap-2 sm:gap-3">
           <nav
             aria-label="Language switcher"
-            className="flex items-center gap-0.5 rounded-full border border-white/12 bg-black/25 p-1"
+            className={cn(
+              "flex items-center gap-0.5 rounded-full border p-1",
+              isLightGlass
+                ? "border-slate-900/12 bg-slate-900/5"
+                : "border-white/12 bg-black/25",
+            )}
           >
             <Globe2 className="mx-1.5 hidden h-3.5 w-3.5 opacity-60 sm:block" aria-hidden="true" />
             {LOCALE_ORDER.map((code: Locale) => {
@@ -138,7 +186,9 @@ export function TopNav({
                     "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition-all",
                     active
                       ? activePillTone
-                      : "opacity-75 hover:opacity-100 hover:bg-white/10",
+                      : isLightGlass
+                        ? "opacity-75 hover:opacity-100 hover:bg-slate-900/10"
+                        : "opacity-75 hover:opacity-100 hover:bg-white/10",
                   )}
                 >
                   {LOCALES[code].shortLabel}

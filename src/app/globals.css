@@ -163,6 +163,123 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(223, 178, 98, 0.45);
 }
 
+.theme-sonata {
+  --selection-bg: rgba(216, 172, 96, 0.32);
+  --selection-fg: #faf5ec;
+  --scrollbar-track: #09080a;
+  --scrollbar-thumb: rgba(216, 172, 96, 0.44);
+}
+
+.theme-monolith {
+  --selection-bg: rgba(61, 184, 255, 0.3);
+  --selection-fg: #f0f8ff;
+  --scrollbar-track: #060a12;
+  --scrollbar-thumb: rgba(228, 182, 94, 0.48);
+}
+
+.theme-kronos {
+  --selection-bg: rgba(45, 212, 191, 0.28);
+  --selection-fg: #f2f8fb;
+  --scrollbar-track: #0a0d12;
+  --scrollbar-thumb: rgba(45, 212, 191, 0.44);
+}
+
+/* Volume V — Optical Glassmorphism Surfaces */
+.theme-aura-glass {
+  color-scheme: light;
+  --selection-bg: rgba(91, 140, 255, 0.22);
+  --selection-fg: #0f172a;
+  --scrollbar-track: #e6ecf5;
+  --scrollbar-thumb: rgba(71, 85, 105, 0.38);
+}
+
+.theme-lumen-vault {
+  --selection-bg: rgba(16, 185, 129, 0.3);
+  --selection-fg: #ecfdf5;
+  --scrollbar-track: #060a10;
+  --scrollbar-thumb: rgba(16, 185, 129, 0.44);
+}
+
+.theme-velvet-cloud {
+  --selection-bg: rgba(244, 114, 182, 0.3);
+  --selection-fg: #fdf2f8;
+  --scrollbar-track: #0d0814;
+  --scrollbar-thumb: rgba(244, 114, 182, 0.44);
+}
+
+.glass-pane-pearl {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.16),
+    0 20px 52px rgba(15, 23, 42, 0.08);
+}
+
+.glass-pane-crystal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(16px) saturate(210%);
+  -webkit-backdrop-filter: blur(16px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 46px rgba(15, 23, 42, 0.07);
+}
+
+.glass-pane-mist {
+  background: linear-gradient(
+    145deg,
+    rgba(248, 250, 255, 0.82) 0%,
+    rgba(241, 245, 252, 0.66) 100%
+  );
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 22px 56px rgba(15, 23, 42, 0.09);
+}
+
+.glass-pane-obsidian {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 32, 46, 0.56) 0%,
+    rgba(10, 16, 26, 0.44) 100%
+  );
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(16, 185, 129, 0.12),
+    0 24px 64px rgba(0, 0, 0, 0.48);
+}
+
+.glass-pane-dichroic {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(244, 114, 182, 0.14),
+    0 24px 64px rgba(5, 2, 12, 0.52);
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 2px solid currentColor;
@@ -218,4 +335,29 @@ input[type="range"].kineta-slider::-webkit-slider-thumb {
   margin-top: -7px;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+input[type="range"].vault-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"].vault-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.35), rgba(52, 211, 153, 0.92));
+}
+
+input[type="range"].vault-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #34d399;
+  border: 2px solid #060a10;
+  margin-top: -7.5px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.65);
 }

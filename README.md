@@ -1,28 +1,47 @@
-# Cinematic 3D Collection — Atelier Trois (Nine Trilingual Worlds)
+# Cinematic 3D & Optical Glassmorphism Collection — Atelier Trois (15 Trilingual Worlds)
 
-Nine trilingual (**Persian · English · Arabic**) real-time **3D WebGL** cinematic landing pages built with **Next.js (App Router static export)**, **Three.js**, **custom photographic softbox HDRI lighting**, **precision mechanical CAD geometries**, **custom GLSL shaders**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Fifteen trilingual (**Persian · English · Arabic**, with full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **photographic softbox HDRI lighting**, **precision mechanical CAD geometries**, **custom GLSL shaders**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
 
 ---
 
-## Volume III — Studio Photorealism & Precision Mechanical CAD
+## Volume V — Optical Glassmorphism Editions (Live Refractive WebGL Backdrops)
 
-7. **Caffè Valdoro (`/valdoro`) — Flagship Lever Espresso Machine**
-   - Multi-part industrial CAD assembly: lathe-turned E61 chromed brass grouphead, curved beveled stainless chassis, bent cup rail with porcelain demitasse cups, 24-slat stainless grate, walnut naked portafilter & articulated spring lever
-   - Twin recessed analog gauges with real rotating 3D pressure needles (`Boiler` & `9-Bar Brew`), GLSL tiger-striped pouring espresso into a double-wall crystal glass, volumetric steam jet, and 3 studio finishes
-8. **Kaze Aero (`/kaze`) — Supersonic Titanium Turbofan Engine**
-   - 24 wide-chord twisted swept titanium fan blades with acoustic spiral spinner, 3 counter-rotating high-pressure compressor spools, braided fuel manifolds, and 18 articulated exhaust nozzle petals
-   - Live retractable cutaway carbon nacelle (`Full` / `Cutaway` / `Exposed Core`), live throttle control (`Idle` / `Mach 0.88` / `Afterburn 100%`), and custom GLSL supersonic Mach shock-diamond exhaust plume
-9. **Celestia Armillary (`/celestia`) — Grand Mechanical Orrery & Astrolabe**
-   - Five nested deep-engraved astronomical rings (`23.44°` obliquity, flame-blued steel ecliptic) above an octagonal obsidian marble pedestal with **5 real meshing skeletonized involute spur gears**
-   - Four mineral planets on stepped brass cantilevers (lapis-lazuli Earth + orbiting silver Moon, jasper Mars, banded Jupiter, ringed Saturn) with live **Sidereal / Solar Year / Equinox Alignment** modes and 3 noble-metal editions
+13. **Aura Glass (`/aura-glass`) — Daylight Frosted Pearl Spatial OS**
+    - Bright daylight alabaster aesthetic with live floating refractive crystal prisms and pastel light bokeh drifting behind layered frosted panes
+    - Live **Glass Clarity Switcher** (`Frosted Pearl` / `Clear Crystal` / `Bright Mist`), interactive **Focus Timer**, **Room Luminance** toggle, **360° Spatial Audio** waveform deck, and interactive daily calendar
+14. **Lumen Vault (`/lumen-vault`) — Smoked Obsidian & Emerald Digital Treasury**
+    - Smoked obsidian glassmorphism over live GLSL liquid emerald & champagne light ribbons
+    - **3D pointer-tilting frosted sapphire-glass private card** with moving specular glint & 3 finishes (`Obsidian` / `Emerald` / `Platinum`), plus an interactive **Treasury Yield & Liquidity Allocator**
+15. **Velvet Cloud (`/velvet-cloud`) — Dichroic Sunset Neural Cinema Studio**
+    - Warm translucent dichroic glass panes over a rotating iridescent 3D torus-knot prism and twilight caustic waves
+    - Live **Dichroic Prism Switcher** (`Golden Dusk` / `Ultraviolet` / `Rose Quartz`) synchronized with an interactive **2.39:1 Anamorphic Director Viewfinder Deck**
+
+---
+
+## Volume IV — Cinematic Studio Photorealism & Precision CAD
+
+10. **Sonata Imperial (`/sonata`) — Concert Grand Piano**
+    - Sweeping S-rim grand piano body, hinged acoustic lid (`42° / 22° / 0°`) with brass prop stick, spruce soundboard, sand-cast golden bronze harp + 48 instanced strings, **88 individually animated keys** (`52` white + `36` black) with Live Arpeggio mode, triple brass pedals, and 3 lacquer finishes
+11. **Monolith Cryo (`/monolith`) — 15 mK Quantum Dilution Chandelier**
+    - Five stacked 24k gold-plated OFHC copper flange stages, 80 instanced hex bolts, 36 curved semi-rigid RF coaxial looms, helical heat exchanger, luminous sapphire mixing chamber, retractable brushed-titanium vacuum shield (`Open` / `Cutaway` / `Sealed`), and thermal stage pulse control (`300 K` / `4 K` / `15 mK`)
+12. **Kronos Robotics (`/kronos`) — 6-Axis Precision Industrial Robotic Arm**
+    - True nested 6-DOF kinematic hierarchy (`J1–J6`), harmonic drive joint housings, braided flex conduit, 3-finger servo gripper, GLSL coaxial cyan laser metrology fan scanning a granite datum workpiece, 3 live kinematic poses, and 3 protective coatings
+
+---
+
+## Volume III — Mechanical CAD & Horology
+
+7. **Caffè Valdoro (`/valdoro`)** — Flagship E61 lever espresso machine with twin 3D analog pressure gauges, GLSL espresso crema pour, and live steam jet
+8. **Kaze Aero (`/kaze`)** — Supersonic titanium turbofan engine with 24 twisted fan blades, cutaway carbon nacelle, and GLSL Mach shock-diamond exhaust
+9. **Celestia Armillary (`/celestia`)** — Grand mechanical orrery with 5 meshing involute spur gears, mineral planets, and orbital time modes
 
 ## Volume II — Sound, Wind & Biosphere
 
-4. **Aurum Acoustica (`/aurum`)** — Reference brass turntable, articulated carbon tonearm, glowing 300B vacuum tubes & optional Web Audio harmonic synthesis
-5. **Kineta Evo (`/kineta`)** — Electric Hyper-GT coupe in a live GLSL wind tunnel with active rear wing and ceramic coachwork
-6. **Verdant Biome (`/verdant`)** — Geodesic copper & crystal living conservatory with swaying canopy and 3 live microclimates
+4. **Aurum Acoustica (`/aurum`)** — Reference brass turntable, carbon tonearm, glowing 300B vacuum tubes & Web Audio harmonic synth
+5. **Kineta Evo (`/kineta`)** — Electric Hyper-GT coupe in a live GLSL wind tunnel with active rear wing
+6. **Verdant Biome (`/verdant`)** — Geodesic copper & crystal living conservatory with 3 live microclimates
 
 ## Volume I — Light, Ocean & Alchemy
 
