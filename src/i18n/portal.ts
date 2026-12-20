@@ -1,8 +1,17 @@
 import type { Locale } from "./types";
 
 export interface PortalWorldCard {
-  slug: "qasr" | "nereid" | "soraia" | "aurum" | "kineta" | "verdant";
-  volume: 1 | 2;
+  slug:
+    | "qasr"
+    | "nereid"
+    | "soraia"
+    | "aurum"
+    | "kineta"
+    | "verdant"
+    | "valdoro"
+    | "kaze"
+    | "celestia";
+  volume: 1 | 2 | 3;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -25,6 +34,7 @@ export interface PortalDictionary {
   heroSubtitle: string;
   volumeOneTitle: string;
   volumeTwoTitle: string;
+  volumeThreeTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -40,11 +50,12 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "شش جهانِ سینماتیک از نور، آب، بلور، صدا، باد و برگ",
+    heroTitle: "نُه جهانِ سه‌بعدیِ سینماتیک — از معماری و اقیانوس تا مهندسی واقع‌گرایانه",
     heroSubtitle:
-      "مجموعهٔ شش لندینگ پیج سه‌بعدی با رندر زندهٔ WebGL، شیدرهای اختصاصی GLSL و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
+      "مجموعهٔ نُه لندینگ پیج پرمیوم با رندر زندهٔ WebGL، نورپردازی استودیویی سافت‌باکس، مدل‌های دقیق مکانیکی و روایت کامل به سه زبان فارسی، انگلیسی و عربی.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
+    volumeThreeTitle: "مجموعهٔ سوم (جدید) · رندر استودیویی واقع‌گرایانه و CAD مکانیکی",
     worlds: [
       {
         slug: "qasr",
@@ -130,6 +141,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#43D18E",
         paletteBg: "#081713",
       },
+      {
+        slug: "valdoro",
+        volume: 3,
+        romanIndex: "VII",
+        brand: "والدورو",
+        discipline: "اسپرسوساز اهرمی پرچمدار",
+        title: "هدگروپ E61 کروم آینه‌ای، گیج زنده و کرما",
+        summary:
+          "مدل صنعتی چندقطعه با اهرم فنری متحرک، عقربهٔ زندهٔ فشار ۹ بار، پرتافیلتر گردویی و ریزش واقعی اسپرسو درون لیوان دوجداره.",
+        craftNote: "استودیو کروم HDRI · گیج فشار متحرک · ریزش کرما و بخار",
+        cta: "ورود به والدورو",
+        paletteAccent: "#D99F54",
+        paletteBg: "#0D0B0A",
+      },
+      {
+        slug: "kaze",
+        volume: 3,
+        romanIndex: "VIII",
+        brand: "کازه آئرو",
+        discipline: "پیشرانه توربوفن مافوق‌صوت",
+        title: "۲۴ پرهٔ تیتانیوم، برش هسته و نازل متغیر",
+        summary:
+          "موتور جت توربوفن با پره‌های تاب‌خوردهٔ تیتانیوم، بازشدن زندهٔ پوستهٔ برش‌خورده، ۱۸ پتال نازل متحرک و شعلهٔ شوک الماسی.",
+        craftNote: "برش مهندسی زنده · ۲۴ پره تیتانیوم · اگزوز پلاسما GLSL",
+        cta: "ورود به کازه آئرو",
+        paletteAccent: "#4DA6FF",
+        paletteBg: "#080B10",
+      },
+      {
+        slug: "celestia",
+        volume: 3,
+        romanIndex: "IX",
+        brand: "سِلِستیا اسطرلاب",
+        discipline: "افلاک‌نمای مکانیکی و ذات‌الحلق",
+        title: "۵ حلقهٔ منقوش برنج و چرخ‌دنده‌های درگیر",
+        summary:
+          "کرهٔ ذات‌الحلق نجومی با الهام از رصدخانهٔ مراغه؛ حلقه‌های درجه‌بندی‌شده، چرخ‌دنده‌های دنده‌تراش‌شدهٔ درگیر و سیارات لاجوردی.",
+        craftNote: "چرخ‌دندهٔ واقعی CAD · حلقه‌های منقوش · هم‌ترازی اعتدال",
+        cta: "ورود به سِلِستیا",
+        paletteAccent: "#DFB262",
+        paletteBg: "#070912",
+      },
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -143,11 +196,12 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Six worlds sculpted in stone, ocean, crystal, sound, wind, and leaf",
+    heroTitle: "Nine cinematic 3D worlds — from desert monoliths to studio-grade mechanical CAD",
     heroSubtitle:
-      "A curated six-piece collection of real-time WebGL landing pages with custom GLSL shaders, interactive physical materials, and native Persian, English, and Arabic editions.",
+      "A curated nine-piece collection of real-time WebGL landing pages with softbox photo-studio HDRI lighting, articulated mechanical assemblies, and native Persian, English, and Arabic editions.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
+    volumeThreeTitle: "Volume III (New) · Studio Photorealism & Precision Mechanical CAD",
     worlds: [
       {
         slug: "qasr",
@@ -233,6 +287,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         paletteAccent: "#43D18E",
         paletteBg: "#081713",
       },
+      {
+        slug: "valdoro",
+        volume: 3,
+        romanIndex: "VII",
+        brand: "Caffè Valdoro",
+        discipline: "Flagship Lever Espresso Machine",
+        title: "Mirror Chrome E61 Group, Live Gauges & Crema",
+        summary:
+          "Multi-part industrial CAD espresso flagship with articulated spring lever, sweeping 9-bar analog manometers, walnut portafilter, and live pouring espresso & steam.",
+        craftNote: "Softbox chrome HDRI · Live pressure needles · Pouring crema",
+        cta: "Enter Caffè Valdoro",
+        paletteAccent: "#D99F54",
+        paletteBg: "#0D0B0A",
+      },
+      {
+        slug: "kaze",
+        volume: 3,
+        romanIndex: "VIII",
+        brand: "Kaze Aero",
+        discipline: "Supersonic Titanium Turbofan",
+        title: "24 Twisted Blades, Live Cutaway & Variable Nozzle",
+        summary:
+          "High-bypass titanium jet engine with 24 swept fan blades, retracting cutaway carbon nacelle, braided core manifolds, 18 pivoting petals, and shock-diamond exhaust.",
+        craftNote: "Live cutaway cowling · 24 titanium blades · Mach exhaust shader",
+        cta: "Enter Kaze Aero",
+        paletteAccent: "#4DA6FF",
+        paletteBg: "#080B10",
+      },
+      {
+        slug: "celestia",
+        volume: 3,
+        romanIndex: "IX",
+        brand: "Celestia Armillary",
+        discipline: "Grand Mechanical Orrery & Astrolabe",
+        title: "5 Engraved Brass Rings & Meshing Spur Gears",
+        summary:
+          "Observatory-grade mechanical armillary inspired by Maragheh and Swiss grand horology—featuring deep-engraved degree rings, skeletonized meshing gears, and mineral planets.",
+        craftNote: "Involute CAD gear train · Engraved degree scales · Equinox align",
+        cta: "Enter Celestia",
+        paletteAccent: "#DFB262",
+        paletteBg: "#070912",
+      },
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -246,11 +342,12 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "ستة عوالم منحوتة من الضوء والماء والبلور والصوت والريح والورق",
+    heroTitle: "تسعة عوالم سينمائية ثلاثية الأبعاد — من العمارة إلى الهندسة الميكانيكية الواقعية",
     heroSubtitle:
-      "مجموعة من ست صفحات هبوط سينمائية بتصيير حي عبر WebGL ومظللات GLSL مخصصة وصياغة أصيلة باللغات العربية والفارسية والإنجليزية.",
+      "مجموعة من تسع صفحات هبوط فاخرة بتصيير WebGL حي وإضاءة استوديو احترافية ونماذج ميكانيكية دقيقة بثلاث لغات: العربية والفارسية والإنجليزية.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
+    volumeThreeTitle: "المجموعة الثالثة (جديد) · الواقعية الاستوديوية والهندسة الميكانيكية الدقيقة",
     worlds: [
       {
         slug: "qasr",
@@ -335,6 +432,48 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
         cta: "ادخل فيردانت بايوم",
         paletteAccent: "#43D18E",
         paletteBg: "#081713",
+      },
+      {
+        slug: "valdoro",
+        volume: 3,
+        romanIndex: "VII",
+        brand: "فالدورو",
+        discipline: "آلة إسبريسو فاخرة بذراع",
+        title: "كروم مرآتي E61 وعدّادات ضغط حيّة وتدفّق كريما",
+        summary:
+          "نموذج صناعي متعدد القطع بذراع ميكانيكية متحركة، عدّادات 9 بار حيّة، مقبض جوز إيطالي وتدفّق إسبريسو حقيقي داخل كوب بلوري.",
+        craftNote: "إضاءة استوديو HDRI · عدّادات ضغط حيّة · تدفّق كريما وبخار",
+        cta: "ادخل فالدورو",
+        paletteAccent: "#D99F54",
+        paletteBg: "#0D0B0A",
+      },
+      {
+        slug: "kaze",
+        volume: 3,
+        romanIndex: "VIII",
+        brand: "كازي أيرو",
+        discipline: "محرك توربوفن فوق صوتي",
+        title: "24 شفرة تيتانيوم ومقطع هندسي حي وفوهة متغيرة",
+        summary:
+          "محرك نفاث من التيتانيوم بـ 24 شفرة ملتوية، غلاف كربوني يفتح كمقطع هندسي حي، 18 بتلة فوهة متحركة ولهب صدمات ماسي.",
+        craftNote: "مقطع هندسي حي · 24 شفرة تيتانيوم · لهب بلازما GLSL",
+        cta: "ادخل كازي أيرو",
+        paletteAccent: "#4DA6FF",
+        paletteBg: "#080B10",
+      },
+      {
+        slug: "celestia",
+        volume: 3,
+        romanIndex: "IX",
+        brand: "سيليستيا الإسطرلاب",
+        discipline: "مجسّم أفلاك ميكانيكي وذات الحلق",
+        title: "5 حلقات نحاس منقوشة وتروس فلكية متشابكة",
+        summary:
+          "كرة ذات حلق ميكانيكية مستوحاة من مرصد مراغة والساعات المعقّدة؛ حلقات مدرّجة وتروس مفرّغة متشابكة وكواكب من اللازورد.",
+        craftNote: "تروس CAD حقيقية · حلقات منقوشة · اصطفاف الاعتدال",
+        cta: "ادخل سيليستيا",
+        paletteAccent: "#DFB262",
+        paletteBg: "#070912",
       },
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",

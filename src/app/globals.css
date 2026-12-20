@@ -142,6 +142,27 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(67, 209, 142, 0.4);
 }
 
+.theme-valdoro {
+  --selection-bg: rgba(217, 159, 84, 0.34);
+  --selection-fg: #fbf5ec;
+  --scrollbar-track: #0d0b0a;
+  --scrollbar-thumb: rgba(217, 159, 84, 0.44);
+}
+
+.theme-kaze {
+  --selection-bg: rgba(77, 166, 255, 0.32);
+  --selection-fg: #f0f7ff;
+  --scrollbar-track: #080b10;
+  --scrollbar-thumb: rgba(77, 166, 255, 0.45);
+}
+
+.theme-celestia {
+  --selection-bg: rgba(223, 178, 98, 0.32);
+  --selection-fg: #faf5eb;
+  --scrollbar-track: #070912;
+  --scrollbar-thumb: rgba(223, 178, 98, 0.45);
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 2px solid currentColor;

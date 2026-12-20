@@ -9,7 +9,16 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { disposeScene } from "@/lib/three/dispose";
 
-type PortalWorldKey = "qasr" | "nereid" | "soraia" | "aurum" | "kineta" | "verdant";
+type PortalWorldKey =
+  | "qasr"
+  | "nereid"
+  | "soraia"
+  | "aurum"
+  | "kineta"
+  | "verdant"
+  | "valdoro"
+  | "kaze"
+  | "celestia";
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -23,6 +32,9 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   aurum: new THREE.Color("#e0b46a"),
   kineta: new THREE.Color("#ff453a"),
   verdant: new THREE.Color("#43d18e"),
+  valdoro: new THREE.Color("#d99f54"),
+  kaze: new THREE.Color("#4da6ff"),
+  celestia: new THREE.Color("#dfb262"),
   none: new THREE.Color("#c9a97c"),
 };
 
@@ -291,9 +303,9 @@ export function PortalCanvas({ activeWorld, dir }: PortalCanvasProps) {
       soraiaGroup.position.x = THREE.MathUtils.lerp(soraiaGroup.position.x, targetSoraiaX, 0.08);
 
       const baseGoalX =
-        worldKey === "qasr" || worldKey === "aurum"
+        worldKey === "qasr" || worldKey === "aurum" || worldKey === "valdoro"
           ? -2.2 * rtlSign
-          : worldKey === "soraia" || worldKey === "verdant"
+          : worldKey === "soraia" || worldKey === "verdant" || worldKey === "celestia"
             ? 2.2 * rtlSign
             : 0;
       const goalX = baseGoalX * (window.innerWidth < 768 ? 0.45 : 1);

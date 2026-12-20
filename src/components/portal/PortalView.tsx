@@ -19,12 +19,16 @@ export function PortalView() {
 
   const vol1 = copy.worlds.filter((w) => w.volume === 1);
   const vol2 = copy.worlds.filter((w) => w.volume === 2);
+  const vol3 = copy.worlds.filter((w) => w.volume === 3);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
       {items.map((world) => {
         const isActive = hoveredWorld === world.slug;
-        const isTechDisplay = world.slug === "nereid" || world.slug === "kineta";
+        const isTechDisplay =
+          world.slug === "nereid" ||
+          world.slug === "kineta" ||
+          world.slug === "kaze";
         return (
           <Link
             key={world.slug}
@@ -121,9 +125,17 @@ export function PortalView() {
           </p>
         </section>
 
-        {/* Volume II (Newest Additions — showcased first for immediate discovery!) */}
-        <section aria-label={copy.volumeTwoTitle} className="mt-14 space-y-5">
-          <h2 className="text-sm font-medium text-[#e0b46a]">
+        {/* Volume III (Newest Photorealistic Studio CAD Additions — showcased first!) */}
+        <section aria-label={copy.volumeThreeTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#d99f54]">
+            {copy.volumeThreeTitle}
+          </h2>
+          {renderGrid(vol3)}
+        </section>
+
+        {/* Volume II */}
+        <section aria-label={copy.volumeTwoTitle} className="mt-12 space-y-5">
+          <h2 className="text-sm font-medium text-[#cfc6b8]">
             {copy.volumeTwoTitle}
           </h2>
           {renderGrid(vol2)}
@@ -131,7 +143,7 @@ export function PortalView() {
 
         {/* Volume I */}
         <section aria-label={copy.volumeOneTitle} className="mt-12 space-y-5">
-          <h2 className="text-sm font-medium text-[#cfc6b8]">
+          <h2 className="text-sm font-medium text-[#b5ab9e]">
             {copy.volumeOneTitle}
           </h2>
           {renderGrid(vol1)}
