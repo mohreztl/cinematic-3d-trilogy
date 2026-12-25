@@ -5,6 +5,11 @@ import {
   VOLUME_SEVEN_SLUGS,
   type StudioEditionSlug,
 } from "./studioEditions";
+import {
+  INSPIRED_EDITIONS,
+  INSPIRED_EDITION_SLUGS,
+  type InspiredEditionSlug,
+} from "./inspiredMeta";
 
 export interface PortalWorldCard {
   slug:
@@ -26,8 +31,9 @@ export interface PortalWorldCard {
     | "valkyrie"
     | "emberfall"
     | "driftline"
-    | StudioEditionSlug;
-  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+    | StudioEditionSlug
+    | InspiredEditionSlug;
+  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -65,6 +71,27 @@ function buildStudioEditionCards(
   });
 }
 
+function buildInspiredCards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return INSPIRED_EDITION_SLUGS.map((slug) => {
+    const ed = INSPIRED_EDITIONS[slug];
+    return {
+      slug,
+      volume: 9,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
 export interface PortalDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -82,6 +109,7 @@ export interface PortalDictionary {
   volumeSixTitle: string;
   volumeSevenTitle: string;
   volumeEightTitle: string;
+  volumeNineTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -97,9 +125,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "سی‌وهشت قالبِ سه‌زبانه — ۲۰ مدل استودیویی GLB/PBR، بازی‌های AAA و شیشه‌مورفیسم",
+    heroTitle: "چهل‌وهشت قالبِ سه‌زبانه — ۱۰ ایدهٔ برگزیدهٔ Dribbble و Awwwards، مدل‌های PBR، بازی و شیشه‌مورفیسم",
     heroSubtitle:
-      "کلکسیون ۳۸ لندینگ پیج پرمیوم شامل ۲۰ قالب مدل‌های واقعی GLB/PBR (مرمر کارارا، اسب برنزی، کشتی بادبانی، لوستر کاخ، ساعت رومیزی، چراغ اپالین، کاناپه مخمل، بوم‌باکس، چینی کانسو، فانوس کریستال و مجموعهٔ هفتم)، ۳ جهان بازی AAA، ۳ شیشه‌مورفیسم اپتیکال و ۱۲ اثر سینماتیک سه‌بعدی.",
+      "کلکسیون ۴۸ لندینگ پیج پرمیوم شامل ۱۰ طرح کاملاً متمایز الهام‌گرفته از Dribbble، Awwwards و YouTube (بنتوگرید، سوئیسی روشن، ادیتوریال گیاهی، نئوبروتالیسم، فین‌تک FX، سفر متغیر، معماری، وینیل Web Audio، تنفس زنده و هوش مصنوعی مکالمه‌ای) در کنار ۲۰ قالب GLB/PBR و ۱۸ جهان سینماتیک و بازی.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
@@ -107,7 +135,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeFiveTitle: "مجموعهٔ پنجم · Glassmorphism اپتیکال (روز، دودی و دوطیفی)",
     volumeSixTitle: "مجموعهٔ ششم · سبک بازی AAA (مِکا، فانتزی تاریک و مسابقهٔ نئونی)",
     volumeSevenTitle: "مجموعهٔ هفتم · ۱۰ مدل واقعی GLB/PBR (ساعت، خودرو، کلاه‌خود، کفش، عینک، دوربین، مبلمان، کهربا، بلور و شطرنج)",
-    volumeEightTitle: "مجموعهٔ هشتم (جدید · ۱۰ مدل موزه‌ای و دیزاین GLB/PBR) · مرمر، برنز، کشتی، لوستر، ساعت ۱۹۵۴، اپالین، کاناپه، بوم‌باکس، چینی و فانوس",
+    volumeEightTitle: "مجموعهٔ هشتم · ۱۰ مدل موزه‌ای و دیزاین GLB/PBR (مرمر، برنز، کشتی، لوستر، ساعت ۱۹۵۴، اپالین، کاناپه، بوم‌باکس، چینی و فانوس)",
+    volumeNineTitle: "مجموعهٔ نهم (جدید · ۱۰ ایده از Dribbble، Awwwards و YouTube) · بنتو، سوئیسی، ادیتوریال، نئوبروتالیسم، فین‌تک، سفر، معماری، وینیل، سلامت و AI-Native",
     worlds: [
       {
         slug: "qasr",
@@ -363,6 +392,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       ...buildStudioEditionCards("fa", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("fa", VOLUME_EIGHT_SLUGS, 8),
+      ...buildInspiredCards("fa"),
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -376,9 +406,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Thirty-eight trilingual templates — 20 real PBR GLB showcases, AAA games & Glassmorphism",
+    heroTitle: "Forty-eight trilingual templates — 10 Dribbble/Awwwards concepts, 20 PBR 3D, games & Glassmorphism",
     heroSubtitle:
-      "A flagship collection of 38 real-time WebGL landing pages: 20 studio PBR GLB showcases spanning classical sculpture, historic shipwrights, architectural lighting, boutique velvet, analog audio, fine ceramics, horology & hyper-coupes, plus 3 AAA game worlds, 3 glassmorphism editions, and 12 cinematic 3D worlds.",
+      "A curated collection of 48 real-time landing pages: 10 distinct archetypes inspired by Dribbble, Awwwards, and YouTube (dark spotlight bento, Swiss daylight type tester, editorial skincare, neo-brutalist studio, fintech FX, mood-shifting travel, floor-plan architecture, Web Audio vinyl, breath pacer, and AI-native prompt canvas), alongside 20 PBR GLB worlds and 18 cinematic/game experiences.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
@@ -386,7 +416,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeFiveTitle: "Volume V · Optical Glassmorphism (Daylight, Obsidian & Dichroic)",
     volumeSixTitle: "Volume VI · AAA Game Editions (Mecha, Dark Fantasy RPG & Cyber Racer)",
     volumeSevenTitle: "Volume VII · 10 Studio PBR GLB Editions (Horology, Concept GT, Aerospace, Optics & Fine Art)",
-    volumeEightTitle: "Volume VIII (New · 10 Museum & Atelier PBR GLB Editions) · Marble, Bronze, Maritime, Chandeliers, Audio & Ceramics",
+    volumeEightTitle: "Volume VIII · 10 Museum & Atelier PBR GLB Editions (Marble, Bronze, Maritime, Chandeliers, Audio & Ceramics)",
+    volumeNineTitle: "Volume IX (New · 10 Dribbble, Awwwards & YouTube Ideas) · Bento, Swiss, Editorial, Brutalist, Fintech, Travel, Architecture, Vinyl, Wellness & AI-Native",
     worlds: [
       {
         slug: "qasr",
@@ -642,6 +673,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       ...buildStudioEditionCards("en", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("en", VOLUME_EIGHT_SLUGS, 8),
+      ...buildInspiredCards("en"),
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -655,9 +687,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "ثمانية وثلاثون قالباً ثلاثي اللغات — ٢٠ مجسماً PBR/GLB واقعياً وعوالم ألعاب وزجاج بصري",
+    heroTitle: "ثمانية وأربعون قالباً ثلاثي اللغات — ١٠ أفكار من Dribbble وAwwwards ومجسمات PBR وألعاب",
     heroSubtitle:
-      "مجموعة من ٣٨ صفحة هبوط فاخرة تشمل ٢٠ قالباً بمجسمات GLB/PBR حقيقية في النحت الكلاسيكي والبرونز والملاحة والثريات والمخمل والصوتيات والخزف والساعات والسيارات، مع ٣ عوالم ألعاب AAA و٣ زجاج بصري و١٢ عالماً سينمائياً.",
+      "مجموعة من ٤٨ صفحة هبوط فاخرة تشمل ١٠ تصاميم متمايزة مستوحاة من Dribbble وAwwwards وYouTube (بنتو، شبكة سويسرية، تحريري نباتي، نيوبروتاليسم، فينتك، سفر متبدل، معماري، فينيل حي، تنفس تفاعلي وصفحة AI-Native) إضافةً إلى ٢٠ مجسم GLB/PBR و١٨ عالماً سينمائياً.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
@@ -665,7 +697,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeFiveTitle: "المجموعة الخامسة · Glassmorphism بصري (النهاري، المدخّن والطيفي)",
     volumeSixTitle: "المجموعة السادسة · أسلوب ألعاب AAA (ميكا، فانتازيا مظلمة وسباق نيون)",
     volumeSevenTitle: "المجموعة السابعة · ١٠ قوالب GLB/PBR واقعية (ساعات، سيارات، فضاء، أزياء، بصريات وفن متحفي)",
-    volumeEightTitle: "المجموعة الثامنة (جديد · ١٠ قوالب متاحف وأتيليه GLB/PBR) · رخام، برونز، ملاحة، ثريات، صوتيات، مخمل وخزف",
+    volumeEightTitle: "المجموعة الثامنة · ١٠ قوالب متاحف وأتيليه GLB/PBR (رخام، برونز، ملاحة، ثريات، صوتيات، مخمل وخزف)",
+    volumeNineTitle: "المجموعة التاسعة (جديد · ١٠ أفكار من Dribbble وAwwwards وYouTube) · بنتو، سويسري، تحريري، نيوبروتاليسم، فينتك، سفر، عمارة، فينيل، عافية وAI-Native",
     worlds: [
       {
         slug: "qasr",
@@ -921,6 +954,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       },
       ...buildStudioEditionCards("ar", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("ar", VOLUME_EIGHT_SLUGS, 8),
+      ...buildInspiredCards("ar"),
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
     colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",

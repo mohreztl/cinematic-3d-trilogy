@@ -8,6 +8,10 @@ import {
   STUDIO_EDITIONS,
   type StudioEditionSlug,
 } from "@/i18n/studioEditions";
+import {
+  INSPIRED_EDITIONS,
+  type InspiredEditionSlug,
+} from "@/i18n/inspiredMeta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -34,7 +38,7 @@ type BuiltInWorldKey =
 
 interface TopNavProps {
   brand: string;
-  world: BuiltInWorldKey | StudioEditionSlug;
+  world: BuiltInWorldKey | StudioEditionSlug | InspiredEditionSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -55,14 +59,22 @@ export function TopNav({
   const isSubWorld = world !== "portal";
   const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
-  const isLightGlass = world === "aura-glass";
   const studioEdition =
     world in STUDIO_EDITIONS
       ? STUDIO_EDITIONS[world as StudioEditionSlug]
       : null;
+  const inspiredEdition =
+    world in INSPIRED_EDITIONS
+      ? INSPIRED_EDITIONS[world as InspiredEditionSlug]
+      : null;
+  const isLightGlass =
+    world === "aura-glass" || Boolean(inspiredEdition?.isLight);
+  const isBrutalist = world === "neopop-studio";
 
-  const surfaceTone = studioEdition
-    ? studioEdition.palette.navSurface
+  const surfaceTone = inspiredEdition
+    ? inspiredEdition.navSurface
+    : studioEdition
+      ? studioEdition.palette.navSurface
     : world === "qasr"
       ? "bg-[#17120d]/72 border-[#d4a15a]/20 text-[#f5ede0]"
       : world === "nereid"
@@ -101,8 +113,10 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = studioEdition
-    ? studioEdition.palette.navActive
+  const activePillTone = inspiredEdition
+    ? inspiredEdition.navActive
+    : studioEdition
+      ? studioEdition.palette.navActive
     : world === "qasr"
       ? "bg-[#d4a15a] text-[#17120d]"
       : world === "nereid"
@@ -141,10 +155,14 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = studioEdition
-    ? studioEdition.typography === "tech"
+  const fontBrandClass = inspiredEdition
+    ? inspiredEdition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
+    : studioEdition
+      ? studioEdition.typography === "tech"
+        ? "font-display-marine"
+        : "font-serif-editorial"
     : world === "nereid" ||
         world === "kineta" ||
         world === "kaze" ||
@@ -161,7 +179,10 @@ export function TopNav({
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8 sm:pt-5 pointer-events-none">
       <div
         className={cn(
-          "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border px-4 py-2.5 backdrop-blur-md transition-colors pointer-events-auto shadow-[0_12px_36px_rgba(0,0,0,0.32)]",
+          "mx-auto flex max-w-7xl items-center justify-between gap-3 border px-4 py-2.5 backdrop-blur-md transition-colors pointer-events-auto",
+          isBrutalist
+            ? "rounded-xl"
+            : "rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.22)]",
           surfaceTone,
         )}
       >

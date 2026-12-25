@@ -19,6 +19,7 @@ import {
 } from "@/lib/three/studioCinema";
 
 import type { StudioEditionSlug } from "@/i18n/studioEditions";
+import type { InspiredEditionSlug } from "@/i18n/inspiredMeta";
 
 type PortalWorldKey =
   | "qasr"
@@ -39,7 +40,8 @@ type PortalWorldKey =
   | "valkyrie"
   | "emberfall"
   | "driftline"
-  | StudioEditionSlug;
+  | StudioEditionSlug
+  | InspiredEditionSlug;
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -85,6 +87,16 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "retro-boombox": new THREE.Color("#fb923c"),
   "porcelain-tea": new THREE.Color("#86efac"),
   "crystal-lantern": new THREE.Color("#fbbf24"),
+  "kivo-bento": new THREE.Color("#6366f1"),
+  "helvetik-swiss": new THREE.Color("#0044ff"),
+  "sable-noir": new THREE.Color("#6e8371"),
+  "neopop-studio": new THREE.Color("#ffe500"),
+  "vanta-pay": new THREE.Color("#10b981"),
+  "solstice-escape": new THREE.Color("#0d9488"),
+  "forma-grid": new THREE.Color("#d4b483"),
+  "onda-vinyl": new THREE.Color("#f59e0b"),
+  "calma-breath": new THREE.Color("#2f5d50"),
+  "prompt-canvas": new THREE.Color("#2dd4bf"),
   none: new THREE.Color("#c9a97c"),
 };
 

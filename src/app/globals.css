@@ -387,6 +387,140 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(251, 191, 36, 0.52);
 }
 
+/* Volume IX — 10 Dribbble / Awwwards / YouTube Inspired Archetypes */
+.theme-kivo-bento {
+  --selection-bg: rgba(99, 102, 241, 0.36);
+  --selection-fg: #eef2ff;
+  --scrollbar-track: #07090e;
+  --scrollbar-thumb: rgba(99, 102, 241, 0.52);
+}
+
+.theme-helvetik-swiss {
+  color-scheme: light;
+  --selection-bg: #0044ff;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e9e9e2;
+  --scrollbar-thumb: rgba(13, 13, 13, 0.45);
+}
+
+.theme-sable-noir {
+  color-scheme: light;
+  --selection-bg: rgba(47, 82, 56, 0.22);
+  --selection-fg: #1f2b21;
+  --scrollbar-track: #f0ece3;
+  --scrollbar-thumb: rgba(47, 82, 56, 0.4);
+}
+
+.theme-neopop-studio {
+  color-scheme: light;
+  --selection-bg: #0e0e0e;
+  --selection-fg: #ffe500;
+  --scrollbar-track: #ffe500;
+  --scrollbar-thumb: #0e0e0e;
+}
+
+.theme-vanta-pay {
+  --selection-bg: rgba(16, 185, 129, 0.32);
+  --selection-fg: #ecfdf5;
+  --scrollbar-track: #080b12;
+  --scrollbar-thumb: rgba(16, 185, 129, 0.52);
+}
+
+.theme-solstice-escape {
+  color-scheme: light;
+  --selection-bg: rgba(13, 148, 136, 0.26);
+  --selection-fg: #0d3b4c;
+  --scrollbar-track: #e4ecef;
+  --scrollbar-thumb: rgba(13, 59, 76, 0.42);
+}
+
+.theme-forma-grid {
+  --selection-bg: rgba(212, 180, 131, 0.34);
+  --selection-fg: #f2f0eb;
+  --scrollbar-track: #111315;
+  --scrollbar-thumb: rgba(212, 180, 131, 0.48);
+}
+
+.theme-onda-vinyl {
+  --selection-bg: rgba(245, 158, 11, 0.34);
+  --selection-fg: #fef3c7;
+  --scrollbar-track: #120609;
+  --scrollbar-thumb: rgba(245, 158, 11, 0.5);
+}
+
+.theme-calma-breath {
+  color-scheme: light;
+  --selection-bg: rgba(47, 93, 80, 0.2);
+  --selection-fg: #182924;
+  --scrollbar-track: #e8efe9;
+  --scrollbar-thumb: rgba(47, 93, 80, 0.42);
+}
+
+.theme-prompt-canvas {
+  --selection-bg: rgba(45, 212, 191, 0.32);
+  --selection-fg: #f0fdfa;
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: rgba(45, 212, 191, 0.52);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: vinyl-spin 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-vinyl-spin {
+    animation: none;
+  }
+}
+
+.bento-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(99, 102, 241, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.bento-spotlight-card:hover::before {
+  opacity: 1;
+}
+
 .game-chamfer {
   clip-path: polygon(
     14px 0%,

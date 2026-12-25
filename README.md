@@ -1,8 +1,23 @@
-# Cinematic 3D, Studio PBR GLB, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (38 Trilingual Worlds)
+# Cinematic 3D, Dribbble/Awwwards Archetypes, Studio PBR GLB, Game-Feel & Glassmorphism Collection — Atelier Trois (48 Trilingual Worlds)
 
-Thirty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Forty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **10 bespoke Dribbble / Awwwards / YouTube inspired archetypes**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume IX — 10 Dribbble / Awwwards / YouTube Inspired Landing Pages
+
+39. **Kivo AI (`/kivo-bento`)** — Cursor-spotlight dark bento SaaS hub with live agent workbench, SVG latency sparkline, and seat pricing slider
+40. **Helvetik Type (`/helvetik-swiss`)** — Daylight Swiss International grid with 1px rules and live trilingual font specimen tester
+41. **Maison Sable (`/sable-noir`)** — Warm linen editorial botanical skincare lookbook with interactive daily ritual builder & bespoke SVG artwork
+42. **ZipDrop Studio (`/neopop-studio`)** — Neo-brutalist canary agency with hard offset shadows, kinetic marquee tape, and tactile switch sprint estimator
+43. **VantaPay (`/vanta-pay`)** — 50/50 split-hero fintech treasury with live multi-currency FX converter, virtual card freeze toggle, and API snippet
+44. **Solstice Retreats (`/solstice-escape`)** — Mood-shifting travel UI whose entire palette & topographic SVG route map transform per destination
+45. **Forma Architects (`/forma-grid`)** — Dark drafting-table architectural monograph with 3-level interactive SVG floor plan and clickable room pins
+46. **Onda Records (`/onda-vinyl`)** — Interactive vinyl record shelf with spinning grooved platter and live Web Audio API ambient chord synthesis
+47. **Calma Health (`/calma-breath`)** — Organic daylight wellness UI with guided breath-pacer circle (`4-7-8`, `Box`, `Calm`) and weekly sleep chart
+48. **SynthFlow AI (`/prompt-canvas`)** — 2026 AI-native conversational prompt-first hero that dynamically regenerates workflow nodes & ROI KPIs
 
 ---
 

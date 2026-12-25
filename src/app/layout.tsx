@@ -98,9 +98,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 38 Studio PBR 3D, Game-Feel & Glassmorphism Worlds",
+  title: "Atelier Trois — 48 Dribbble/Awwwards, Studio PBR 3D, Game-Feel & Glassmorphism Worlds",
   description:
-    "Thirty-eight real-time trilingual (Persian, English, Arabic) landing pages: 20 studio PBR GLB showcases, 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
+    "Forty-eight real-time trilingual (Persian, English, Arabic) landing pages: 10 Dribbble/Awwwards/YouTube inspired interactive archetypes, 20 studio PBR GLB showcases, 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
 };
 
 export default function RootLayout({
