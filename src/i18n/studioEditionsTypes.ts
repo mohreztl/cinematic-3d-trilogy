@@ -15,7 +15,17 @@ export type StudioEditionSlug =
   | "milon-atelier"
   | "amber-relic"
   | "jade-dragon"
-  | "royal-chess";
+  | "royal-chess"
+  | "marble-bust"
+  | "bronze-stallion"
+  | "galleon-ship"
+  | "palace-chandelier"
+  | "vintage-clock"
+  | "tiffany-lamp"
+  | "velvet-salon"
+  | "retro-boombox"
+  | "porcelain-tea"
+  | "crystal-lantern";
 
 export type StudioArchetype =
   | "horology"
@@ -27,7 +37,12 @@ export type StudioArchetype =
   | "interior"
   | "museum"
   | "crystal"
-  | "atelier";
+  | "atelier"
+  | "sculpture"
+  | "maritime"
+  | "lighting"
+  | "audio"
+  | "ceramics";
 
 export interface StudioBadge {
   label: string;

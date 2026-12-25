@@ -24,6 +24,7 @@ export function PortalView() {
   const vol5 = copy.worlds.filter((w) => w.volume === 5);
   const vol6 = copy.worlds.filter((w) => w.volume === 6);
   const vol7 = copy.worlds.filter((w) => w.volume === 7);
+  const vol8 = copy.worlds.filter((w) => w.volume === 8);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -41,7 +42,9 @@ export function PortalView() {
           world.slug === "driftline" ||
           world.slug === "aegis-helmet" ||
           world.slug === "veloce-gt" ||
-          world.slug === "stratos-sneaker";
+          world.slug === "stratos-sneaker" ||
+          world.slug === "vintage-clock" ||
+          world.slug === "retro-boombox";
         return (
           <Link
             key={world.slug}
@@ -138,8 +141,16 @@ export function PortalView() {
           </p>
         </section>
 
-        {/* Volume VII — 10 New Studio PBR Real-GLB Editions */}
-        <section aria-label={copy.volumeSevenTitle} className="mt-14 space-y-5">
+        {/* Volume VIII — 10 Newest Museum & Atelier PBR Real-GLB Editions */}
+        <section aria-label={copy.volumeEightTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#c084fc]">
+            {copy.volumeEightTitle}
+          </h2>
+          {renderGrid(vol8)}
+        </section>
+
+        {/* Volume VII — 10 Studio PBR Real-GLB Editions */}
+        <section aria-label={copy.volumeSevenTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#e2b76a]">
             {copy.volumeSevenTitle}
           </h2>

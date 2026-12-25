@@ -316,6 +316,77 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(214, 177, 114, 0.5);
 }
 
+/* Volume VIII — 10 New Studio PBR & Poly Haven Real-GLB Editions */
+.theme-marble-bust {
+  --selection-bg: rgba(231, 222, 200, 0.32);
+  --selection-fg: #faf7f0;
+  --scrollbar-track: #0a0a0c;
+  --scrollbar-thumb: rgba(231, 222, 200, 0.48);
+}
+
+.theme-bronze-stallion {
+  --selection-bg: rgba(200, 155, 110, 0.34);
+  --selection-fg: #faf4ec;
+  --scrollbar-track: #0b0908;
+  --scrollbar-thumb: rgba(200, 155, 110, 0.5);
+}
+
+.theme-galleon-ship {
+  --selection-bg: rgba(217, 167, 96, 0.34);
+  --selection-fg: #f3f6fa;
+  --scrollbar-track: #060c14;
+  --scrollbar-thumb: rgba(217, 167, 96, 0.5);
+}
+
+.theme-palace-chandelier {
+  --selection-bg: rgba(243, 208, 139, 0.34);
+  --selection-fg: #faf6ee;
+  --scrollbar-track: #070811;
+  --scrollbar-thumb: rgba(243, 208, 139, 0.5);
+}
+
+.theme-vintage-clock {
+  --selection-bg: rgba(94, 234, 212, 0.32);
+  --selection-fg: #f0fdfa;
+  --scrollbar-track: #080d0d;
+  --scrollbar-thumb: rgba(94, 234, 212, 0.5);
+}
+
+.theme-tiffany-lamp {
+  --selection-bg: rgba(192, 132, 252, 0.34);
+  --selection-fg: #faf5ff;
+  --scrollbar-track: #0c0712;
+  --scrollbar-thumb: rgba(192, 132, 252, 0.52);
+}
+
+.theme-velvet-salon {
+  --selection-bg: rgba(52, 211, 153, 0.32);
+  --selection-fg: #ecfdf5;
+  --scrollbar-track: #060e0b;
+  --scrollbar-thumb: rgba(52, 211, 153, 0.5);
+}
+
+.theme-retro-boombox {
+  --selection-bg: rgba(251, 146, 60, 0.34);
+  --selection-fg: #faf7f5;
+  --scrollbar-track: #0b0a0d;
+  --scrollbar-thumb: rgba(251, 146, 60, 0.52);
+}
+
+.theme-porcelain-tea {
+  --selection-bg: rgba(134, 239, 172, 0.3);
+  --selection-fg: #f4fbf6;
+  --scrollbar-track: #090d0b;
+  --scrollbar-thumb: rgba(134, 239, 172, 0.48);
+}
+
+.theme-crystal-lantern {
+  --selection-bg: rgba(251, 191, 36, 0.34);
+  --selection-fg: #fef8ee;
+  --scrollbar-track: #0d0906;
+  --scrollbar-thumb: rgba(251, 191, 36, 0.52);
+}
+
 .game-chamfer {
   clip-path: polygon(
     14px 0%,

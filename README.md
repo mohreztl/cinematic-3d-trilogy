@@ -1,8 +1,23 @@
-# Cinematic 3D, Studio PBR GLB, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (28 Trilingual Worlds)
+# Cinematic 3D, Studio PBR GLB, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (38 Trilingual Worlds)
 
-Twenty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **real glTF 2.0 PBR `.glb` showcases**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Thirty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume VIII — 10 Museum & Atelier PBR Real-GLB Editions
+
+29. **Atelier Carrara (`/marble-bust`)** — Classical Carrara marble bust photogrammetry scan with honed stone PBR and museum skylight controls
+30. **Fonderie Darius (`/bronze-stallion`)** — Lost-wax cast bronze equine sculpture with torched mineral patina PBR
+31. **Navis Heritage 1680 (`/galleon-ship`)** — Rigged 17th-century wooden sailing pinnace with oak planking, masts, and deck geometry
+32. **Maison Lumière (`/palace-chandelier`)** — Grand Bohemia crystal & gilded brass architectural chandelier with live dimmer glow
+33. **Horloge 1954 (`/vintage-clock`)** — Mid-century twin-bell mechanical alarm clock with enameled steel and machined brass winders
+34. **Verrerie Opaline (`/tiffany-lamp`)** — Art-Nouveau iridescent blown-glass lamp showcasing `KHR_materials_iridescence`, `transmission`, `volume`, and `ior`
+35. **Casa Velluto (`/velvet-salon`)** — Tailored Italian velvet salon sofa with `KHR_materials_sheen` and 5 live glTF upholstery variants (`Champagne`, `Navy`, `Gray`, `Black`, `Pale Pink`)
+36. **Sonic-84 (`/retro-boombox`)** — Iconic 1980s brushed-metal stereo boombox with weathered PBR speaker grilles and acoustic wireframe inspector
+37. **Kanso Porcelain (`/porcelain-tea`)** — Translucent 1.4 mm wheel-thrown teacup & saucer with `KHR_materials_diffuse_transmission`
+38. **Vespera Glass (`/crystal-lantern`)** — Mouth-blown crystal hurricane candle lantern with `KHR_materials_transmission` and volumetric refraction
 
 ---
 

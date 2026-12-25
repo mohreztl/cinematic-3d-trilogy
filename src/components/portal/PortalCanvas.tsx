@@ -75,6 +75,16 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "amber-relic": new THREE.Color("#f59e0b"),
   "jade-dragon": new THREE.Color("#10b981"),
   "royal-chess": new THREE.Color("#d6b172"),
+  "marble-bust": new THREE.Color("#e7dec8"),
+  "bronze-stallion": new THREE.Color("#c89b6e"),
+  "galleon-ship": new THREE.Color("#d9a760"),
+  "palace-chandelier": new THREE.Color("#f3d08b"),
+  "vintage-clock": new THREE.Color("#5eead4"),
+  "tiffany-lamp": new THREE.Color("#c084fc"),
+  "velvet-salon": new THREE.Color("#34d399"),
+  "retro-boombox": new THREE.Color("#fb923c"),
+  "porcelain-tea": new THREE.Color("#86efac"),
+  "crystal-lantern": new THREE.Color("#fbbf24"),
   none: new THREE.Color("#c9a97c"),
 };
 

@@ -25,6 +25,15 @@ import { resolveAssetUrl } from "@/lib/assets";
 
 export type StudioCameraPreset = "hero" | "macro" | "dramatic" | "top";
 
+export interface StudioMaterialOverride {
+  color?: string;
+  metalness?: number;
+  roughness?: number;
+  opacity?: number;
+  transparent?: boolean;
+  depthWrite?: boolean;
+}
+
 export interface StudioGlbSceneConfig {
   modelFile: string;
   targetSize: number;
@@ -45,6 +54,7 @@ export interface StudioGlbSceneConfig {
   showScanRing?: boolean;
   showCausticHalo?: boolean;
   hideNodeNames?: string[];
+  materialOverrides?: Record<string, StudioMaterialOverride>;
   cameraDistance?: number;
   cameraY?: number;
 }
@@ -517,6 +527,16 @@ export function StudioGlbCanvas({
               if ("envMapIntensity" in m) {
                 (m as THREE.MeshStandardMaterial).envMapIntensity =
                   config.envIntensity * 1.15;
+              }
+              const override = config.materialOverrides?.[m.name];
+              if (override && m instanceof THREE.MeshStandardMaterial) {
+                if (override.color) m.color.set(override.color);
+                if (override.metalness !== undefined) m.metalness = override.metalness;
+                if (override.roughness !== undefined) m.roughness = override.roughness;
+                if (override.opacity !== undefined) m.opacity = override.opacity;
+                if (override.transparent !== undefined) m.transparent = override.transparent;
+                if (override.depthWrite !== undefined) m.depthWrite = override.depthWrite;
+                m.needsUpdate = true;
               }
             }
           }
