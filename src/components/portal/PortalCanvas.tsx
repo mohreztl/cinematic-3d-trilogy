@@ -18,6 +18,8 @@ import {
   tickCinemaGrade,
 } from "@/lib/three/studioCinema";
 
+import type { StudioEditionSlug } from "@/i18n/studioEditions";
+
 type PortalWorldKey =
   | "qasr"
   | "nereid"
@@ -36,7 +38,8 @@ type PortalWorldKey =
   | "velvet-cloud"
   | "valkyrie"
   | "emberfall"
-  | "driftline";
+  | "driftline"
+  | StudioEditionSlug;
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -62,6 +65,16 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   valkyrie: new THREE.Color("#f59e0b"),
   emberfall: new THREE.Color("#f97316"),
   driftline: new THREE.Color("#06b6d4"),
+  "chronos-watch": new THREE.Color("#e2b76a"),
+  "aegis-helmet": new THREE.Color("#38bdf8"),
+  "veloce-gt": new THREE.Color("#f43f5e"),
+  "lumina-camera": new THREE.Color("#d49b54"),
+  "stratos-sneaker": new THREE.Color("#a3e635"),
+  "solaris-eyewear": new THREE.Color("#f59e0b"),
+  "milon-atelier": new THREE.Color("#e07a5f"),
+  "amber-relic": new THREE.Color("#f59e0b"),
+  "jade-dragon": new THREE.Color("#10b981"),
+  "royal-chess": new THREE.Color("#d6b172"),
   none: new THREE.Color("#c9a97c"),
 };
 

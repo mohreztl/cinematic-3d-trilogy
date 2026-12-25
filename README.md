@@ -1,8 +1,23 @@
-# Cinematic 3D, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (18 Trilingual Worlds)
+# Cinematic 3D, Studio PBR GLB, Game-Feel & Optical Glassmorphism Collection — Atelier Trois (28 Trilingual Worlds)
 
-Eighteen trilingual (**Persian · English · Arabic**, with full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Twenty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR layout & 3D camera framing parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **real glTF 2.0 PBR `.glb` showcases**, **game-feel trauma camera shake & hit-stop**, **custom GLSL shaders**, **photographic softbox HDRI lighting**, **optical Glassmorphism**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume VII — 10 Studio PBR Real-GLB Editions (Live `KHR_materials_variants` · Dispersion · Sheen · Transmission)
+
+19. **Helvetia Calibre 09 (`/chronos-watch`)** — Swiss mechanical chronograph with live ticking hands animation, sapphire `KHR_materials_transmission`, and 4 live glTF dial/case variants
+20. **Aegis Orbital MK-VII (`/aegis-helmet`)** — Battle-scarred sci-fi exo-helmet with PBR normal/AO/emissive visor maps, holographic scan ring, and structural wireframe X-Ray
+21. **Veloce Concept GT (`/veloce-gt`)** — Electric concept hyper-coupe (97 meshes, 29 materials) with multi-layer `KHR_materials_clearcoat`, iridescence, and 3 live glTF paint variants
+22. **Kamran Optika 4×5 (`/lumina-camera`)** — Antique mahogany & solid brass large-format field camera with leather bellows and darkroom color temperature studio controls
+23. **Stratos Lab 01 (`/stratos-sneaker`)** — Biomechanical knit sneaker with live `KHR_materials_variants` colorway switching (`midnight`, `beach`, `street`)
+24. **Solaris Optics (`/solaris-eyewear`)** — 17 g titanium architectural eyewear with `KHR_materials_transmission`, `volume`, `ior`, and `iridescence` polarized lenses
+25. **Atelier Milon (`/milon-atelier`)** — Sculpted Canaletto walnut lounge chair with physical `KHR_materials_sheen` velvet grazing and live `Mango Velvet` / `Peacock Velvet` fabric switching
+26. **Ambra Archive (`/amber-relic`)** — 44-million-year Baltic amber natural history exhibit powered by `KHR_materials_volume` light attenuation and IOR 1.54 refraction
+27. **Xuan Crystal (`/jade-dragon`)** — Fine-art optical crystal dragon showcasing real-time `KHR_materials_dispersion` chromatic rainbow splitting
+28. **Shatranj Royal (`/royal-chess`)** — Museum-grade 32-piece handcrafted tournament chess set on walnut & honed marble board
 
 ---
 

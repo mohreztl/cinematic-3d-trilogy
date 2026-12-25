@@ -4,31 +4,37 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Globe2 } from "lucide-react";
 import { LOCALES, LOCALE_ORDER, type Locale } from "@/i18n/types";
 import { PORTAL_CONTENT } from "@/i18n/portal";
+import {
+  STUDIO_EDITIONS,
+  type StudioEditionSlug,
+} from "@/i18n/studioEditions";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
+type BuiltInWorldKey =
+  | "portal"
+  | "qasr"
+  | "nereid"
+  | "soraia"
+  | "aurum"
+  | "kineta"
+  | "verdant"
+  | "valdoro"
+  | "kaze"
+  | "celestia"
+  | "sonata"
+  | "monolith"
+  | "kronos"
+  | "aura-glass"
+  | "lumen-vault"
+  | "velvet-cloud"
+  | "valkyrie"
+  | "emberfall"
+  | "driftline";
+
 interface TopNavProps {
   brand: string;
-  world:
-    | "portal"
-    | "qasr"
-    | "nereid"
-    | "soraia"
-    | "aurum"
-    | "kineta"
-    | "verdant"
-    | "valdoro"
-    | "kaze"
-    | "celestia"
-    | "sonata"
-    | "monolith"
-    | "kronos"
-    | "aura-glass"
-    | "lumen-vault"
-    | "velvet-cloud"
-    | "valkyrie"
-    | "emberfall"
-    | "driftline";
+  world: BuiltInWorldKey | StudioEditionSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -50,9 +56,14 @@ export function TopNav({
   const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
   const isLightGlass = world === "aura-glass";
+  const studioEdition =
+    world in STUDIO_EDITIONS
+      ? STUDIO_EDITIONS[world as StudioEditionSlug]
+      : null;
 
-  const surfaceTone =
-    world === "qasr"
+  const surfaceTone = studioEdition
+    ? studioEdition.palette.navSurface
+    : world === "qasr"
       ? "bg-[#17120d]/72 border-[#d4a15a]/20 text-[#f5ede0]"
       : world === "nereid"
         ? "bg-[#040b14]/72 border-[#38d9c0]/20 text-[#e6f0f8]"
@@ -90,8 +101,9 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone =
-    world === "qasr"
+  const activePillTone = studioEdition
+    ? studioEdition.palette.navActive
+    : world === "qasr"
       ? "bg-[#d4a15a] text-[#17120d]"
       : world === "nereid"
         ? "bg-[#38d9c0] text-[#040b14]"
@@ -129,16 +141,19 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass =
-    world === "nereid" ||
-    world === "kineta" ||
-    world === "kaze" ||
-    world === "monolith" ||
-    world === "kronos" ||
-    world === "aura-glass" ||
-    world === "lumen-vault" ||
-    world === "valkyrie" ||
-    world === "driftline"
+  const fontBrandClass = studioEdition
+    ? studioEdition.typography === "tech"
+      ? "font-display-marine"
+      : "font-serif-editorial"
+    : world === "nereid" ||
+        world === "kineta" ||
+        world === "kaze" ||
+        world === "monolith" ||
+        world === "kronos" ||
+        world === "aura-glass" ||
+        world === "lumen-vault" ||
+        world === "valkyrie" ||
+        world === "driftline"
       ? "font-display-marine"
       : "font-serif-editorial";
 

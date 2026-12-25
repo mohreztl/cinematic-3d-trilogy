@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import {
   Amiri,
   Cormorant_Garamond,
@@ -10,6 +11,42 @@ import {
 } from "next/font/google";
 import { LanguageSync } from "@/components/shared/LanguageSync";
 import "./globals.css";
+
+const yekanBakh = localFont({
+  src: [
+    { path: "./fonts/YekanBakh-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/YekanBakh-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/YekanBakh-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/YekanBakh-ExtraBold.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/YekanBakh-Black.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-yekanbakh",
+  display: "swap",
+});
+
+const danaPro = localFont({
+  src: [
+    { path: "./fonts/Dana-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Dana-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Dana-DemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Dana-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Dana-ExtraBold.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-dana",
+  display: "swap",
+});
+
+const iranSansX = localFont({
+  src: [
+    { path: "./fonts/IRANSansX-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/IRANSansX-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IRANSansX-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IRANSansX-DemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/IRANSansX-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-iransansx",
+  display: "swap",
+});
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -61,9 +98,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 18 Game-Style, Cinematic 3D & Glassmorphism Worlds",
+  title: "Atelier Trois — 28 Studio PBR 3D, Game-Feel & Glassmorphism Worlds",
   description:
-    "Eighteen real-time trilingual (Persian, English, Arabic) landing pages: 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
+    "Twenty-eight real-time trilingual (Persian, English, Arabic) landing pages: 10 studio PBR GLB showcases, 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
 };
 
 export default function RootLayout({
@@ -77,6 +114,9 @@ export default function RootLayout({
       dir="rtl"
       suppressHydrationWarning
       className={[
+        yekanBakh.variable,
+        danaPro.variable,
+        iranSansX.variable,
         vazirmatn.variable,
         amiri.variable,
         ibmPlexArabic.variable,

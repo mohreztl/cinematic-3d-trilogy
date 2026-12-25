@@ -42,9 +42,13 @@ html {
   background: rgba(244, 239, 232, 0.55);
 }
 
-/* Script-aware editorial font families */
+/* Script-aware editorial font families (Custom Persian Pro fonts: YekanBakh, Dana v3.2, IRANSansX) */
 .font-serif-editorial {
-  font-family: var(--font-amiri), var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-yekanbakh), var(--font-amiri), var(--font-cormorant), Georgia, serif;
+}
+
+html[lang="ar"] .font-serif-editorial {
+  font-family: var(--font-amiri), var(--font-ibm-arabic), Georgia, serif;
 }
 
 html[lang="en"] .font-serif-editorial {
@@ -52,6 +56,10 @@ html[lang="en"] .font-serif-editorial {
 }
 
 .font-display-marine {
+  font-family: var(--font-dana), var(--font-yekanbakh), sans-serif;
+}
+
+html[lang="ar"] .font-display-marine {
   font-family: var(--font-ibm-arabic), var(--font-vazir), sans-serif;
 }
 
@@ -60,7 +68,11 @@ html[lang="en"] .font-display-marine {
 }
 
 .font-sans-body {
-  font-family: var(--font-vazir), var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-iransansx), var(--font-yekanbakh), var(--font-jakarta), system-ui, sans-serif;
+}
+
+html[lang="ar"] .font-sans-body {
+  font-family: var(--font-ibm-arabic), var(--font-vazir), system-ui, sans-serif;
 }
 
 html[lang="en"] .font-sans-body {
@@ -68,6 +80,10 @@ html[lang="en"] .font-sans-body {
 }
 
 .font-sans-marine {
+  font-family: var(--font-dana), var(--font-iransansx), system-ui, sans-serif;
+}
+
+html[lang="ar"] .font-sans-marine {
   font-family: var(--font-ibm-arabic), var(--font-vazir), system-ui, sans-serif;
 }
 
@@ -227,6 +243,77 @@ html[lang="en"] .marine-leading {
   --selection-fg: #fdf2f8;
   --scrollbar-track: #060412;
   --scrollbar-thumb: rgba(6, 182, 212, 0.55);
+}
+
+/* Volume VII — Studio PBR Real-GLB Editions */
+.theme-chronos-watch {
+  --selection-bg: rgba(226, 183, 106, 0.34);
+  --selection-fg: #faf5ec;
+  --scrollbar-track: #08090c;
+  --scrollbar-thumb: rgba(226, 183, 106, 0.5);
+}
+
+.theme-aegis-helmet {
+  --selection-bg: rgba(56, 189, 248, 0.32);
+  --selection-fg: #eff8ff;
+  --scrollbar-track: #060a12;
+  --scrollbar-thumb: rgba(56, 189, 248, 0.5);
+}
+
+.theme-veloce-gt {
+  --selection-bg: rgba(244, 63, 94, 0.34);
+  --selection-fg: #f8fafc;
+  --scrollbar-track: #090a0f;
+  --scrollbar-thumb: rgba(244, 63, 94, 0.52);
+}
+
+.theme-lumina-camera {
+  --selection-bg: rgba(212, 155, 84, 0.34);
+  --selection-fg: #faf4ea;
+  --scrollbar-track: #0c0907;
+  --scrollbar-thumb: rgba(212, 155, 84, 0.5);
+}
+
+.theme-stratos-sneaker {
+  --selection-bg: rgba(163, 230, 53, 0.3);
+  --selection-fg: #f4f9f1;
+  --scrollbar-track: #090d0c;
+  --scrollbar-thumb: rgba(163, 230, 53, 0.5);
+}
+
+.theme-solaris-eyewear {
+  --selection-bg: rgba(245, 158, 11, 0.34);
+  --selection-fg: #fdf8f0;
+  --scrollbar-track: #0e0b09;
+  --scrollbar-thumb: rgba(245, 158, 11, 0.5);
+}
+
+.theme-milon-atelier {
+  --selection-bg: rgba(224, 122, 95, 0.34);
+  --selection-fg: #faf4ee;
+  --scrollbar-track: #110d0b;
+  --scrollbar-thumb: rgba(224, 122, 95, 0.5);
+}
+
+.theme-amber-relic {
+  --selection-bg: rgba(245, 158, 11, 0.34);
+  --selection-fg: #fef6e8;
+  --scrollbar-track: #0c0804;
+  --scrollbar-thumb: rgba(245, 158, 11, 0.52);
+}
+
+.theme-jade-dragon {
+  --selection-bg: rgba(16, 185, 129, 0.34);
+  --selection-fg: #ecfdf5;
+  --scrollbar-track: #050d0a;
+  --scrollbar-thumb: rgba(16, 185, 129, 0.52);
+}
+
+.theme-royal-chess {
+  --selection-bg: rgba(214, 177, 114, 0.34);
+  --selection-fg: #faf4ea;
+  --scrollbar-track: #0a0807;
+  --scrollbar-thumb: rgba(214, 177, 114, 0.5);
 }
 
 .game-chamfer {
