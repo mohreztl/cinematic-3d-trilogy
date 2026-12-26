@@ -29,6 +29,7 @@ export function PortalView() {
   const vol10 = copy.worlds.filter((w) => w.volume === 10);
   const vol11 = copy.worlds.filter((w) => w.volume === 11);
   const vol12 = copy.worlds.filter((w) => w.volume === 12);
+  const vol13 = copy.worlds.filter((w) => w.volume === 13);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -65,7 +66,13 @@ export function PortalView() {
           world.slug === "hyper-synth" ||
           world.slug === "glacier-expedition" ||
           world.slug === "violet-biolab" ||
-          world.slug === "coral-athletics";
+          world.slug === "coral-athletics" ||
+          world.slug === "kinetic-zine" ||
+          world.slug === "arcade-retro" ||
+          world.slug === "bauhaus-studio" ||
+          world.slug === "neon-ramen" ||
+          world.slug === "submarine-abyss" ||
+          world.slug === "brutalist-arch";
         return (
           <Link
             key={world.slug}
@@ -162,8 +169,16 @@ export function PortalView() {
           </p>
         </section>
 
+        {/* Volume XIII — 10 Experimental Creative & Interactive Coding Worlds */}
+        <section aria-label={copy.volumeThirteenTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#e8ff52]">
+            {copy.volumeThirteenTitle}
+          </h2>
+          {renderGrid(vol13)}
+        </section>
+
         {/* Volume XII — 10 Chromatic & Stylistic Vanguard Worlds */}
-        <section aria-label={copy.volumeTwelveTitle} className="mt-14 space-y-5">
+        <section aria-label={copy.volumeTwelveTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#38bdf8]">
             {copy.volumeTwelveTitle}
           </h2>

@@ -1,8 +1,23 @@
-# Cinematic 3D, Chromatic Vanguard, Luxury Vertical Masterpieces, Dribbble/Awwwards Flagships & PBR GLB Collection — Atelier Trois (74 Trilingual Worlds)
+# Cinematic 3D, Experimental Interactive, Chromatic Vanguard, Luxury Vertical & PBR GLB Collection — Atelier Trois (84 Trilingual Worlds)
 
-Seventy-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **84 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Eighty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js (Live 3D Pottery Lathe, Cantilever CAD Blueprint & 20 PBR `.glb` models)**, **HTML5 Canvas Generative Art**, **GSAP + ScrollTrigger**, **86 bespoke studio photography & CGI plates**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume XIII — 10 Experimental Creative & Structurally Diverse Interactive Worlds
+
+75. **Kinetika Press (`/kinetic-zine`)** — Risograph zine & street-poster studio on acid chartreuse (`#E8FF52`), cobalt (`#0D25B8`) & hot magenta with a live soy-ink misregistration offset slider, halftone dot toggle & proof headline composer
+76. **KAMI Pavilion (`/origami-museum`)** — Daylight unbleached cotton (`#FBF9F4`) & persimmon red (`#E84A27`) origami architecture museum with a real-time 3D CSS perspective folding tri-fold pavilion & crease-pattern diagrams
+77. **PixelCraft OS (`/arcade-retro`)** — 1990s-inspired molded cream & translucent atomic-purple handheld computer housing a live playable `12×12` dot-matrix pixel sprite painter, `Olive LCD / Amber CRT / Berry Backlit` optics switcher & Web Audio 8-bit chiptune
+78. **Herbarium 1889 (`/botanical-atlas`)** — Authentic 19th-century open double-page botanical folio with a recessed center book-spine gutter, 4 engraved SVG botanical plates, clickable anatomical brass pins & specimen cabinet drawer
+79. **Weimar Form 26 (`/bauhaus-studio`)** — Pure Constructivist 3px black-ruled chamber grid in ivory, primary red, yellow & blue with a live parametric SVG Bauhaus poster engine & Kandinsky Web Audio shape harmonics
+80. **Yokocho Night (`/neon-ramen`)** — Midnight Tokyo neon alleyway with animated HTML5 Canvas neon rain, vertical Japanese signboards, a live layered SVG steaming ramen customizer & authentic perforated Shokken meal ticket
+81. **Kavir Observatory (`/desert-cinema`)** — Iranian-modernist rammed-earth circular sky oculus with a live 24-hour Solar Azimuth scrubber transforming the entire page's sky gradient, stars, dunes & temperature from dawn to Milky Way
+82. **Clay & Kiln (`/ceramic-wheel`)** — Tactile stoneware pottery studio powered by a live spinning **Three.js `LatheGeometry` 3D pottery wheel**, parametric rim/belly/height sculpting sliders & 5 physical PBR clearcoat mineral kiln glazes
+83. **Hadal 11,000 (`/submarine-abyss`)** — Riveted circular titanium bathyscaphe viewport hosting a live HTML5 Canvas bioluminescent deep-sea & rotating sonar simulation with a `0m → 10,928m` Mariana Trench hydrostatic dive scrubber
+84. **Beton Brut 09 (`/brutalist-arch`)** — Swiss brutalist CAD drafting sheet with live cursor millimeter coordinate crosshairs, a real-time **Three.js 3D cantilever concrete pavilion** & a 1-click global **Raw Concrete ↔ Cyanotype Blueprint X-Ray** mode flip
 
 ---
 

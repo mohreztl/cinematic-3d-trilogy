@@ -684,6 +684,84 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: #818cf8;
 }
 
+/* Volume XIII — 10 Experimental Creative & Structurally Diverse Interactive Worlds */
+.theme-kinetic-zine {
+  color-scheme: light;
+  --selection-bg: #e8ff52;
+  --selection-fg: #121212;
+  --scrollbar-track: #ece8dc;
+  --scrollbar-thumb: #0d25b8;
+}
+
+.theme-origami-museum {
+  color-scheme: light;
+  --selection-bg: #e84a27;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #f3efe5;
+  --scrollbar-thumb: #232325;
+}
+
+.theme-arcade-retro {
+  color-scheme: light;
+  --selection-bg: #9bbc0f;
+  --selection-fg: #0f380f;
+  --scrollbar-track: #dcd6c8;
+  --scrollbar-thumb: #6e2cf2;
+}
+
+.theme-botanical-atlas {
+  color-scheme: light;
+  --selection-bg: #1f4037;
+  --selection-fg: #f2ead7;
+  --scrollbar-track: #e8dec7;
+  --scrollbar-thumb: #c88a2b;
+}
+
+.theme-bauhaus-studio {
+  color-scheme: light;
+  --selection-bg: #f2b705;
+  --selection-fg: #121212;
+  --scrollbar-track: #ebe7de;
+  --scrollbar-thumb: #d92b2b;
+}
+
+.theme-neon-ramen {
+  --selection-bg: rgba(255, 46, 136, 0.38);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #0b0a12;
+  --scrollbar-thumb: #ff2e88;
+}
+
+.theme-desert-cinema {
+  --selection-bg: rgba(212, 140, 70, 0.36);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #131b2e;
+  --scrollbar-thumb: #d48c46;
+}
+
+.theme-ceramic-wheel {
+  color-scheme: light;
+  --selection-bg: #6f8f7b;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e4dbd0;
+  --scrollbar-thumb: #b85d3b;
+}
+
+.theme-submarine-abyss {
+  --selection-bg: rgba(0, 245, 212, 0.32);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #030a14;
+  --scrollbar-thumb: #00f5d4;
+}
+
+.theme-brutalist-arch {
+  color-scheme: light;
+  --selection-bg: #ff4d00;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #c8cbc7;
+  --scrollbar-thumb: #0e3b8c;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);

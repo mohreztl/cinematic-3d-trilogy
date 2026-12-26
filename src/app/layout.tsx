@@ -107,9 +107,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 74 Chromatic Vanguard, Luxury Vertical, Dribbble/Awwwards & PBR 3D Worlds",
+  title: "Atelier Trois — 84 Experimental Creative, Chromatic Vanguard, Luxury Vertical & 3D Worlds",
   description:
-    "Seventy-four real-time trilingual (Persian, English, Arabic) landing pages led by 10 chromatically diverse flagships (Klein Blue Museum, Kyoto Matcha, Braun Web Audio Synth, Arctic Lodge, Terracotta Med, Vermilion Press, Ultraviolet BioLab, Racing-Emerald Bank, Signal-Coral Run & Prussian-Indigo Philharmonic).",
+    "Eighty-four real-time trilingual (Persian, English, Arabic) landing pages led by 10 experimental interactive worlds (Risograph Lab, 3D Folded Origami, Playable Pixel Handheld OS, 1889 Double-Page Herbarium, Weimar Bauhaus, Midnight Tokyo Neon Ramen, 24h Desert Oculus, 3D Pottery Wheel, Mariana Submersible & CAD Blueprint Studio).",
 };
 
 export default function RootLayout({
