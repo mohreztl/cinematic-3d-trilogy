@@ -1,8 +1,19 @@
-# Cinematic 3D, Dribbble/Awwwards Archetypes, Studio PBR GLB, Game-Feel & Glassmorphism Collection — Atelier Trois (48 Trilingual Worlds)
+# Cinematic 3D, Graphic Flagships (Dribbble/Awwwards/Godly), Studio PBR GLB, Game-Feel & Glassmorphism Collection — Atelier Trois (54 Trilingual Worlds)
 
-Forty-eight trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **10 bespoke Dribbble / Awwwards / YouTube inspired archetypes**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Fifty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **24 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume X — 6 Agency-Grade Graphic Flagships (Direct from Dribbble, Awwwards SOTD & Godly · 24 Bespoke Studio Plates + GSAP ScrollTrigger)
+
+49. **Maison Velour® (`/velour-atelier`)** — Inspired by Dribbble's *Culture of Society®*: 1px architectural print-zine grid, 4 bespoke medium-format couture portraits, dual-tone display headlines, floating pass card, dark charcoal exhibition flip, and 3-rite interactive codex
+50. **Lune·Zé (`/lune-skincare`)** — Inspired by Dribbble's *Hey·Zé*: monumental serif wordmark layered across an ethereal sky behind a frosted sage skincare jar, frosted quick-shop card, 3 moody campaign plates, live 6-mood Sky Aura morpher, and staggered PDP showcase
+51. **Kova Studio (`/portal-foundry`)** — Inspired by Awwwards SOTD *Oui Will* & Godly's *Area Technology*: stepped concrete 3D CGI portal tunnel with floating copper toroid, asymmetric hypercar & desert CGI gallery, 6 glossy chromatic studio folders launching a pitch-black lightbox, and 01/04 quote switcher
+52. **Nard Works (`/dossier-house`)** — Inspired by Dribbble's *odd*: 35mm analog documentary photography, dual-voice condensed + italic typography, masking-taped tilted Polaroid chapters, monumental KPI grid, and a pine-green crimson-string SVG case files pinboard
+53. **Solis Bio (`/solis-vital`)** — Inspired by Dribbble's *Everwell*: golden-hour meadow photography with RTL/LTR directional framing, clinical symptom accordion, interactive 6-node `0°–180°` orbital biomarker silhouette HUD, bronze glass lab sliders, and procedural radiating halftone-dot halo footer
+54. **Kiarash Studio (`/monolith-folio`)** — Inspired by Awwwards SOTD *Surya Aditya (Obys)* & Godly's *Belen Jones*: monochrome film-poster masthead over a backlit silhouette, periwinkle 3D tilting monolith overlapped by stroke-outlined titles, stark white `P.01–P.06` brutalist index, and interactive acid-lime fluid shader band
 
 ---
 

@@ -96,6 +96,28 @@ html[lang="en"] .font-sans-marine {
   font-variant-numeric: tabular-nums;
 }
 
+.font-poster-condensed {
+  font-family: var(--font-yekanbakh), var(--font-dana), sans-serif;
+}
+
+html[lang="ar"] .font-poster-condensed {
+  font-family: var(--font-ibm-arabic), var(--font-vazir), sans-serif;
+}
+
+html[lang="en"] .font-poster-condensed {
+  font-family: var(--font-oswald), var(--font-syne), sans-serif;
+}
+
+.text-stroke-monolith {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(34, 42, 34, 0.72);
+}
+
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.65);
+}
+
 /* Balanced line heights across Persian/Arabic ascenders vs Latin tight display */
 .display-leading {
   line-height: 1.32;
@@ -461,6 +483,52 @@ html[lang="en"] .marine-leading {
   --selection-fg: #f0fdfa;
   --scrollbar-track: #09090b;
   --scrollbar-thumb: rgba(45, 212, 191, 0.52);
+}
+
+/* Volume X — Graphic Flagship Editions (Dribbble / Awwwards SOTD / Godly) */
+.theme-velour-atelier {
+  color-scheme: light;
+  --selection-bg: #858057;
+  --selection-fg: #faf8ee;
+  --scrollbar-track: #efecc6;
+  --scrollbar-thumb: #1a1a18;
+}
+
+.theme-lune-skincare {
+  color-scheme: light;
+  --selection-bg: rgba(183, 134, 124, 0.3);
+  --selection-fg: #1c1b17;
+  --scrollbar-track: #e6e3d8;
+  --scrollbar-thumb: rgba(28, 27, 23, 0.42);
+}
+
+.theme-portal-foundry {
+  --selection-bg: rgba(216, 122, 74, 0.38);
+  --selection-fg: #fff7ed;
+  --scrollbar-track: #08090c;
+  --scrollbar-thumb: rgba(216, 122, 74, 0.55);
+}
+
+.theme-dossier-house {
+  color-scheme: light;
+  --selection-bg: #c1392b;
+  --selection-fg: #eae7dd;
+  --scrollbar-track: #dcd8cc;
+  --scrollbar-thumb: #21392e;
+}
+
+.theme-solis-vital {
+  --selection-bg: rgba(224, 188, 158, 0.32);
+  --selection-fg: #fbf7f2;
+  --scrollbar-track: #291e17;
+  --scrollbar-thumb: rgba(224, 188, 158, 0.5);
+}
+
+.theme-monolith-folio {
+  --selection-bg: #b9ff3b;
+  --selection-fg: #000000;
+  --scrollbar-track: #000000;
+  --scrollbar-thumb: #b9ff3b;
 }
 
 @keyframes marquee-scroll {

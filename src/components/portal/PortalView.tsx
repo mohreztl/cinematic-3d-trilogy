@@ -26,6 +26,7 @@ export function PortalView() {
   const vol7 = copy.worlds.filter((w) => w.volume === 7);
   const vol8 = copy.worlds.filter((w) => w.volume === 8);
   const vol9 = copy.worlds.filter((w) => w.volume === 9);
+  const vol10 = copy.worlds.filter((w) => w.volume === 10);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -50,7 +51,10 @@ export function PortalView() {
           world.slug === "helvetik-swiss" ||
           world.slug === "neopop-studio" ||
           world.slug === "vanta-pay" ||
-          world.slug === "prompt-canvas";
+          world.slug === "prompt-canvas" ||
+          world.slug === "velour-atelier" ||
+          world.slug === "portal-foundry" ||
+          world.slug === "monolith-folio";
         return (
           <Link
             key={world.slug}
@@ -147,8 +151,16 @@ export function PortalView() {
           </p>
         </section>
 
-        {/* Volume IX — 10 Newest Dribbble / Awwwards / YouTube Inspired Concepts */}
-        <section aria-label={copy.volumeNineTitle} className="mt-14 space-y-5">
+        {/* Volume X — 6 Agency-Grade Graphic Flagships (Dribbble / Awwwards SOTD / Godly) */}
+        <section aria-label={copy.volumeTenTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#b9ff3b]">
+            {copy.volumeTenTitle}
+          </h2>
+          {renderGrid(vol10)}
+        </section>
+
+        {/* Volume IX — 10 Dribbble / Awwwards / YouTube Inspired Concepts */}
+        <section aria-label={copy.volumeNineTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#2dd4bf]">
             {copy.volumeNineTitle}
           </h2>

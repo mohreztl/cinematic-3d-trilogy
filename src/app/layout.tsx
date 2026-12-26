@@ -5,6 +5,7 @@ import {
   Cormorant_Garamond,
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
+  Oswald,
   Plus_Jakarta_Sans,
   Syne,
   Vazirmatn,
@@ -72,7 +73,15 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-oswald",
   display: "swap",
 });
 
@@ -98,9 +107,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 48 Dribbble/Awwwards, Studio PBR 3D, Game-Feel & Glassmorphism Worlds",
+  title: "Atelier Trois — 54 Graphic Flagship, Dribbble/Awwwards, PBR 3D, Game & Glassmorphism Worlds",
   description:
-    "Forty-eight real-time trilingual (Persian, English, Arabic) landing pages: 10 Dribbble/Awwwards/YouTube inspired interactive archetypes, 20 studio PBR GLB showcases, 3 AAA game-feel worlds, 3 optical Glassmorphism editions, and 12 cinematic 3D WebGL experiences.",
+    "Fifty-four real-time trilingual (Persian, English, Arabic) landing pages: 6 agency-grade graphic flagships inspired by Dribbble, Awwwards SOTD & Godly with custom studio photography/CGI & GSAP ScrollTrigger, plus 48 interactive 3D, game & design worlds.",
 };
 
 export default function RootLayout({
@@ -121,6 +130,7 @@ export default function RootLayout({
         amiri.variable,
         ibmPlexArabic.variable,
         cormorant.variable,
+        oswald.variable,
         syne.variable,
         plusJakarta.variable,
         jetbrainsMono.variable,

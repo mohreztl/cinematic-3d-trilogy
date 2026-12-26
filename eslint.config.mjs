@@ -7,6 +7,12 @@ const eslintConfig = [
   {
     ignores: [".next/**", "out/**", "node_modules/**"],
   },
+  {
+    rules: {
+      // Static GitHub Pages export uses pre-optimized WebP artworks via resolveAssetUrl
+      "@next/next/no-img-element": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

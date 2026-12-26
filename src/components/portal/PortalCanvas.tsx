@@ -20,6 +20,7 @@ import {
 
 import type { StudioEditionSlug } from "@/i18n/studioEditions";
 import type { InspiredEditionSlug } from "@/i18n/inspiredMeta";
+import type { FlagshipSlug } from "@/i18n/flagshipMeta";
 
 type PortalWorldKey =
   | "qasr"
@@ -41,7 +42,8 @@ type PortalWorldKey =
   | "emberfall"
   | "driftline"
   | StudioEditionSlug
-  | InspiredEditionSlug;
+  | InspiredEditionSlug
+  | FlagshipSlug;
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -97,6 +99,12 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "onda-vinyl": new THREE.Color("#f59e0b"),
   "calma-breath": new THREE.Color("#2f5d50"),
   "prompt-canvas": new THREE.Color("#2dd4bf"),
+  "velour-atelier": new THREE.Color("#858057"),
+  "lune-skincare": new THREE.Color("#b7867c"),
+  "portal-foundry": new THREE.Color("#d87a4a"),
+  "dossier-house": new THREE.Color("#c1392b"),
+  "solis-vital": new THREE.Color("#9c6947"),
+  "monolith-folio": new THREE.Color("#b9ff3b"),
   none: new THREE.Color("#c9a97c"),
 };
 

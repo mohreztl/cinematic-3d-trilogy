@@ -10,6 +10,11 @@ import {
   INSPIRED_EDITION_SLUGS,
   type InspiredEditionSlug,
 } from "./inspiredMeta";
+import {
+  FLAGSHIP_EDITIONS,
+  FLAGSHIP_SLUGS,
+  type FlagshipSlug,
+} from "./flagshipMeta";
 
 export interface PortalWorldCard {
   slug:
@@ -32,8 +37,9 @@ export interface PortalWorldCard {
     | "emberfall"
     | "driftline"
     | StudioEditionSlug
-    | InspiredEditionSlug;
-  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+    | InspiredEditionSlug
+    | FlagshipSlug;
+  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -92,6 +98,27 @@ function buildInspiredCards(locale: Locale): PortalWorldCard[] {
   });
 }
 
+function buildFlagshipCards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return FLAGSHIP_SLUGS.map((slug) => {
+    const ed = FLAGSHIP_EDITIONS[slug];
+    return {
+      slug,
+      volume: 10,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
 export interface PortalDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -110,6 +137,7 @@ export interface PortalDictionary {
   volumeSevenTitle: string;
   volumeEightTitle: string;
   volumeNineTitle: string;
+  volumeTenTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -125,9 +153,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "چهل‌وهشت قالبِ سه‌زبانه — ۱۰ ایدهٔ برگزیدهٔ Dribbble و Awwwards، مدل‌های PBR، بازی و شیشه‌مورفیسم",
+    heroTitle: "پنجاه‌وچهار قالبِ سه‌زبانه — ۶ پرچمدار گرافیکی Dribbble و Awwwards، مدل‌های PBR، بازی و شیشه‌مورفیسم",
     heroSubtitle:
-      "کلکسیون ۴۸ لندینگ پیج پرمیوم شامل ۱۰ طرح کاملاً متمایز الهام‌گرفته از Dribbble، Awwwards و YouTube (بنتوگرید، سوئیسی روشن، ادیتوریال گیاهی، نئوبروتالیسم، فین‌تک FX، سفر متغیر، معماری، وینیل Web Audio، تنفس زنده و هوش مصنوعی مکالمه‌ای) در کنار ۲۰ قالب GLB/PBR و ۱۸ جهان سینماتیک و بازی.",
+      "کلکسیون ۵۴ لندینگ پیج پرمیوم شامل ۶ پرچمدار گرافیکی جدید با عکاسی و CGI اختصاصی استودیویی و انیمیشن GSAP ScrollTrigger (الهام‌گرفته از آثار برگزیدهٔ Dribbble، Awwwards SOTD و Godly) در کنار ۴۸ تجربهٔ تعاملی، PBR سه‌بعدی و بازی.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
@@ -136,7 +164,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSixTitle: "مجموعهٔ ششم · سبک بازی AAA (مِکا، فانتزی تاریک و مسابقهٔ نئونی)",
     volumeSevenTitle: "مجموعهٔ هفتم · ۱۰ مدل واقعی GLB/PBR (ساعت، خودرو، کلاه‌خود، کفش، عینک، دوربین، مبلمان، کهربا، بلور و شطرنج)",
     volumeEightTitle: "مجموعهٔ هشتم · ۱۰ مدل موزه‌ای و دیزاین GLB/PBR (مرمر، برنز، کشتی، لوستر، ساعت ۱۹۵۴، اپالین، کاناپه، بوم‌باکس، چینی و فانوس)",
-    volumeNineTitle: "مجموعهٔ نهم (جدید · ۱۰ ایده از Dribbble، Awwwards و YouTube) · بنتو، سوئیسی، ادیتوریال، نئوبروتالیسم، فین‌تک، سفر، معماری، وینیل، سلامت و AI-Native",
+    volumeNineTitle: "مجموعهٔ نهم · ۱۰ ایده از Dribbble، Awwwards و YouTube (بنتو، سوئیسی، ادیتوریال، نئوبروتالیسم، فین‌تک، سفر، معماری، وینیل، سلامت و AI-Native)",
+    volumeTenTitle: "مجموعهٔ دهم (پرچمداران گرافیکی · الهام مستقیم از Dribbble، Awwwards SOTD و Godly) · ۲۴ اثر اختصاصی عکاسی/CGI + GSAP ScrollTrigger",
     worlds: [
       {
         slug: "qasr",
@@ -393,6 +422,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("fa", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("fa", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("fa"),
+      ...buildFlagshipCards("fa"),
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -406,9 +436,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Forty-eight trilingual templates — 10 Dribbble/Awwwards concepts, 20 PBR 3D, games & Glassmorphism",
+    heroTitle: "Fifty-four trilingual templates — 6 Dribbble & Awwwards Graphic Flagships, 20 PBR 3D & more",
     heroSubtitle:
-      "A curated collection of 48 real-time landing pages: 10 distinct archetypes inspired by Dribbble, Awwwards, and YouTube (dark spotlight bento, Swiss daylight type tester, editorial skincare, neo-brutalist studio, fintech FX, mood-shifting travel, floor-plan architecture, Web Audio vinyl, breath pacer, and AI-native prompt canvas), alongside 20 PBR GLB worlds and 18 cinematic/game experiences.",
+      "A curated collection of 54 real-time landing pages headlined by 6 art-directed graphic flagships crafted with 24 bespoke studio photography & CGI plates and GSAP ScrollTrigger—directly inspired by Dribbble, Awwwards SOTD, and Godly.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
@@ -417,7 +447,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSixTitle: "Volume VI · AAA Game Editions (Mecha, Dark Fantasy RPG & Cyber Racer)",
     volumeSevenTitle: "Volume VII · 10 Studio PBR GLB Editions (Horology, Concept GT, Aerospace, Optics & Fine Art)",
     volumeEightTitle: "Volume VIII · 10 Museum & Atelier PBR GLB Editions (Marble, Bronze, Maritime, Chandeliers, Audio & Ceramics)",
-    volumeNineTitle: "Volume IX (New · 10 Dribbble, Awwwards & YouTube Ideas) · Bento, Swiss, Editorial, Brutalist, Fintech, Travel, Architecture, Vinyl, Wellness & AI-Native",
+    volumeNineTitle: "Volume IX · 10 Dribbble, Awwwards & YouTube Ideas (Bento, Swiss, Editorial, Brutalist, Fintech, Travel, Architecture, Vinyl, Wellness & AI-Native)",
+    volumeTenTitle: "Volume X (Graphic Flagships · Direct from Dribbble, Awwwards SOTD & Godly) · 24 Bespoke Studio Plates + GSAP ScrollTrigger",
     worlds: [
       {
         slug: "qasr",
@@ -674,6 +705,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("en", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("en", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("en"),
+      ...buildFlagshipCards("en"),
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -687,9 +719,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "ثمانية وأربعون قالباً ثلاثي اللغات — ١٠ أفكار من Dribbble وAwwwards ومجسمات PBR وألعاب",
+    heroTitle: "أربعة وخمسون قالباً ثلاثي اللغات — ٦ أعمال غرافيكية رائدة من Dribbble وAwwwards ومجسمات PBR",
     heroSubtitle:
-      "مجموعة من ٤٨ صفحة هبوط فاخرة تشمل ١٠ تصاميم متمايزة مستوحاة من Dribbble وAwwwards وYouTube (بنتو، شبكة سويسرية، تحريري نباتي، نيوبروتاليسم، فينتك، سفر متبدل، معماري، فينيل حي، تنفس تفاعلي وصفحة AI-Native) إضافةً إلى ٢٠ مجسم GLB/PBR و١٨ عالماً سينمائياً.",
+      "مجموعة من ٥٤ صفحة هبوط تتصدرها ٦ أعمال غرافيكية رائدة بـ ٢٤ لوحة تصوير وCGI مخصصة وحركات GSAP ScrollTrigger، مستوحاة مباشرة من Dribbble وAwwwards SOTD وGodly.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
@@ -698,7 +730,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSixTitle: "المجموعة السادسة · أسلوب ألعاب AAA (ميكا، فانتازيا مظلمة وسباق نيون)",
     volumeSevenTitle: "المجموعة السابعة · ١٠ قوالب GLB/PBR واقعية (ساعات، سيارات، فضاء، أزياء، بصريات وفن متحفي)",
     volumeEightTitle: "المجموعة الثامنة · ١٠ قوالب متاحف وأتيليه GLB/PBR (رخام، برونز، ملاحة، ثريات، صوتيات، مخمل وخزف)",
-    volumeNineTitle: "المجموعة التاسعة (جديد · ١٠ أفكار من Dribbble وAwwwards وYouTube) · بنتو، سويسري، تحريري، نيوبروتاليسم، فينتك، سفر، عمارة، فينيل، عافية وAI-Native",
+    volumeNineTitle: "المجموعة التاسعة · ١٠ أفكار من Dribbble وAwwwards وYouTube",
+    volumeTenTitle: "المجموعة العاشرة (الأعمال الغرافيكية الرائدة · من Dribbble وAwwwards SOTD وGodly) · ٢٤ لوحة استوديوية + GSAP ScrollTrigger",
     worlds: [
       {
         slug: "qasr",
@@ -955,6 +988,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("ar", VOLUME_SEVEN_SLUGS, 7),
       ...buildStudioEditionCards("ar", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("ar"),
+      ...buildFlagshipCards("ar"),
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
     colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",

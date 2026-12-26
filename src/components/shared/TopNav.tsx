@@ -12,6 +12,10 @@ import {
   INSPIRED_EDITIONS,
   type InspiredEditionSlug,
 } from "@/i18n/inspiredMeta";
+import {
+  FLAGSHIP_EDITIONS,
+  type FlagshipSlug,
+} from "@/i18n/flagshipMeta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -38,7 +42,7 @@ type BuiltInWorldKey =
 
 interface TopNavProps {
   brand: string;
-  world: BuiltInWorldKey | StudioEditionSlug | InspiredEditionSlug;
+  world: BuiltInWorldKey | StudioEditionSlug | InspiredEditionSlug | FlagshipSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -67,14 +71,22 @@ export function TopNav({
     world in INSPIRED_EDITIONS
       ? INSPIRED_EDITIONS[world as InspiredEditionSlug]
       : null;
+  const flagshipEdition =
+    world in FLAGSHIP_EDITIONS
+      ? FLAGSHIP_EDITIONS[world as FlagshipSlug]
+      : null;
   const isLightGlass =
-    world === "aura-glass" || Boolean(inspiredEdition?.isLight);
+    world === "aura-glass" ||
+    Boolean(inspiredEdition?.isLight) ||
+    Boolean(flagshipEdition?.isLight);
   const isBrutalist = world === "neopop-studio";
 
-  const surfaceTone = inspiredEdition
-    ? inspiredEdition.navSurface
-    : studioEdition
-      ? studioEdition.palette.navSurface
+  const surfaceTone = flagshipEdition
+    ? flagshipEdition.navSurface
+    : inspiredEdition
+      ? inspiredEdition.navSurface
+      : studioEdition
+        ? studioEdition.palette.navSurface
     : world === "qasr"
       ? "bg-[#17120d]/72 border-[#d4a15a]/20 text-[#f5ede0]"
       : world === "nereid"
@@ -113,10 +125,12 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = inspiredEdition
-    ? inspiredEdition.navActive
-    : studioEdition
-      ? studioEdition.palette.navActive
+  const activePillTone = flagshipEdition
+    ? flagshipEdition.navActive
+    : inspiredEdition
+      ? inspiredEdition.navActive
+      : studioEdition
+        ? studioEdition.palette.navActive
     : world === "qasr"
       ? "bg-[#d4a15a] text-[#17120d]"
       : world === "nereid"
@@ -155,14 +169,18 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = inspiredEdition
-    ? inspiredEdition.typography === "tech"
+  const fontBrandClass = flagshipEdition
+    ? flagshipEdition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
-    : studioEdition
-      ? studioEdition.typography === "tech"
+    : inspiredEdition
+      ? inspiredEdition.typography === "tech"
         ? "font-display-marine"
         : "font-serif-editorial"
+      : studioEdition
+        ? studioEdition.typography === "tech"
+          ? "font-display-marine"
+          : "font-serif-editorial"
     : world === "nereid" ||
         world === "kineta" ||
         world === "kaze" ||
