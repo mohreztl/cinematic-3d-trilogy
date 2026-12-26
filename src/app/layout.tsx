@@ -107,9 +107,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 54 Graphic Flagship, Dribbble/Awwwards, PBR 3D, Game & Glassmorphism Worlds",
+  title: "Atelier Trois — 64 Luxury Vertical Masterpieces, Dribbble/Awwwards Flagships & PBR 3D Worlds",
   description:
-    "Fifty-four real-time trilingual (Persian, English, Arabic) landing pages: 6 agency-grade graphic flagships inspired by Dribbble, Awwwards SOTD & Godly with custom studio photography/CGI & GSAP ScrollTrigger, plus 48 interactive 3D, game & design worlds.",
+    "Sixty-four real-time trilingual (Persian, English, Arabic) landing pages: 10 next-level vertical masterpieces (Estates, Hypercar, Michelin Dining, Tourbillon Loupe, Private Aviation, AI Hardware, Parfumerie, Furniture, Cinema LUT & Cliff Sanctuary) alongside 54 flagship, PBR 3D, game & interactive worlds.",
 };
 
 export default function RootLayout({

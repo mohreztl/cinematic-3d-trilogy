@@ -531,6 +531,80 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: #b9ff3b;
 }
 
+/* Volume XI — 10 Next-Level Vertical Masterpieces */
+.theme-darband-estates {
+  --selection-bg: rgba(200, 164, 114, 0.34);
+  --selection-fg: #f6f1e8;
+  --scrollbar-track: #11100e;
+  --scrollbar-thumb: rgba(200, 164, 114, 0.52);
+}
+
+.theme-vitesse-gt {
+  --selection-bg: rgba(225, 29, 72, 0.4);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #07080a;
+  --scrollbar-thumb: #e11d48;
+}
+
+.theme-safran-maison {
+  --selection-bg: rgba(217, 155, 56, 0.36);
+  --selection-fg: #faf3e8;
+  --scrollbar-track: #0f0c0a;
+  --scrollbar-thumb: rgba(217, 155, 56, 0.52);
+}
+
+.theme-calibre-geneve {
+  --selection-bg: rgba(212, 155, 106, 0.36);
+  --selection-fg: #f5efe8;
+  --scrollbar-track: #0a0a0c;
+  --scrollbar-thumb: rgba(212, 155, 106, 0.54);
+}
+
+.theme-aero-horizon {
+  --selection-bg: rgba(212, 176, 124, 0.34);
+  --selection-fg: #f2f5fa;
+  --scrollbar-track: #0a0f18;
+  --scrollbar-thumb: rgba(212, 176, 124, 0.52);
+}
+
+.theme-atelier-kinetik {
+  color-scheme: light;
+  --selection-bg: #ff4d00;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e6e6e1;
+  --scrollbar-thumb: #141413;
+}
+
+.theme-oud-alchemie {
+  --selection-bg: rgba(201, 135, 61, 0.36);
+  --selection-fg: #f7efe6;
+  --scrollbar-track: #120c09;
+  --scrollbar-thumb: rgba(201, 135, 61, 0.55);
+}
+
+.theme-forma-furniture {
+  color-scheme: light;
+  --selection-bg: rgba(140, 98, 68, 0.24);
+  --selection-fg: #1f1b18;
+  --scrollbar-track: #ebe6de;
+  --scrollbar-thumb: rgba(31, 27, 24, 0.45);
+}
+
+.theme-lumen-cinema {
+  --selection-bg: rgba(245, 158, 11, 0.38);
+  --selection-fg: #070708;
+  --scrollbar-track: #070708;
+  --scrollbar-thumb: #f59e0b;
+}
+
+.theme-meridian-hotel {
+  color-scheme: light;
+  --selection-bg: rgba(154, 123, 92, 0.25);
+  --selection-fg: #24201c;
+  --scrollbar-track: #e8e2d8;
+  --scrollbar-thumb: rgba(36, 32, 28, 0.42);
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);

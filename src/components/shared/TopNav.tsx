@@ -16,6 +16,10 @@ import {
   FLAGSHIP_EDITIONS,
   type FlagshipSlug,
 } from "@/i18n/flagshipMeta";
+import {
+  MASTERPIECE_EDITIONS,
+  type MasterpieceSlug,
+} from "@/i18n/masterpieceMeta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -42,7 +46,12 @@ type BuiltInWorldKey =
 
 interface TopNavProps {
   brand: string;
-  world: BuiltInWorldKey | StudioEditionSlug | InspiredEditionSlug | FlagshipSlug;
+  world:
+    | BuiltInWorldKey
+    | StudioEditionSlug
+    | InspiredEditionSlug
+    | FlagshipSlug
+    | MasterpieceSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -75,14 +84,21 @@ export function TopNav({
     world in FLAGSHIP_EDITIONS
       ? FLAGSHIP_EDITIONS[world as FlagshipSlug]
       : null;
+  const masterpieceEdition =
+    world in MASTERPIECE_EDITIONS
+      ? MASTERPIECE_EDITIONS[world as MasterpieceSlug]
+      : null;
   const isLightGlass =
     world === "aura-glass" ||
     Boolean(inspiredEdition?.isLight) ||
-    Boolean(flagshipEdition?.isLight);
+    Boolean(flagshipEdition?.isLight) ||
+    Boolean(masterpieceEdition?.isLight);
   const isBrutalist = world === "neopop-studio";
 
-  const surfaceTone = flagshipEdition
-    ? flagshipEdition.navSurface
+  const surfaceTone = masterpieceEdition
+    ? masterpieceEdition.navSurface
+    : flagshipEdition
+      ? flagshipEdition.navSurface
     : inspiredEdition
       ? inspiredEdition.navSurface
       : studioEdition
@@ -125,8 +141,10 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = flagshipEdition
-    ? flagshipEdition.navActive
+  const activePillTone = masterpieceEdition
+    ? masterpieceEdition.navActive
+    : flagshipEdition
+      ? flagshipEdition.navActive
     : inspiredEdition
       ? inspiredEdition.navActive
       : studioEdition
@@ -169,10 +187,14 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = flagshipEdition
-    ? flagshipEdition.typography === "tech"
+  const fontBrandClass = masterpieceEdition
+    ? masterpieceEdition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
+    : flagshipEdition
+      ? flagshipEdition.typography === "tech"
+        ? "font-display-marine"
+        : "font-serif-editorial"
     : inspiredEdition
       ? inspiredEdition.typography === "tech"
         ? "font-display-marine"

@@ -1,8 +1,23 @@
-# Cinematic 3D, Graphic Flagships (Dribbble/Awwwards/Godly), Studio PBR GLB, Game-Feel & Glassmorphism Collection — Atelier Trois (54 Trilingual Worlds)
+# Cinematic 3D, Luxury Vertical Masterpieces, Dribbble/Awwwards Flagships & PBR GLB Collection — Atelier Trois (64 Trilingual Worlds)
 
-Fifty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **24 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Sixty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **54 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume XI — 10 Next-Level Vertical Masterpieces (30 Bespoke Studio Plates + Optical & Tactile Interactions)
+
+55. **Darband Residences (`/darband-estates`)** — Ultra-luxury mountain architecture with a live draggable `clip-path` Day/Dusk lighting comparison slider & 3-elevation floor breakdown
+56. **Vitesse Automobili (`/vitesse-gt`)** — 1,850 HP electric hypercar premiere with live `Strada / Sport / Corsa` cockpit telemetry & forged-carbon studio plates
+57. **Safran Maison (`/safran-maison`)** — 3-star Michelin gastronomy with chiaroscuro dining plates, interactive 7-course tasting menu, flavor profile bars & 12-seat counter booking
+58. **Calibre Genève (`/calibre-geneve`)** — Swiss haute horlogerie featuring a real cursor-tracking `2.4×` optical glass loupe magnifier over an openworked rose-gold tourbillon movement
+59. **Aero Horizon (`/aero-horizon`)** — Ultra-long-range private aviation with an interactive SVG great-circle Mach route calculator & bespoke cashmere-travertine cabin showcase
+60. **Kinetik 01 (`/atelier-kinetik`)** — Titanium AI spatial hardware combining daylight anodized minimalism with a pitch-black exploded-layer pin inspector & local latency benchmarks
+61. **Oud Alchemie (`/oud-alchemie`)** — Artisanal Haute Parfumerie with live olfactory pyramid sliders (Saffron / Rose / Oud), dynamic atmospheric tinting & custom bottle monogram label engraver
+62. **Studio Forma (`/forma-furniture`)** — Collectible Milanese architectural furniture gallery with live Roman travertine, bouclé, fumed oak & cast-bronze specification configurator
+63. **Lumen Film (`/lumen-cinema`)** — A24-inspired anamorphic cinema house with live 35mm optical LUT color-grade switching (`Kodak 2383`, `Bleach Bypass`, `Noir`, `Tungsten`) & `2.39:1` viewfinder HUD
+64. **Meridian Sanctuary (`/meridian-hotel`)** — Aman-style cliffside thermal resort with coastal limestone dawn photography, carved oculus bath cave & interactive suite stay calculator
 
 ---
 

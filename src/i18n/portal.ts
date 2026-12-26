@@ -15,6 +15,11 @@ import {
   FLAGSHIP_SLUGS,
   type FlagshipSlug,
 } from "./flagshipMeta";
+import {
+  MASTERPIECE_EDITIONS,
+  MASTERPIECE_SLUGS,
+  type MasterpieceSlug,
+} from "./masterpieceMeta";
 
 export interface PortalWorldCard {
   slug:
@@ -38,8 +43,9 @@ export interface PortalWorldCard {
     | "driftline"
     | StudioEditionSlug
     | InspiredEditionSlug
-    | FlagshipSlug;
-  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+    | FlagshipSlug
+    | MasterpieceSlug;
+  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -119,6 +125,27 @@ function buildFlagshipCards(locale: Locale): PortalWorldCard[] {
   });
 }
 
+function buildMasterpieceCards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return MASTERPIECE_SLUGS.map((slug) => {
+    const ed = MASTERPIECE_EDITIONS[slug];
+    return {
+      slug,
+      volume: 11,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
 export interface PortalDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -138,6 +165,7 @@ export interface PortalDictionary {
   volumeEightTitle: string;
   volumeNineTitle: string;
   volumeTenTitle: string;
+  volumeElevenTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -153,9 +181,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "پنجاه‌وچهار قالبِ سه‌زبانه — ۶ پرچمدار گرافیکی Dribbble و Awwwards، مدل‌های PBR، بازی و شیشه‌مورفیسم",
+    heroTitle: "شصت‌وچهار قالبِ سه‌زبانه — ۱۰ شاهکار تخصصی جدید، ۶ پرچمدار Dribbble/Awwwards، مدل‌های PBR و بازی",
     heroSubtitle:
-      "کلکسیون ۵۴ لندینگ پیج پرمیوم شامل ۶ پرچمدار گرافیکی جدید با عکاسی و CGI اختصاصی استودیویی و انیمیشن GSAP ScrollTrigger (الهام‌گرفته از آثار برگزیدهٔ Dribbble، Awwwards SOTD و Godly) در کنار ۴۸ تجربهٔ تعاملی، PBR سه‌بعدی و بازی.",
+      "کلکسیون ۶۴ لندینگ پیج پرمیوم شامل ۱۰ شاهکار کاملاً جدید در صنایع لوکس و کلیدی (املاک کوهستانی، ابرخودرو، میشلن، ساعت توربیون با ذره‌بین ۲.۴×، هوانوردی خصوصی، سخت‌افزار AI، عطرسازی، مبلمان میلان، سینما LUT و ریزورت صخره‌ای) با ۵۴ اثر استودیویی و GSAP ScrollTrigger.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
@@ -165,7 +193,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSevenTitle: "مجموعهٔ هفتم · ۱۰ مدل واقعی GLB/PBR (ساعت، خودرو، کلاه‌خود، کفش، عینک، دوربین، مبلمان، کهربا، بلور و شطرنج)",
     volumeEightTitle: "مجموعهٔ هشتم · ۱۰ مدل موزه‌ای و دیزاین GLB/PBR (مرمر، برنز، کشتی، لوستر، ساعت ۱۹۵۴، اپالین، کاناپه، بوم‌باکس، چینی و فانوس)",
     volumeNineTitle: "مجموعهٔ نهم · ۱۰ ایده از Dribbble، Awwwards و YouTube (بنتو، سوئیسی، ادیتوریال، نئوبروتالیسم، فین‌تک، سفر، معماری، وینیل، سلامت و AI-Native)",
-    volumeTenTitle: "مجموعهٔ دهم (پرچمداران گرافیکی · الهام مستقیم از Dribbble، Awwwards SOTD و Godly) · ۲۴ اثر اختصاصی عکاسی/CGI + GSAP ScrollTrigger",
+    volumeTenTitle: "مجموعهٔ دهم · ۶ پرچمدار گرافیکی Dribbble، Awwwards SOTD و Godly",
+    volumeElevenTitle: "مجموعهٔ یازدهم (جدید · ۱۰ شاهکار تخصصی در املاک، خودرو، میشلن، ساعت، هوانوردی، سخت‌افزار AI، عطر، مبلمان، سینما و ریزورت) · ۳۰ اثر اختصاصی + تعامل‌های اپتیکال",
     worlds: [
       {
         slug: "qasr",
@@ -423,6 +452,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("fa", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("fa"),
       ...buildFlagshipCards("fa"),
+      ...buildMasterpieceCards("fa"),
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -436,9 +466,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Fifty-four trilingual templates — 6 Dribbble & Awwwards Graphic Flagships, 20 PBR 3D & more",
+    heroTitle: "Sixty-four trilingual templates — 10 Vertical Masterpieces, 6 Dribbble/Awwwards Flagships & 20 PBR 3D",
     heroSubtitle:
-      "A curated collection of 54 real-time landing pages headlined by 6 art-directed graphic flagships crafted with 24 bespoke studio photography & CGI plates and GSAP ScrollTrigger—directly inspired by Dribbble, Awwwards SOTD, and Godly.",
+      "A curated collection of 64 real-time landing pages led by 10 next-level vertical flagships (Estates, Hypercar, Michelin Dining, Tourbillon Loupe, Private Jet, AI Hardware, Parfumerie, Milan Design, A24 Cinema & Cliff Sanctuary) with 30 bespoke studio plates.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
@@ -448,7 +478,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSevenTitle: "Volume VII · 10 Studio PBR GLB Editions (Horology, Concept GT, Aerospace, Optics & Fine Art)",
     volumeEightTitle: "Volume VIII · 10 Museum & Atelier PBR GLB Editions (Marble, Bronze, Maritime, Chandeliers, Audio & Ceramics)",
     volumeNineTitle: "Volume IX · 10 Dribbble, Awwwards & YouTube Ideas (Bento, Swiss, Editorial, Brutalist, Fintech, Travel, Architecture, Vinyl, Wellness & AI-Native)",
-    volumeTenTitle: "Volume X (Graphic Flagships · Direct from Dribbble, Awwwards SOTD & Godly) · 24 Bespoke Studio Plates + GSAP ScrollTrigger",
+    volumeTenTitle: "Volume X · 6 Graphic Flagships (Dribbble, Awwwards SOTD & Godly)",
+    volumeElevenTitle: "Volume XI (New · 10 Vertical Masterpieces) · Real Estate, Hypercar, Michelin, Horology, Aviation, AI Hardware, Parfumerie, Furniture, Cinema & Sanctuary",
     worlds: [
       {
         slug: "qasr",
@@ -706,6 +737,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("en", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("en"),
       ...buildFlagshipCards("en"),
+      ...buildMasterpieceCards("en"),
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -719,9 +751,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "أربعة وخمسون قالباً ثلاثي اللغات — ٦ أعمال غرافيكية رائدة من Dribbble وAwwwards ومجسمات PBR",
+    heroTitle: "أربعة وستون قالباً ثلاثي اللغات — ١٠ تحف قطاعية جديدة و٦ أعمال رائدة من Dribbble وAwwwards",
     heroSubtitle:
-      "مجموعة من ٥٤ صفحة هبوط تتصدرها ٦ أعمال غرافيكية رائدة بـ ٢٤ لوحة تصوير وCGI مخصصة وحركات GSAP ScrollTrigger، مستوحاة مباشرة من Dribbble وAwwwards SOTD وGodly.",
+      "مجموعة من ٦٤ صفحة هبوط تتصدرها ١٠ تحف قطاعية عالية الحرفية (العقارات، الهايبركار، ميشلان، التوربيون، الطيران الخاص، العتاد الذكي، العطور، أثاث ميلان، السينما والمنتجع الساحلي) بـ ٣٠ لوحة استوديوية مخصصة.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
@@ -731,7 +763,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeSevenTitle: "المجموعة السابعة · ١٠ قوالب GLB/PBR واقعية (ساعات، سيارات، فضاء، أزياء، بصريات وفن متحفي)",
     volumeEightTitle: "المجموعة الثامنة · ١٠ قوالب متاحف وأتيليه GLB/PBR (رخام، برونز، ملاحة، ثريات، صوتيات، مخمل وخزف)",
     volumeNineTitle: "المجموعة التاسعة · ١٠ أفكار من Dribbble وAwwwards وYouTube",
-    volumeTenTitle: "المجموعة العاشرة (الأعمال الغرافيكية الرائدة · من Dribbble وAwwwards SOTD وGodly) · ٢٤ لوحة استوديوية + GSAP ScrollTrigger",
+    volumeTenTitle: "المجموعة العاشرة · ٦ أعمال غرافيكية رائدة من Dribbble وAwwwards SOTD",
+    volumeElevenTitle: "المجموعة الحادية عشرة (جديد · ١٠ تحف قطاعية) · العقارات، الهايبركار، ميشلان، التوربيون، الطيران الخاص، عتاد AI، العطور، الأثاث، السينما والمنتجع",
     worlds: [
       {
         slug: "qasr",
@@ -989,6 +1022,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildStudioEditionCards("ar", VOLUME_EIGHT_SLUGS, 8),
       ...buildInspiredCards("ar"),
       ...buildFlagshipCards("ar"),
+      ...buildMasterpieceCards("ar"),
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
     colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",
