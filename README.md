@@ -1,8 +1,23 @@
-# Cinematic 3D, Luxury Vertical Masterpieces, Dribbble/Awwwards Flagships & PBR GLB Collection — Atelier Trois (64 Trilingual Worlds)
+# Cinematic 3D, Chromatic Vanguard, Luxury Vertical Masterpieces, Dribbble/Awwwards Flagships & PBR GLB Collection — Atelier Trois (74 Trilingual Worlds)
 
-Sixty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **54 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Seventy-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **GSAP + ScrollTrigger**, **84 bespoke studio photography & CGI plates**, **Three.js**, **20 real glTF 2.0 PBR `.glb` showcases**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume XII — 10 Chromatic & Stylistic Vanguard Worlds (30 Bespoke Studio Plates + Live Web Audio DSP, Canvas & SVG Tools)
+
+65. **Fondazione Cobalt (`/cobalt-gallery`)** — International Klein Blue (`#0038FF`) & pure white Milan contemporary art museum with 1px architectural grid, 4-hall acoustic switcher & live Web Audio ambient gallery tone
+66. **Kōen Matcha (`/matcha-ceremony`)** — Kyoto Uji ceremonial matcha on warm Washi paper (`#F4F1E8`), deep tea green (`#2D4A22`) & vermilion Hanko seal with a live 45-second Chasen whisk countdown timer & harvest grade switcher
+67. **Kōda Modular (`/hyper-synth`)** — Braun-inspired putty (`#DCDAD3`), graphite, acid teal (`#00D4B8`) & signal yellow modular synthesizer with a playable 6-pad Web Audio polyphonic synth & real-time phosphor Canvas oscilloscope
+68. **Norrland Arctic (`/glacier-expedition`)** — Nordic glacial ice (`#F0F5F9`), deep fjord (`#142636`) & Aurora cyan (`#38BDF8`) Svalbard glass-cabin observatory with an interactive seasonal Aurora Kp-Index probability & solar planner
+69. **Casa Solé (`/terracotta-med`)** — Sun-baked terracotta (`#C85A32`), limewash plaster (`#FAF5EC`) & Aegean cobalt (`#1B4D89`) Mediterranean olive-grove retreat with arched portal frames & live seasonal harvest crate builder
+70. **Verve Press (`/crimson-editorial`)** — Vermilion red (`#E1261C`), warm newsprint (`#F3EFE6`) & ink black cultural print magazine masthead with live 3-issue cover flipper, contributor colophon & print subscription desk
+71. **Helix Botanica (`/violet-biolab`)** — Clinical pure white (`#FFFFFF`), ultraviolet (`#6D28D9`) & lavender mist biotech longevity lab with an interactive 12-week clinical trial telemetry timeline & molecular peptide assay
+72. **Aurelia Heritage (`/emerald-privatebank`)** — British racing emerald (`#0C2920`), cream vellum (`#F7F4EC`) & muted brass private wealth stewardship house with a 10-year multi-asset SVG endowment trajectory simulator
+73. **Kino Run Club (`/coral-athletics`)** — Electric signal coral (`#FF4F38`), volt chalk (`#F4F5F0`), track asphalt & kinetic lime (`#CCFF00`) carbon-plate running club with a live 5K/10K/Half/Marathon pace & propulsion calculator
+74. **Sinfonia Nocturne (`/indigo-orchestra`)** — Prussian indigo (`#0D132B`), pearl silver, acoustic copper (`#E07A5F`) & periwinkle concert hall with a clickable SVG vineyard acoustic seat map displaying live RT60 reverb & sightlines
 
 ---
 

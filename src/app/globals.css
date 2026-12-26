@@ -605,6 +605,85 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: rgba(36, 32, 28, 0.42);
 }
 
+/* Volume XII — 10 Chromatic & Stylistic Vanguard Worlds */
+.theme-cobalt-gallery {
+  color-scheme: light;
+  --selection-bg: #0038ff;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #eef2ff;
+  --scrollbar-thumb: #0038ff;
+}
+
+.theme-matcha-ceremony {
+  color-scheme: light;
+  --selection-bg: #2d4a22;
+  --selection-fg: #f4f1e8;
+  --scrollbar-track: #eae5d8;
+  --scrollbar-thumb: #2d4a22;
+}
+
+.theme-hyper-synth {
+  color-scheme: light;
+  --selection-bg: #1c1d21;
+  --selection-fg: #00d4b8;
+  --scrollbar-track: #cfcdc5;
+  --scrollbar-thumb: #1c1d21;
+}
+
+.theme-glacier-expedition {
+  color-scheme: light;
+  --selection-bg: #0284c7;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e2ecf3;
+  --scrollbar-thumb: #142636;
+}
+
+.theme-terracotta-med {
+  color-scheme: light;
+  --selection-bg: #c85a32;
+  --selection-fg: #faf5ec;
+  --scrollbar-track: #f0e6d8;
+  --scrollbar-thumb: #c85a32;
+}
+
+.theme-crimson-editorial {
+  color-scheme: light;
+  --selection-bg: #e1261c;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e8e2d5;
+  --scrollbar-thumb: #111111;
+}
+
+.theme-violet-biolab {
+  color-scheme: light;
+  --selection-bg: #6d28d9;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #f3f0ff;
+  --scrollbar-thumb: #6d28d9;
+}
+
+.theme-emerald-privatebank {
+  --selection-bg: rgba(185, 151, 91, 0.34);
+  --selection-fg: #f7f4ec;
+  --scrollbar-track: #0c2920;
+  --scrollbar-thumb: #b9975b;
+}
+
+.theme-coral-athletics {
+  color-scheme: light;
+  --selection-bg: #ff4f38;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e8e9e2;
+  --scrollbar-thumb: #16171a;
+}
+
+.theme-indigo-orchestra {
+  --selection-bg: rgba(224, 122, 95, 0.35);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #0d132b;
+  --scrollbar-thumb: #818cf8;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);

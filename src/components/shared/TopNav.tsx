@@ -20,6 +20,10 @@ import {
   MASTERPIECE_EDITIONS,
   type MasterpieceSlug,
 } from "@/i18n/masterpieceMeta";
+import {
+  VANGUARD_EDITIONS,
+  type VanguardSlug,
+} from "@/i18n/vanguardMeta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -51,7 +55,8 @@ interface TopNavProps {
     | StudioEditionSlug
     | InspiredEditionSlug
     | FlagshipSlug
-    | MasterpieceSlug;
+    | MasterpieceSlug
+    | VanguardSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -88,15 +93,22 @@ export function TopNav({
     world in MASTERPIECE_EDITIONS
       ? MASTERPIECE_EDITIONS[world as MasterpieceSlug]
       : null;
+  const vanguardEdition =
+    world in VANGUARD_EDITIONS
+      ? VANGUARD_EDITIONS[world as VanguardSlug]
+      : null;
   const isLightGlass =
     world === "aura-glass" ||
     Boolean(inspiredEdition?.isLight) ||
     Boolean(flagshipEdition?.isLight) ||
-    Boolean(masterpieceEdition?.isLight);
+    Boolean(masterpieceEdition?.isLight) ||
+    Boolean(vanguardEdition?.isLight);
   const isBrutalist = world === "neopop-studio";
 
-  const surfaceTone = masterpieceEdition
-    ? masterpieceEdition.navSurface
+  const surfaceTone = vanguardEdition
+    ? vanguardEdition.navSurface
+    : masterpieceEdition
+      ? masterpieceEdition.navSurface
     : flagshipEdition
       ? flagshipEdition.navSurface
     : inspiredEdition
@@ -141,8 +153,10 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = masterpieceEdition
-    ? masterpieceEdition.navActive
+  const activePillTone = vanguardEdition
+    ? vanguardEdition.navActive
+    : masterpieceEdition
+      ? masterpieceEdition.navActive
     : flagshipEdition
       ? flagshipEdition.navActive
     : inspiredEdition
@@ -187,10 +201,14 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = masterpieceEdition
-    ? masterpieceEdition.typography === "tech"
+  const fontBrandClass = vanguardEdition
+    ? vanguardEdition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
+    : masterpieceEdition
+      ? masterpieceEdition.typography === "tech"
+        ? "font-display-marine"
+        : "font-serif-editorial"
     : flagshipEdition
       ? flagshipEdition.typography === "tech"
         ? "font-display-marine"

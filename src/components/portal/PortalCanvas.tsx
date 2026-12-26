@@ -22,6 +22,7 @@ import type { StudioEditionSlug } from "@/i18n/studioEditions";
 import type { InspiredEditionSlug } from "@/i18n/inspiredMeta";
 import type { FlagshipSlug } from "@/i18n/flagshipMeta";
 import type { MasterpieceSlug } from "@/i18n/masterpieceMeta";
+import type { VanguardSlug } from "@/i18n/vanguardMeta";
 
 type PortalWorldKey =
   | "qasr"
@@ -45,7 +46,8 @@ type PortalWorldKey =
   | StudioEditionSlug
   | InspiredEditionSlug
   | FlagshipSlug
-  | MasterpieceSlug;
+  | MasterpieceSlug
+  | VanguardSlug;
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -117,6 +119,16 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "forma-furniture": new THREE.Color("#8c6244"),
   "lumen-cinema": new THREE.Color("#f59e0b"),
   "meridian-hotel": new THREE.Color("#9a7b5c"),
+  "cobalt-gallery": new THREE.Color("#0038ff"),
+  "matcha-ceremony": new THREE.Color("#769f42"),
+  "hyper-synth": new THREE.Color("#00d4b8"),
+  "glacier-expedition": new THREE.Color("#38bdf8"),
+  "terracotta-med": new THREE.Color("#c85a32"),
+  "crimson-editorial": new THREE.Color("#e1261c"),
+  "violet-biolab": new THREE.Color("#6d28d9"),
+  "emerald-privatebank": new THREE.Color("#b9975b"),
+  "coral-athletics": new THREE.Color("#ff4f38"),
+  "indigo-orchestra": new THREE.Color("#818cf8"),
   none: new THREE.Color("#c9a97c"),
 };
 
