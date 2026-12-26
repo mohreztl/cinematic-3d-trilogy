@@ -28,6 +28,10 @@ import {
   EXPERIMENTAL_EDITIONS,
   type ExperimentalSlug,
 } from "@/i18n/experimentalMeta";
+import {
+  PREMIER_EDITIONS,
+  type PremierSlug,
+} from "@/i18n/premierMeta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -61,7 +65,8 @@ interface TopNavProps {
     | FlagshipSlug
     | MasterpieceSlug
     | VanguardSlug
-    | ExperimentalSlug;
+    | ExperimentalSlug
+    | PremierSlug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -106,21 +111,28 @@ export function TopNav({
     world in EXPERIMENTAL_EDITIONS
       ? EXPERIMENTAL_EDITIONS[world as ExperimentalSlug]
       : null;
+  const premierEdition =
+    world in PREMIER_EDITIONS
+      ? PREMIER_EDITIONS[world as PremierSlug]
+      : null;
   const isLightGlass =
     world === "aura-glass" ||
     Boolean(inspiredEdition?.isLight) ||
     Boolean(flagshipEdition?.isLight) ||
     Boolean(masterpieceEdition?.isLight) ||
     Boolean(vanguardEdition?.isLight) ||
-    Boolean(experimentalEdition?.isLight);
+    Boolean(experimentalEdition?.isLight) ||
+    Boolean(premierEdition?.isLight);
   const isBrutalist =
     world === "neopop-studio" ||
     world === "kinetic-zine" ||
     world === "bauhaus-studio" ||
     world === "brutalist-arch";
 
-  const surfaceTone = experimentalEdition
-    ? experimentalEdition.navSurface
+  const surfaceTone = premierEdition
+    ? premierEdition.navSurface
+    : experimentalEdition
+      ? experimentalEdition.navSurface
     : vanguardEdition
       ? vanguardEdition.navSurface
     : masterpieceEdition
@@ -169,8 +181,10 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = experimentalEdition
-    ? experimentalEdition.navActive
+  const activePillTone = premierEdition
+    ? premierEdition.navActive
+    : experimentalEdition
+      ? experimentalEdition.navActive
     : vanguardEdition
       ? vanguardEdition.navActive
     : masterpieceEdition
@@ -219,8 +233,12 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = experimentalEdition
-    ? experimentalEdition.typography === "tech"
+  const fontBrandClass = premierEdition
+    ? premierEdition.typography === "tech"
+      ? "font-display-marine"
+      : "font-serif-editorial"
+    : experimentalEdition
+      ? experimentalEdition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
     : vanguardEdition

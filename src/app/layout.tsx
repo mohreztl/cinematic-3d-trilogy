@@ -107,9 +107,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 84 Experimental Creative, Chromatic Vanguard, Luxury Vertical & 3D Worlds",
+  title: "Atelier Trois — 94 Ultra-Premium 3D, GLSL, Experimental, Chromatic & Luxury Worlds",
   description:
-    "Eighty-four real-time trilingual (Persian, English, Arabic) landing pages led by 10 experimental interactive worlds (Risograph Lab, 3D Folded Origami, Playable Pixel Handheld OS, 1889 Double-Page Herbarium, Weimar Bauhaus, Midnight Tokyo Neon Ramen, 24h Desert Oculus, 3D Pottery Wheel, Mariana Submersible & CAD Blueprint Studio).",
+    "Ninety-four real-time trilingual (Persian, English, Arabic) landing pages led by 10 ultra-premium high-diversity flagships (3D Refractive Diamond Salon, Grand Cru Cellar, Alpine Sleeper Rail, Physics Kinetic Mobile, GLSL Liquid Silk, Swiss Neural EMG MedTech, Solar Catamaran, 3D Cedar Horn Hi-Fi, Orbital Space Hotel & Single-Origin Chocolatier).",
 };
 
 export default function RootLayout({

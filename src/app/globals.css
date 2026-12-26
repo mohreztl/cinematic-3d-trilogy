@@ -762,6 +762,84 @@ html[lang="en"] .marine-leading {
   --scrollbar-thumb: #0e3b8c;
 }
 
+/* Volume XIV — 10 Ultra-Premium & High-Diversity Interactive Worlds */
+.theme-haute-joaillerie {
+  color-scheme: light;
+  --selection-bg: #0d1b2a;
+  --selection-fg: #f8f6f2;
+  --scrollbar-track: #ebe6dc;
+  --scrollbar-thumb: #c5b08b;
+}
+
+.theme-vintage-champagne {
+  color-scheme: light;
+  --selection-bg: #4a0e1e;
+  --selection-fg: #f3efe7;
+  --scrollbar-track: #e8e1d5;
+  --scrollbar-thumb: #4a0e1e;
+}
+
+.theme-alpine-rail {
+  --selection-bg: rgba(212, 163, 89, 0.36);
+  --selection-fg: #f6efe2;
+  --scrollbar-track: #0e2421;
+  --scrollbar-thumb: #d4a359;
+}
+
+.theme-kinetic-sculpture {
+  color-scheme: light;
+  --selection-bg: #d9381e;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e5e1d8;
+  --scrollbar-thumb: #18181b;
+}
+
+.theme-silk-couture {
+  color-scheme: light;
+  --selection-bg: #3a1429;
+  --selection-fg: #f7ecea;
+  --scrollbar-track: #eedfda;
+  --scrollbar-thumb: #9d3a62;
+}
+
+.theme-cyber-cybernetics {
+  color-scheme: light;
+  --selection-bg: #2563eb;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #2563eb;
+}
+
+.theme-solar-yacht {
+  color-scheme: light;
+  --selection-bg: #0a3642;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e6f2f5;
+  --scrollbar-thumb: #b67b48;
+}
+
+.theme-rare-vinyl-hifi {
+  color-scheme: light;
+  --selection-bg: #ea580c;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #e4d7c3;
+  --scrollbar-thumb: #2c1d14;
+}
+
+.theme-orbital-hotel {
+  --selection-bg: rgba(56, 189, 248, 0.34);
+  --selection-fg: #ffffff;
+  --scrollbar-track: #050811;
+  --scrollbar-thumb: #38bdf8;
+}
+
+.theme-artisan-chocolatier {
+  --selection-bg: rgba(201, 120, 72, 0.38);
+  --selection-fg: #f6ede4;
+  --scrollbar-track: #24130d;
+  --scrollbar-thumb: #c97848;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);

@@ -1,8 +1,23 @@
-# Cinematic 3D, Experimental Interactive, Chromatic Vanguard, Luxury Vertical & PBR GLB Collection — Atelier Trois (84 Trilingual Worlds)
+# Cinematic 3D, Ultra-Premium WebGL/GLSL, Experimental Interactive & PBR GLB Collection — Atelier Trois (94 Trilingual Worlds)
 
-Eighty-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js (Live 3D Pottery Lathe, Cantilever CAD Blueprint & 20 PBR `.glb` models)**, **HTML5 Canvas Generative Art**, **GSAP + ScrollTrigger**, **86 bespoke studio photography & CGI plates**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
+Ninety-four trilingual (**Persian · English · Arabic**, with custom Persian Pro typography — **YekanBakh Pro**, **Dana Pro v3.2**, **IRANSansX Pro** — and full RTL/LTR parity) premium landing pages built with **Next.js (App Router static export)**, **Three.js (Refractive Diamonds, GLSL Liquid Silk, Orbital Earth, Cedar Horn, Tempered Cacao, 3D Pottery Lathe, Cantilever CAD & 20 PBR `.glb` models)**, **HTML5 Canvas Physics & Oscilloscopes**, **GSAP + ScrollTrigger**, **86 bespoke studio plates**, **Web Audio synthesis**, **Tailwind CSS v4**, and **Zustand**, deployed live on **GitHub Pages**.
 
 **Live Gallery:** [https://mohreztl.github.io/cinematic-3d-trilogy/](https://mohreztl.github.io/cinematic-3d-trilogy/)
+
+---
+
+## Volume XIV — 10 Ultra-Premium & High-Diversity Flagships (Live Three.js, Custom GLSL, Physics Canvas & Web Audio)
+
+85. **Maison Lumière (`/haute-joaillerie`)** — Parisian Place Vendôme salon on alabaster silk (`#F8F6F2`) & sapphire ink with a live **Three.js refractive solitaire diamond (`IOR 2.42`)** and real-time 4-cut, carat & precious metal studio
+86. **Domaine Éclat 1998 (`/vintage-champagne`)** — French Grand Cru monograph on limestone chalk & deep burgundy velvet (`#4A0E1E`) featuring a live rising golden perlage Canvas simulation & 1998–2018 Millésime dial
+87. **Trans-Alpine Express (`/alpine-rail`)** — Belle Époque midnight-forest & warm brass luxury mountain sleeper rail with a live gliding parallax Alpine snow-peak window, speed switcher & St. Moritz–Venice timetable
+88. **Atelier Caldera (`/kinetic-sculpture`)** — MoMA-inspired gallery plaster hall hosting a **real-time 4-arm physics-driven suspended kinetic mobile (`Canvas`)** swaying naturally with cursor air currents & breeze impulses
+89. **Maison Soie (`/silk-couture`)** — Parisian pearl-rose & mulberry haute couture house powered by a **custom Three.js GLSL liquid silk drapery shader** with 5 live couture weaves & breeze ripple controls
+90. **Neuralis Labs (`/cyber-cybernetics`)** — Swiss surgical titanium white & clinical cobalt MedTech flagship with a **live 4-channel myoelectric EMG Canvas oscilloscope** synchronized to 4 bionic hand grip profiles
+91. **Solaris Cat 88 (`/solar-yacht`)** — Sunlit Riviera zero-emission solar-electric catamaran with a live solar-harvest vs. knot-speed autonomy calculator (`∞ Infinite Range`) & interactive 3-deck SVG yacht blueprint
+92. **Kōbe Acoustic Lab (`/rare-vinyl-hifi`)** — Warm Hinoki cedar & vacuum-tube amber listening room uniting a **live Three.js hand-turned Tractrix wooden horn & glowing 300B tubes** with playable Web Audio Class-A voicings
+93. **Zenith Orbital 400 (`/orbital-hotel`)** — Deep-space commercial LEO sanctuary featuring a **live Three.js rotating Earth with custom GLSL Fresnel atmosphere halo**, gold-foil station ring & 3 gravity-deck suites (`0.00G / 0.16G / 0.38G`)
+94. **Maison Cacao (`/artisan-chocolatier`)** — Single-origin velvet cacao & copper-foil chocolaterie showcasing a **glossy Three.js sculpted embossed chocolate bar** coupled to a live 5-axis SVG origin flavor radar
 
 ---
 

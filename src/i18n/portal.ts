@@ -30,6 +30,11 @@ import {
   EXPERIMENTAL_SLUGS,
   type ExperimentalSlug,
 } from "./experimentalMeta";
+import {
+  PREMIER_EDITIONS,
+  PREMIER_SLUGS,
+  type PremierSlug,
+} from "./premierMeta";
 
 export interface PortalWorldCard {
   slug:
@@ -56,8 +61,9 @@ export interface PortalWorldCard {
     | FlagshipSlug
     | MasterpieceSlug
     | VanguardSlug
-    | ExperimentalSlug;
-  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+    | ExperimentalSlug
+    | PremierSlug;
+  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -200,6 +206,27 @@ function buildExperimentalCards(locale: Locale): PortalWorldCard[] {
   });
 }
 
+function buildPremierCards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return PREMIER_SLUGS.map((slug) => {
+    const ed = PREMIER_EDITIONS[slug];
+    return {
+      slug,
+      volume: 14,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
 export interface PortalDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -222,6 +249,7 @@ export interface PortalDictionary {
   volumeElevenTitle: string;
   volumeTwelveTitle: string;
   volumeThirteenTitle: string;
+  volumeFourteenTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -237,9 +265,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "هشتادوچهار قالبِ سه‌زبانه — ۱۰ دنیای خلاقانه و آزمایشی جدید + ۷۴ قالب تخصصی، کروماتیک و سه‌بعدی",
+    heroTitle: "نودوچهار قالبِ سه‌زبانه — ۱۰ شاهکار پرمیوم جدید با WebGL/GLSL/فیزیک + ۸۴ قالب تخصصی و خلاقانه",
     heroSubtitle:
-      "کلکسیون ۸۴ لندینگ پیج پرمیوم شامل ۱۰ تجربهٔ کاملاً متفاوت جدید: چاپ ریسوگراف، معماری تاشو سه‌بعدی اوریگامی، کنسول رترو با ادیتور پیکسل، کتاب باز گیاه‌شناسی ۱۸۸۹، مولد باوهاوس، رامن نئونی توکیو، رصدخانهٔ کویر ۲۴ ساعته، چرخ سفالگری ۳D زنده، زیردریایی ۱۱ کیلومتری و بلوپرینت CAD.",
+      "کلکسیون ۹۴ لندینگ پیج پرمیوم شامل ۱۰ دنیای جدید در صنایع کاملاً متفاوت: جواهرسازی الماس ۳D پاریس، سرداب گرند کرو، قطار لوکس آلپ، مجسمهٔ کینتیک فیزیکی، ابریشم GLSL، پروتز عصبی EMG، کاتاماران خورشیدی، هورن چوبی ۳D کوبه، هتل مداری زمین و شکلات اوت‌کوتور.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
@@ -252,7 +280,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeTenTitle: "مجموعهٔ دهم · ۶ پرچمدار گرافیکی Dribbble، Awwwards SOTD و Godly",
     volumeElevenTitle: "مجموعهٔ یازدهم · ۱۰ شاهکار تخصصی (املاک، خودرو، میشلن، ساعت، هوانوردی، سخت‌افزار AI، عطر، مبلمان، سینما و ریزورت)",
     volumeTwelveTitle: "مجموعهٔ دوازدهم · ۱۰ پالت و سبک متنوع (آبی کلاین، ماچا، سینث Web Audio، یخ قطبی، تراکوتا، شنگرفی، فرابنفش، زمردی، مرجانی و نیلی)",
-    volumeThirteenTitle: "مجموعهٔ سیزدهم (جدید · ۱۰ قالب خلاقانه و آزمایشی کاملاً متفاوت) · ریسوگراف، اوریگامی ۳D، کنسول پیکسل، هرباریوم ۱۸۸۹، باوهاوس، رامن نئون، کویر ۲۴ ساعته، چرخ سفال ۳D، زیردریایی ماریانا و بلوپرینت CAD",
+    volumeThirteenTitle: "مجموعهٔ سیزدهم · ۱۰ قالب خلاقانه و آزمایشی (ریسوگراف، اوریگامی ۳D، کنسول پیکسل، هرباریوم ۱۸۸۹، باوهاوس، رامن نئون، کویر ۲۴ ساعته، چرخ سفال ۳D، ماریانا و بلوپرینت CAD)",
+    volumeFourteenTitle: "مجموعهٔ چهاردهم (جدید · ۱۰ قالب پرمیوم و فوق‌متنوع) · جواهرسازی الماس ۳D، گرند کرو، قطار آلپ، مجسمهٔ کینتیک، ابریشم GLSL، مد‌تک EMG، یخت خورشیدی، هورن چوبی، هتل مداری زمین و شکلات اوت‌کوتور",
     worlds: [
       {
         slug: "qasr",
@@ -513,6 +542,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildMasterpieceCards("fa"),
       ...buildVanguardCards("fa"),
       ...buildExperimentalCards("fa"),
+      ...buildPremierCards("fa"),
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -526,9 +556,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Eighty-four trilingual templates — 10 Experimental Creative Worlds, 10 Chromatic Vanguards & 64 more",
+    heroTitle: "Ninety-four trilingual templates — 10 Ultra-Premium 3D & GLSL Flagships, 10 Experimental Worlds & 74 more",
     heroSubtitle:
-      "A curated collection of 84 live landing pages headlined by 10 radically inventive interactive concepts: Risograph Press, 3D Folded Origami, Playable Pixel Handheld OS, 1889 Double-Page Herbarium, Weimar Bauhaus Composer, Midnight Tokyo Neon Ramen, 24h Desert Oculus, Live 3D Three.js Pottery Wheel, Mariana Trench Bathyscaphe & Concrete↔CAD Blueprint Studio.",
+      "A curated collection of 94 live landing pages led by 10 brand-new high-craft industries: 3D Refractive Diamond Salon, Grand Cru Cellar, Alpine Sleeper Rail, Physics Kinetic Mobile, GLSL Liquid Silk, Swiss Neural EMG MedTech, Solar Catamaran, 3D Cedar Horn Hi-Fi, Orbital Space Hotel & Single-Origin Chocolatier.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
@@ -541,7 +571,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeTenTitle: "Volume X · 6 Graphic Flagships (Dribbble, Awwwards SOTD & Godly)",
     volumeElevenTitle: "Volume XI · 10 Vertical Masterpieces (Estates, Hypercar, Michelin, Horology, Aviation, AI, Parfumerie, Furniture, Cinema & Resort)",
     volumeTwelveTitle: "Volume XII · 10 Chromatic Palettes & Styles (Klein Blue, Matcha, Web Audio Synth, Glacial Ice, Terracotta, Vermilion, BioLab, Emerald Bank, Coral Run & Indigo Orchestra)",
-    volumeThirteenTitle: "Volume XIII (New · 10 Experimental & Radically Diverse Worlds) · Risograph Lab, 3D Origami, Retro Pixel OS, 1889 Herbarium, Bauhaus Engine, Neon Ramen, 24h Desert Oculus, 3D Pottery Wheel, Abyss Submersible & CAD Blueprint",
+    volumeThirteenTitle: "Volume XIII · 10 Experimental Creative Worlds (Risograph, 3D Origami, Retro Pixel OS, 1889 Herbarium, Bauhaus, Neon Ramen, Desert Oculus, 3D Pottery Wheel, Abyss & Blueprint CAD)",
+    volumeFourteenTitle: "Volume XIV (New · 10 Ultra-Premium & High-Diversity Worlds) · 3D Diamond Salon, Grand Cru, Alpine Rail, Kinetic Mobile, GLSL Silk, EMG MedTech, Solar Yacht, Cedar Horn, Orbital Earth & Chocolatier",
     worlds: [
       {
         slug: "qasr",
@@ -802,6 +833,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildMasterpieceCards("en"),
       ...buildVanguardCards("en"),
       ...buildExperimentalCards("en"),
+      ...buildPremierCards("en"),
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -815,9 +847,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "أربعة وثمانون قالباً ثلاثي اللغات — ١٠ عوالم إبداعية وتجريبية جديدة و٧٤ قالباً احترافياً",
+    heroTitle: "أربعة وتسعون قالباً ثلاثي اللغات — ١٠ عوالم فائقة الفخامة والتنوع و٨٤ قالباً احترافياً",
     heroSubtitle:
-      "مجموعة من ٨٤ صفحة هبوط تتصدرها ١٠ مفاهيم إبداعية مبتكرة كلياً: مطبعة ريسوغراف، أوريغامي ثلاثي الأبعاد، جهاز ألعاب بكسل حي، أطلس نباتات ١٨٨٩، مولّد باوهاوس، رامن نيون طوكيو، مرصد الصحراء ٢٤ ساعة، عجلة فخّار Three.js، غواصة ماريانا ومخطّط CAD.",
+      "مجموعة من ٩٤ صفحة هبوط تتصدرها ١٠ قطاعات جديدة كلياً: مجوهرات ألماس ٣D، أقبية غراند كرو، قطار الألب الفاخر، نحت حركي فيزيائي، حرير GLSL، أطراف عصبية EMG، يخت شمسي، سماعة بوق خشبي ٣D، فندق مداري حول الأرض وشوكولاتة حرفية.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
@@ -830,7 +862,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeTenTitle: "المجموعة العاشرة · ٦ أعمال غرافيكية رائدة من Dribbble وAwwwards SOTD",
     volumeElevenTitle: "المجموعة الحادية عشرة · ١٠ تحف قطاعية (العقارات، الهايبركار، ميشلان، التوربيون، الطيران، عتاد AI، العطور، الأثاث، السينما والمنتجع)",
     volumeTwelveTitle: "المجموعة الثانية عشرة · ١٠ لوحات لونية وأساليب متنوعة",
-    volumeThirteenTitle: "المجموعة الثالثة عشرة (جديد · ١٠ قوالب إبداعية وتجريبية متباينة كلياً) · ريسوغراف، أوريغامي ٣D، جهاز بكسل، أطلس ١٨٨٩، باوهاوس، رامن نيون، مرصد صحراوي، عجلة فخّار ٣D، غواصة أعماق ومخطّط CAD",
+    volumeThirteenTitle: "المجموعة الثالثة عشرة · ١٠ قوالب إبداعية وتجريبية متباينة",
+    volumeFourteenTitle: "المجموعة الرابعة عشرة (جديد · ١٠ قوالب فائقة الفخامة والتنوع) · ألماس ٣D، غراند كرو، قطار الألب، نحت كينتيك، حرير GLSL، بيونيك EMG، يخت شمسي، بوق خشبي، فندق مداري وشوكولاتة فاخرة",
     worlds: [
       {
         slug: "qasr",
@@ -1091,6 +1124,7 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildMasterpieceCards("ar"),
       ...buildVanguardCards("ar"),
       ...buildExperimentalCards("ar"),
+      ...buildPremierCards("ar"),
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
     colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",
