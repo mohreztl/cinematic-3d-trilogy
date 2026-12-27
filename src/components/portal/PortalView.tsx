@@ -31,6 +31,8 @@ export function PortalView() {
   const vol12 = copy.worlds.filter((w) => w.volume === 12);
   const vol13 = copy.worlds.filter((w) => w.volume === 13);
   const vol14 = copy.worlds.filter((w) => w.volume === 14);
+  const vol15 = copy.worlds.filter((w) => w.volume === 15);
+  const vol16 = copy.worlds.filter((w) => w.volume === 16);
 
   const renderGrid = (items: PortalWorldCard[]) => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -77,7 +79,19 @@ export function PortalView() {
           world.slug === "kinetic-sculpture" ||
           world.slug === "cyber-cybernetics" ||
           world.slug === "solar-yacht" ||
-          world.slug === "orbital-hotel";
+          world.slug === "orbital-hotel" ||
+          world.slug === "aevion-lidar" ||
+          world.slug === "melon-shader" ||
+          world.slug === "running-gallery" ||
+          world.slug === "cherry-defense" ||
+          world.slug === "hamol-orbital" ||
+          world.slug === "awake-kinetic" ||
+          world.slug === "mailstrike-ai" ||
+          world.slug === "dope-brutalist" ||
+          world.slug === "uixmat-signal" ||
+          world.slug === "pixel-meadow" ||
+          world.slug === "fusio-cryo" ||
+          world.slug === "richard-house";
         return (
           <Link
             key={world.slug}
@@ -174,8 +188,24 @@ export function PortalView() {
           </p>
         </section>
 
+        {/* Volume XVI — Eastern Europe Wave 2: 3 HM + 7 Top Dec 2026 Nominees */}
+        <section aria-label={copy.volumeSixteenTitle} className="mt-14 space-y-5">
+          <h2 className="text-sm font-medium text-[#5be39a]">
+            {copy.volumeSixteenTitle}
+          </h2>
+          {renderGrid(vol16)}
+        </section>
+
+        {/* Volume XV — Eastern Europe Wave 1: 3 Awwwards SOTD + 7 Honorable Mentions */}
+        <section aria-label={copy.volumeFifteenTitle} className="mt-12 space-y-5">
+          <h2 className="text-sm font-medium text-[#ff8c2b]">
+            {copy.volumeFifteenTitle}
+          </h2>
+          {renderGrid(vol15)}
+        </section>
+
         {/* Volume XIV — 10 Ultra-Premium 3D, GLSL & Bespoke Interactive Worlds */}
-        <section aria-label={copy.volumeFourteenTitle} className="mt-14 space-y-5">
+        <section aria-label={copy.volumeFourteenTitle} className="mt-12 space-y-5">
           <h2 className="text-sm font-medium text-[#d8b979]">
             {copy.volumeFourteenTitle}
           </h2>

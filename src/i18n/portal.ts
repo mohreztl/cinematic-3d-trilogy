@@ -35,6 +35,16 @@ import {
   PREMIER_SLUGS,
   type PremierSlug,
 } from "./premierMeta";
+import {
+  EASTERN_EDITIONS,
+  EASTERN_SLUGS,
+  type EasternSlug,
+} from "./easternMeta";
+import {
+  EASTERN_WAVE2_EDITIONS,
+  EASTERN_WAVE2_SLUGS,
+  type EasternWave2Slug,
+} from "./easternWave2Meta";
 
 export interface PortalWorldCard {
   slug:
@@ -62,8 +72,10 @@ export interface PortalWorldCard {
     | MasterpieceSlug
     | VanguardSlug
     | ExperimentalSlug
-    | PremierSlug;
-  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
+    | PremierSlug
+    | EasternSlug
+    | EasternWave2Slug;
+  volume: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
   romanIndex: string;
   brand: string;
   discipline: string;
@@ -227,6 +239,48 @@ function buildPremierCards(locale: Locale): PortalWorldCard[] {
   });
 }
 
+function buildEasternWave1Cards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return EASTERN_SLUGS.map((slug) => {
+    const ed = EASTERN_EDITIONS[slug];
+    return {
+      slug,
+      volume: 15,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
+function buildEasternWave2Cards(locale: Locale): PortalWorldCard[] {
+  const enterPrefix =
+    locale === "fa" ? "ورود به " : locale === "ar" ? "ادخل " : "Enter ";
+  return EASTERN_WAVE2_SLUGS.map((slug) => {
+    const ed = EASTERN_WAVE2_EDITIONS[slug];
+    return {
+      slug,
+      volume: 16,
+      romanIndex: ed.romanIndex,
+      brand: ed.brand[locale],
+      discipline: ed.discipline[locale],
+      title: ed.title[locale],
+      summary: ed.summary[locale],
+      craftNote: ed.craftNote[locale],
+      cta: `${enterPrefix}${ed.brand[locale]}`,
+      paletteAccent: ed.paletteAccent,
+      paletteBg: ed.paletteBg,
+    };
+  });
+}
+
 export interface PortalDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -250,6 +304,8 @@ export interface PortalDictionary {
   volumeTwelveTitle: string;
   volumeThirteenTitle: string;
   volumeFourteenTitle: string;
+  volumeFifteenTitle: string;
+  volumeSixteenTitle: string;
   worlds: PortalWorldCard[];
   colophonLeft: string;
   colophonRight: string;
@@ -265,9 +321,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "بازگشت به گالری",
     interactiveHint: "نشانگر را حرکت دهید یا اسکرول کنید",
     scrollHint: "برای حرکت دوربین اسکرول کنید",
-    heroTitle: "نودوچهار قالبِ سه‌زبانه — ۱۰ شاهکار پرمیوم جدید با WebGL/GLSL/فیزیک + ۸۴ قالب تخصصی و خلاقانه",
+    heroTitle: "صدوچهارده قالبِ سه‌زبانه — ۲۰ برندهٔ اروپای شرقی Awwwards 2026 + ۹۴ دنیای ۳D و GLSL",
     heroSubtitle:
-      "کلکسیون ۹۴ لندینگ پیج پرمیوم شامل ۱۰ دنیای جدید در صنایع کاملاً متفاوت: جواهرسازی الماس ۳D پاریس، سرداب گرند کرو، قطار لوکس آلپ، مجسمهٔ کینتیک فیزیکی، ابریشم GLSL، پروتز عصبی EMG، کاتاماران خورشیدی، هورن چوبی ۳D کوبه، هتل مداری زمین و شکلات اوت‌کوتور.",
+      "کلکسیون ۱۱۴ لندینگ پیج پرمیوم شامل ۲۰ اثر جدید الهام‌گرفته و ارتقایافته از برندگان Awwwards اروپای شرقی (اکتبر–دسامبر ۲۰۲۶): شبکهٔ سوئیسی Baseline، معماری مه WebGL، پهپاد LiDAR سه‌بعدی، جزیرهٔ بامبوک، شیدر شنگرفی، دیوار فلوئو، رادار UAV، نه فانوس، استیج نوکتورْن، شیدر ASCII، کلکسیون مداری، هندسهٔ صوت کلادنی، توروس نعنایی، بروتالیسم موزاییکی، مورف ذرات، تقویم ۲۴ در، دشت پیکسل‌آرت، کرایو ۳D و عمارت کد.",
     volumeOneTitle: "مجموعهٔ نخست · نور، دریا و کیمیاگری",
     volumeTwoTitle: "مجموعهٔ دوم · صدا، باد و زیست‌کره",
     volumeThreeTitle: "مجموعهٔ سوم · واقع‌گرایی استودیویی و CAD مکانیکی",
@@ -281,7 +337,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeElevenTitle: "مجموعهٔ یازدهم · ۱۰ شاهکار تخصصی (املاک، خودرو، میشلن، ساعت، هوانوردی، سخت‌افزار AI، عطر، مبلمان، سینما و ریزورت)",
     volumeTwelveTitle: "مجموعهٔ دوازدهم · ۱۰ پالت و سبک متنوع (آبی کلاین، ماچا، سینث Web Audio، یخ قطبی، تراکوتا، شنگرفی، فرابنفش، زمردی، مرجانی و نیلی)",
     volumeThirteenTitle: "مجموعهٔ سیزدهم · ۱۰ قالب خلاقانه و آزمایشی (ریسوگراف، اوریگامی ۳D، کنسول پیکسل، هرباریوم ۱۸۸۹، باوهاوس، رامن نئون، کویر ۲۴ ساعته، چرخ سفال ۳D، ماریانا و بلوپرینت CAD)",
-    volumeFourteenTitle: "مجموعهٔ چهاردهم (جدید · ۱۰ قالب پرمیوم و فوق‌متنوع) · جواهرسازی الماس ۳D، گرند کرو، قطار آلپ، مجسمهٔ کینتیک، ابریشم GLSL، مد‌تک EMG، یخت خورشیدی، هورن چوبی، هتل مداری زمین و شکلات اوت‌کوتور",
+    volumeFourteenTitle: "مجموعهٔ چهاردهم · ۱۰ قالب پرمیوم و فوق‌متنوع (الماس ۳D، گرند کرو، قطار آلپ، مجسمهٔ کینتیک، ابریشم GLSL و هتل مداری)",
+    volumeFifteenTitle: "مجموعهٔ پانزدهم (جدید · موج اول اروپای شرقی · ۳ برنده SOTD + ۷ برنده HM) · Baseline، آربور، پهپاد LiDAR، بامبوک ۳D، مِلون شیدر، دیوار فلوئو، والکیری HUD، نه فانوس، استیج نوکتورْن و زادهٔ کد ASCII",
+    volumeSixteenTitle: "مجموعهٔ شانزدهم (جدید · موج دوم اروپای شرقی · ۳ برنده HM + ۷ نامزد شاخص) · همول اوربیتال، اِوِیک بزیه، فیزیک کلادنی، مِیل‌استرایک، دوپ بروتالیست، سیگنال لب، تقویم ۲۴ هدیه، پراگ پیکسل، فوزیو کرایو ۳D و عمارت کد",
     worlds: [
       {
         slug: "qasr",
@@ -543,6 +601,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildVanguardCards("fa"),
       ...buildExperimentalCards("fa"),
       ...buildPremierCards("fa"),
+      ...buildEasternWave1Cards("fa"),
+      ...buildEasternWave2Cards("fa"),
     ],
     colophonLeft: "رندر زندهٔ Three.js · بدون وابستگی به دارایی خارجی",
     colophonRight: "طراحی‌شده برای فارسی، انگلیسی و عربی با جهت‌دهی بومی",
@@ -556,9 +616,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "All Worlds",
     interactiveHint: "Move cursor or scroll to direct the camera",
     scrollHint: "Scroll to glide through chapters",
-    heroTitle: "Ninety-four trilingual templates — 10 Ultra-Premium 3D & GLSL Flagships, 10 Experimental Worlds & 74 more",
+    heroTitle: "One hundred fourteen trilingual templates — 20 Eastern European Awwwards 2026 Editions & 94 3D/GLSL Worlds",
     heroSubtitle:
-      "A curated collection of 94 live landing pages led by 10 brand-new high-craft industries: 3D Refractive Diamond Salon, Grand Cru Cellar, Alpine Sleeper Rail, Physics Kinetic Mobile, GLSL Liquid Silk, Swiss Neural EMG MedTech, Solar Catamaran, 3D Cedar Horn Hi-Fi, Orbital Space Hotel & Single-Origin Chocolatier.",
+      "A curated showcase of 114 live trilingual landing pages led by 20 upgraded Eastern European Awwwards 2026 editions (3 SOTD, 10 Honorable Mentions & 7 Top Nominees) engineered with Three.js, custom GLSL shaders, Chladni physics, pixel-art canvas & Web Audio.",
     volumeOneTitle: "Volume I · Light, Ocean & Alchemy",
     volumeTwoTitle: "Volume II · Sound, Wind & Biosphere",
     volumeThreeTitle: "Volume III · Studio Photorealism & Precision CAD",
@@ -572,7 +632,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeElevenTitle: "Volume XI · 10 Vertical Masterpieces (Estates, Hypercar, Michelin, Horology, Aviation, AI, Parfumerie, Furniture, Cinema & Resort)",
     volumeTwelveTitle: "Volume XII · 10 Chromatic Palettes & Styles (Klein Blue, Matcha, Web Audio Synth, Glacial Ice, Terracotta, Vermilion, BioLab, Emerald Bank, Coral Run & Indigo Orchestra)",
     volumeThirteenTitle: "Volume XIII · 10 Experimental Creative Worlds (Risograph, 3D Origami, Retro Pixel OS, 1889 Herbarium, Bauhaus, Neon Ramen, Desert Oculus, 3D Pottery Wheel, Abyss & Blueprint CAD)",
-    volumeFourteenTitle: "Volume XIV (New · 10 Ultra-Premium & High-Diversity Worlds) · 3D Diamond Salon, Grand Cru, Alpine Rail, Kinetic Mobile, GLSL Silk, EMG MedTech, Solar Yacht, Cedar Horn, Orbital Earth & Chocolatier",
+    volumeFourteenTitle: "Volume XIV · 10 Ultra-Premium & High-Diversity Worlds (3D Diamond, Grand Cru, Alpine Rail, Kinetic Mobile & GLSL Silk)",
+    volumeFifteenTitle: "Volume XV (New · Eastern Europe Wave 1 · 3 SOTD + 7 HM Winners) · Baseline Swiss, Arbor Mist, Aevion LiDAR, Bambuk 3D, Melon Shader, Kinetik Wall, Valkyrie HUD, Nine Lanterns, Nocturne Stage & Born From Code",
+    volumeSixteenTitle: "Volume XVI (New · Eastern Europe Wave 2 · 3 HM + 7 Top Nominees) · Hamol Orbital, Awake Bezier, Chladni Physics, MailStrike Torus, Dope Brutalist, Signal Lab, Advent 24, Prague Pixel, Fusio Cryo 3D & Atelier Puszta",
     worlds: [
       {
         slug: "qasr",
@@ -834,6 +896,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildVanguardCards("en"),
       ...buildExperimentalCards("en"),
       ...buildPremierCards("en"),
+      ...buildEasternWave1Cards("en"),
+      ...buildEasternWave2Cards("en"),
     ],
     colophonLeft: "Real-time Three.js & custom GLSL · Procedural PBR materials",
     colophonRight: "Native RTL & LTR typography across Persian, English, and Arabic",
@@ -847,9 +911,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     backToGallery: "العودة للمعرض",
     interactiveHint: "حرّك المؤشر أو مرّر لتوجيه الكاميرا",
     scrollHint: "مرّر للتنقل بين المشاهد",
-    heroTitle: "أربعة وتسعون قالباً ثلاثي اللغات — ١٠ عوالم فائقة الفخامة والتنوع و٨٤ قالباً احترافياً",
+    heroTitle: "مئة وأربعة عشر قالباً ثلاثي اللغات — ٢٠ فائزاً من أوروبا الشرقية Awwwards 2026 و٩٤ عالماً تفاعلياً",
     heroSubtitle:
-      "مجموعة من ٩٤ صفحة هبوط تتصدرها ١٠ قطاعات جديدة كلياً: مجوهرات ألماس ٣D، أقبية غراند كرو، قطار الألب الفاخر، نحت حركي فيزيائي، حرير GLSL، أطراف عصبية EMG، يخت شمسي، سماعة بوق خشبي ٣D، فندق مداري حول الأرض وشوكولاتة حرفية.",
+      "مجموعة من ١١٤ صفحة هبوط تتصدرها ٢٠ تحفة مستوحاة ومطوّرة من فائزي Awwwards أوروبا الشرقية (أكتوبر–ديسمبر ٢٠٢٦) بمحرّكات Three.js ومظلّلات GLSL وفيزياء كلادني الصوتية.",
     volumeOneTitle: "المجموعة الأولى · الضوء والبحر والكيمياء",
     volumeTwoTitle: "المجموعة الثانية · الصوت والريح والمحيط الحيوي",
     volumeThreeTitle: "المجموعة الثالثة · الواقعية الاستوديوية والهندسة الميكانيكية",
@@ -863,7 +927,9 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
     volumeElevenTitle: "المجموعة الحادية عشرة · ١٠ تحف قطاعية (العقارات، الهايبركار، ميشلان، التوربيون، الطيران، عتاد AI، العطور، الأثاث، السينما والمنتجع)",
     volumeTwelveTitle: "المجموعة الثانية عشرة · ١٠ لوحات لونية وأساليب متنوعة",
     volumeThirteenTitle: "المجموعة الثالثة عشرة · ١٠ قوالب إبداعية وتجريبية متباينة",
-    volumeFourteenTitle: "المجموعة الرابعة عشرة (جديد · ١٠ قوالب فائقة الفخامة والتنوع) · ألماس ٣D، غراند كرو، قطار الألب، نحت كينتيك، حرير GLSL، بيونيك EMG، يخت شمسي، بوق خشبي، فندق مداري وشوكولاتة فاخرة",
+    volumeFourteenTitle: "المجموعة الرابعة عشرة · ١٠ قوالب فائقة الفخامة والتنوع",
+    volumeFifteenTitle: "المجموعة الخامسة عشرة (جديد · الموجة الأولى لأوروبا الشرقية · ٣ SOTD + ٧ HM) · بيسلاين، أربور، إيفيون لايدار، بامبوك ٣D، ميلون شيدر، جدار الفن، فالكيري، الفوانيس التسعة، مسرح نوكتورن ومولود من الكود",
+    volumeSixteenTitle: "المجموعة السادسة عشرة (جديد · الموجة الثانية لأوروبا الشرقية · ٣ HM + ٧ مرشحين) · هامول أوربيتال، أويك، فيزياء كلادني، ميل سترايك، دوب بروتاليست، سيغنال لاب، تقويم ٢٤، براغ بيكسل، فوزيو كرايو وقصر الكود",
     worlds: [
       {
         slug: "qasr",
@@ -1125,6 +1191,8 @@ export const PORTAL_CONTENT: Record<Locale, PortalDictionary> = {
       ...buildVanguardCards("ar"),
       ...buildExperimentalCards("ar"),
       ...buildPremierCards("ar"),
+      ...buildEasternWave1Cards("ar"),
+      ...buildEasternWave2Cards("ar"),
     ],
     colophonLeft: "تصيير Three.js حيّ ومظللات GLSL وخامات إجرائية كاملة",
     colophonRight: "خطوط أصيلة للغة العربية والفارسية والإنجليزية باتجاه طبيعي",

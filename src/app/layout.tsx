@@ -107,9 +107,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Trois — 94 Ultra-Premium 3D, GLSL, Experimental, Chromatic & Luxury Worlds",
+  title: "Atelier Trois — 114 Ultra-Premium 3D, GLSL, Eastern European Awwwards & Luxury Worlds",
   description:
-    "Ninety-four real-time trilingual (Persian, English, Arabic) landing pages led by 10 ultra-premium high-diversity flagships (3D Refractive Diamond Salon, Grand Cru Cellar, Alpine Sleeper Rail, Physics Kinetic Mobile, GLSL Liquid Silk, Swiss Neural EMG MedTech, Solar Catamaran, 3D Cedar Horn Hi-Fi, Orbital Space Hotel & Single-Origin Chocolatier).",
+    "One hundred fourteen real-time trilingual (Persian, English, Arabic) landing pages led by 20 upgraded Eastern European Awwwards 2026 editions (3 SOTD, 10 Honorable Mentions & 7 Top Nominees) powered by Three.js, custom GLSL shaders, Chladni physics, and Web Audio.",
 };
 
 export default function RootLayout({

@@ -25,6 +25,8 @@ import type { MasterpieceSlug } from "@/i18n/masterpieceMeta";
 import type { VanguardSlug } from "@/i18n/vanguardMeta";
 import type { ExperimentalSlug } from "@/i18n/experimentalMeta";
 import type { PremierSlug } from "@/i18n/premierMeta";
+import type { EasternSlug } from "@/i18n/easternMeta";
+import type { EasternWave2Slug } from "@/i18n/easternWave2Meta";
 
 type PortalWorldKey =
   | "qasr"
@@ -51,7 +53,9 @@ type PortalWorldKey =
   | MasterpieceSlug
   | VanguardSlug
   | ExperimentalSlug
-  | PremierSlug;
+  | PremierSlug
+  | EasternSlug
+  | EasternWave2Slug;
 
 interface PortalCanvasProps {
   activeWorld: PortalWorldKey | null;
@@ -153,6 +157,26 @@ const WORLD_ACCENTS: Record<PortalWorldKey | "none", THREE.Color> = {
   "rare-vinyl-hifi": new THREE.Color("#ea580c"),
   "orbital-hotel": new THREE.Color("#38bdf8"),
   "artisan-chocolatier": new THREE.Color("#c97848"),
+  "swiss-baseline": new THREE.Color("#c8c8c6"),
+  "arbor-residence": new THREE.Color("#c5a880"),
+  "aevion-lidar": new THREE.Color("#00d4ff"),
+  "bambuk-world": new THREE.Color("#5c7e88"),
+  "melon-shader": new THREE.Color("#e83529"),
+  "running-gallery": new THREE.Color("#f24998"),
+  "cherry-defense": new THREE.Color("#e63946"),
+  "nine-lanterns": new THREE.Color("#ff8c2b"),
+  "velvet-stage": new THREE.Color("#d92b2b"),
+  "ascii-codex": new THREE.Color("#2e7d4b"),
+  "hamol-orbital": new THREE.Color("#38bdf8"),
+  "awake-kinetic": new THREE.Color("#e6e7ea"),
+  "chladni-acoustics": new THREE.Color("#c9a44c"),
+  "mailstrike-ai": new THREE.Color("#5be39a"),
+  "dope-brutalist": new THREE.Color("#5f88c4"),
+  "uixmat-signal": new THREE.Color("#7c6dff"),
+  "adventza-calendar": new THREE.Color("#d4af37"),
+  "pixel-meadow": new THREE.Color("#8cc8f5"),
+  "fusio-cryo": new THREE.Color("#f03628"),
+  "richard-house": new THREE.Color("#6366f1"),
   none: new THREE.Color("#c9a97c"),
 };
 

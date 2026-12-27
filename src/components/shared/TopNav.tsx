@@ -32,6 +32,14 @@ import {
   PREMIER_EDITIONS,
   type PremierSlug,
 } from "@/i18n/premierMeta";
+import {
+  EASTERN_EDITIONS,
+  type EasternSlug,
+} from "@/i18n/easternMeta";
+import {
+  EASTERN_WAVE2_EDITIONS,
+  type EasternWave2Slug,
+} from "@/i18n/easternWave2Meta";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { cn } from "@/lib/cn";
 
@@ -66,7 +74,9 @@ interface TopNavProps {
     | MasterpieceSlug
     | VanguardSlug
     | ExperimentalSlug
-    | PremierSlug;
+    | PremierSlug
+    | EasternSlug
+    | EasternWave2Slug;
   ctaLabel?: string;
   ctaHref?: string;
   accentClass?: string;
@@ -115,6 +125,14 @@ export function TopNav({
     world in PREMIER_EDITIONS
       ? PREMIER_EDITIONS[world as PremierSlug]
       : null;
+  const easternEdition =
+    world in EASTERN_EDITIONS
+      ? EASTERN_EDITIONS[world as EasternSlug]
+      : null;
+  const easternWave2Edition =
+    world in EASTERN_WAVE2_EDITIONS
+      ? EASTERN_WAVE2_EDITIONS[world as EasternWave2Slug]
+      : null;
   const isLightGlass =
     world === "aura-glass" ||
     Boolean(inspiredEdition?.isLight) ||
@@ -122,15 +140,23 @@ export function TopNav({
     Boolean(masterpieceEdition?.isLight) ||
     Boolean(vanguardEdition?.isLight) ||
     Boolean(experimentalEdition?.isLight) ||
-    Boolean(premierEdition?.isLight);
+    Boolean(premierEdition?.isLight) ||
+    Boolean(easternEdition?.isLight) ||
+    Boolean(easternWave2Edition?.isLight);
   const isBrutalist =
     world === "neopop-studio" ||
     world === "kinetic-zine" ||
     world === "bauhaus-studio" ||
-    world === "brutalist-arch";
+    world === "brutalist-arch" ||
+    world === "cherry-defense" ||
+    world === "dope-brutalist";
 
-  const surfaceTone = premierEdition
-    ? premierEdition.navSurface
+  const surfaceTone = easternWave2Edition
+    ? easternWave2Edition.navSurface
+    : easternEdition
+      ? easternEdition.navSurface
+    : premierEdition
+      ? premierEdition.navSurface
     : experimentalEdition
       ? experimentalEdition.navSurface
     : vanguardEdition
@@ -181,8 +207,12 @@ export function TopNav({
                                         ? "bg-[#080518]/82 border-[#06b6d4]/35 text-[#f5f3ff]"
                                         : "bg-[#0d0c0b]/74 border-white/12 text-[#f4efe8]";
 
-  const activePillTone = premierEdition
-    ? premierEdition.navActive
+  const activePillTone = easternWave2Edition
+    ? easternWave2Edition.navActive
+    : easternEdition
+      ? easternEdition.navActive
+    : premierEdition
+      ? premierEdition.navActive
     : experimentalEdition
       ? experimentalEdition.navActive
     : vanguardEdition
@@ -233,10 +263,18 @@ export function TopNav({
                                         ? "bg-[#06b6d4] text-[#05030f]"
                                         : "bg-[#f4efe8] text-[#0c0b0a]";
 
-  const fontBrandClass = premierEdition
-    ? premierEdition.typography === "tech"
+  const fontBrandClass = easternWave2Edition
+    ? easternWave2Edition.typography === "tech"
       ? "font-display-marine"
       : "font-serif-editorial"
+    : easternEdition
+      ? easternEdition.typography === "tech"
+        ? "font-display-marine"
+        : "font-serif-editorial"
+    : premierEdition
+      ? premierEdition.typography === "tech"
+        ? "font-display-marine"
+        : "font-serif-editorial"
     : experimentalEdition
       ? experimentalEdition.typography === "tech"
       ? "font-display-marine"
